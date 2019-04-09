@@ -1,0 +1,51 @@
+## Setup
+The sample project is included in the [repo](https://github.com/Microsoft/MapsSDK-Unity), which can be cloned or downloaded, then opened in Unity. Alternatively, a Unity package that contains the sample scenes is available at the [Release](https://github.com/Microsoft/MapsSDK-Unity/releases) page.
+
+Once the sample has been downloaded or imported into Unity, make sure to sign up for a Bing maps developer key to enable the mapping functionality.
+
+#### UWP specific setup
+If you wish to build the example project with Unity using UWP platform, the insider SDK is required, and can be downloaded [here](https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewSDK).
+
+## Unity configuration
+The sample project uses Unity 2018.3.
+
+The project is compatible with Standalone and UWP platforms and uses the IL2CPP scripting backend, although it is also compatible with .NET/Mono scripting backends as well.
+
+The stereo rendering mode is set to Single Pass Instanced.
+
+## Example scenes
+
+#### MapPinExample.scene
+
+This scene demonstrates how to use the MapPin system to pin GameObjects to the map.
+
+The MRTK input system is configured for panning, zooming, and rotating the map. For Windows Mixed Reality touch controllers, these actions are mapped to the right-hand controller.
+
+#### CityTourExample.scene
+
+This scene continually animates the map to various locations around Seattle to demonstrate how the map can dynamically stream 3D data. 
+
+The MapScene-related APIs are used to chain the animations together.
+
+#### WeatherCubeExample.scene
+
+A scene intended for use with HoloLens/HoloLens 2. 
+
+Displays the Space Needle with pre-canned weather information.
+
+MRTK's BoundingBox script is used to scale and rotate the map.
+
+## Mixed Reality Toolkit
+The project includes a drop of the Mixed Reality Toolkit to handle various tasks like controller tracking, rendering, and input management. 
+
+Custom profiles are provided that can route touch-controller input to map interactions like panning and zooming.
+
+## TextMeshPro
+TextMeshPro is used for MapLabels and various UI text. 
+
+TextMeshPro text rendering is very high quality and looks very good. In mixed reality scenarios, where readability of text is sometimes challenging, TextMeshPro works quite well.
+
+However, the default TMP shader is not compatible with single pass instanced rendering for stereo. To support this, the TextMeshPro mobile shader has been modified slightly with the appropriate Unity boilerplate for single pass instanced stereo rendering. 
+
+
+

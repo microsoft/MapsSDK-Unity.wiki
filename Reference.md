@@ -1,0 +1,43 @@
+# API Reference
+## [Microsoft.Geospatial](Microsoft.Geospatial)
+
+- [`AltitudeReference`](Microsoft.Geospatial#altitudereference)
+- [`Constants`](Microsoft.Geospatial#constants)
+- [`GeoBoundingBox`](Microsoft.Geospatial#geoboundingbox)
+- [`LatLon`](Microsoft.Geospatial#latlon)
+- [`LatLonAlt`](Microsoft.Geospatial#latlonalt)
+- [`MercatorBoundingBox`](Microsoft.Geospatial#mercatorboundingbox)
+- [`TileId`](Microsoft.Geospatial#tileid)
+- [`TileLevelOfDetail`](Microsoft.Geospatial#tilelevelofdetail)
+- [`TileOperations`](Microsoft.Geospatial#tileoperations)
+
+## [Microsoft.Geospatial.UnityMapControl](Microsoft.Geospatial.UnityMapControl)
+
+- [`Cache<TKey, TValue>`](Microsoft.Geospatial.UnityMapControl#cachetkey-tvalue)
+- [`ClippingVolume`](Microsoft.Geospatial.UnityMapControl#clippingvolume)
+- [`ClippingVolumeExtensions`](Microsoft.Geospatial.UnityMapControl#clippingvolumeextensions)
+- [`ClusterMapPin`](Microsoft.Geospatial.UnityMapControl#clustermappin)
+- [`FontStyle`](Microsoft.Geospatial.UnityMapControl#fontstyle)
+- [`FontWeight`](Microsoft.Geospatial.UnityMapControl#fontweight)
+- [`LatLonWrapper`](Microsoft.Geospatial.UnityMapControl#latlonwrapper)
+- [`MapConstants`](Microsoft.Geospatial.UnityMapControl#mapconstants)
+- [`MapLabel`](Microsoft.Geospatial.UnityMapControl#maplabel)
+- [`MapLabelLayer`](Microsoft.Geospatial.UnityMapControl#maplabellayer)
+- [`MapLayer`](Microsoft.Geospatial.UnityMapControl#maplayer)
+- [`MapPin`](Microsoft.Geospatial.UnityMapControl#mappin)
+- [`MapPinLayer`](Microsoft.Geospatial.UnityMapControl#mappinlayer)
+- [`MapRenderer`](Microsoft.Geospatial.UnityMapControl#maprenderer)
+- [`MapScene`](Microsoft.Geospatial.UnityMapControl#mapscene)
+- [`MapSceneAnimationKind`](Microsoft.Geospatial.UnityMapControl#mapsceneanimationkind)
+- [`MapSceneOfLabelAndZoomLevel`](Microsoft.Geospatial.UnityMapControl#mapsceneoflabelandzoomlevel)
+- [`MapSceneOfLocationAndZoomLevel`](Microsoft.Geospatial.UnityMapControl#mapsceneoflocationandzoomlevel)
+- [`ObservableList<T>`](Microsoft.Geospatial.UnityMapControl#observablelistt)
+- [`Positionable`](Microsoft.Geospatial.UnityMapControl#positionable)
+- [`Style`](Microsoft.Geospatial.UnityMapControl#style)
+- [`TerrainMaterialType`](Microsoft.Geospatial.UnityMapControl#terrainmaterialtype)
+- [`WaitForMapSceneAnimation`](Microsoft.Geospatial.UnityMapControl#waitformapsceneanimation)
+
+## [Microsoft.Geospatial.VectorMath](Microsoft.Geospatial.VectorMath)
+
+- [`Vector2D`](Microsoft.Geospatial.VectorMath#vector2d)
+
