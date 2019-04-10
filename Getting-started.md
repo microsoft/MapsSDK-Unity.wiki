@@ -1,7 +1,7 @@
 ## 1. Install Required software
 | [![Windows 10 Creators Update](Content/WindowsIcon.png)](https://www.microsoft.com/software-download/windows10) [Windows 10 FCU](https://www.microsoft.com/software-download/windows10)| [![Unity](Content/UnityIcon.png)](https://unity3d.com/get-unity/download) [Unity 3D 2018.2+](https://unity3d.com/get-unity/download)| [![Visual Studio 2017](Content/VisualStudioIcon.png)](http://dev.windows.com/downloads) [Visual Studio 2017](http://dev.windows.com/downloads)
 | :--- | :--- | :--- |
-| To develop apps for mixed reality headsets, you need the Windows 10 Fall Creators Update | Check the [[Unity Support Matrix]] for a list of supported Unity versions | Visual Studio is used for code editing, deploying and building UWP app packages | The Emulators allow you test your app without the device in a simulated environment |
+| To develop apps for mixed reality headsets, you need the Windows 10 Fall Creators Update or newer | Check the [[Unity Support Matrix]] for a list of supported Unity versions | Visual Studio is used for code editing, deploying and building UWP app packages | The Emulators allow you test your app without the device in a simulated environment |
 
 ## 2. Create a Bing Maps key
 A Bing Maps developer key is required to enable the mapping functionality of the SDK.
@@ -16,7 +16,7 @@ A Bing Maps developer key is required to enable the mapping functionality of the
     * **Key type**: _Basic_ or _Enterprise_. Key types are explained [here](https://www.microsoft.com/en-us/maps/create-a-bing-maps-key).
     * **Application type**: Select _Other Public Mobile App_.
 
-4. Click the **Create** button. The new key displays in the list of available keys. Copy this key for use in the Bing Maps key field on the MapRenderer component. More details below.
+4. Click the **Create** button. The new key displays in the list of available keys. This key will be used later when setting up the Unity project.
 
 See the [[Understanding transactions]] page for more details about transaction accounting.
 
