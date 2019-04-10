@@ -1,6 +1,8 @@
 ## Credentials
 
-A valid Bing Maps Key is required for the MapRenderer to stream and render data. See [[Getting started]] for information on how to signup for a key.
+A valid Bing Maps Key is required for the MapRenderer to stream and render data.
+
+See [[Getting started]] for information on how to signup for a key.
 
 ![MapRenderer-Credentials](Content/MapRenderer-Credentials.png)
 
