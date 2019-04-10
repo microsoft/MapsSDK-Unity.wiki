@@ -27,7 +27,7 @@ Use the [Releases](https://github.com/Microsoft/MapsSDK-Unity/releases) page to 
 To import a package into Unity, from the editor go to the `Assets` -> `Import Package` -> `Custom Package...`
 
 ### Option 2: Clone the sample project
-Alternatively, the [repo](https://github.com/Microsoft/MapsSDK-Unity) contains the full sample project which can be cloned or downloaded and then opened in Unity.
+The [repo](https://github.com/Microsoft/MapsSDK-Unity) contains the full sample project which can be cloned or downloaded and then opened in Unity.
 
 See the [Sample Project](https://github.com/Microsoft/MapsSDK-Unity/wiki/Sample-project) documentation for more details.
 
