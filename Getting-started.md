@@ -44,7 +44,9 @@ Once the a valid key is provided, the map will render at runtime and in the edit
 See [[Configuring the MapRenderer]] for more details.
 
 ## Updating the SDK
-The packages provided at the [Releases](https://github.com/Microsoft/MapsSDK-Unity/releases) page use [NuGet for Unity](https://github.com/GlitchEnzo/NuGetForUnity) to import the SDK into a Unity project. As newer versions of the SDK are released, you will have to use the NuGet for Unity package management UI to update to the latest version. There is no automatic update. 
+The sample project and the packages provided at the [Releases](https://github.com/Microsoft/MapsSDK-Unity/releases) page both use [NuGet for Unity](https://github.com/GlitchEnzo/NuGetForUnity) to import the SDK into a Unity project.
+
+As newer versions of the SDK are released, you will have to use the NuGet for Unity package management UI to update to the latest version. There is no automatic update. 
 
 To see if updates are available to the NuGet package...
 1. In the Unity Editor, go to `NuGet` -> `Manage NuGet Packages`
