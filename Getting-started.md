@@ -1,9 +1,9 @@
-## Required software
+## 1. Install Required software
 | [![Windows 10 Creators Update](Content/WindowsIcon.png)](https://www.microsoft.com/software-download/windows10) [Windows 10 FCU](https://www.microsoft.com/software-download/windows10)| [![Unity](Content/UnityIcon.png)](https://unity3d.com/get-unity/download) [Unity 3D 2018.2+](https://unity3d.com/get-unity/download)| [![Visual Studio 2017](Content/VisualStudioIcon.png)](http://dev.windows.com/downloads) [Visual Studio 2017](http://dev.windows.com/downloads)
 | :--- | :--- | :--- |
 | To develop apps for mixed reality headsets, you need the Windows 10 Fall Creators Update | Check the [[Unity Support Matrix]] for a list of supported Unity versions | Visual Studio is used for code editing, deploying and building UWP app packages | The Emulators allow you test your app without the device in a simulated environment |
 
-## Creating a Bing Maps key
+## 2. Create a Bing Maps key
 A Bing Maps developer key is required to enable the mapping functionality of the SDK.
 
 1. Sign-in to the [Bing Maps Dev Center](https://www.bingmapsportal.com/). 
@@ -20,14 +20,18 @@ A Bing Maps developer key is required to enable the mapping functionality of the
 
 See the [[Understanding transactions]] page for more details about transaction accounting.
 
-## Importing the SDK
-Use the [Releases](https://github.com/Microsoft/MapsSDK-Unity/releases) page to download a Unity asset package for the SDK. To import a package into Unity, from the editor go to the `Assets` -> `Import Package` -> `Custom Package...`
+## 3. Setup a Unity project
+### Option 1: Import the Unity asset package
+Use the [Releases](https://github.com/Microsoft/MapsSDK-Unity/releases) page to download a Unity asset package for the SDK.
 
-Alternatively, this repo contains the full sample project which can be cloned or downloaded and then opened in Unity.
+To import a package into Unity, from the editor go to the `Assets` -> `Import Package` -> `Custom Package...`
+
+### Option 2: Clone the sample project
+Alternatively, the [repo](https://github.com/Microsoft/MapsSDK-Unity) contains the full sample project which can be cloned or downloaded and then opened in Unity.
 
 See the [Sample Project](https://github.com/Microsoft/MapsSDK-Unity/wiki/Sample-project) documentation for more details.
 
-## Creating a map
+## 4. Create a map
 After importing the SDK, to add a map to the scene...
 1. Create a new GameObject.
 2. Add a MapRenderer component to the GameObject: `Add component` -> `Scripts` -> `Microsoft.Maps.Unity` -> `MapRenderer`
