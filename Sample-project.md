@@ -9,6 +9,8 @@ If you wish to build the example project with Unity using UWP platform, the insi
 ## Unity configuration
 The sample project uses Unity 2018.3.
 
+Scripting runtime version is set to .NET 4.X.
+
 The project is compatible with Standalone and UWP platforms and uses the IL2CPP scripting backend, although it is also compatible with .NET/Mono scripting backends as well.
 
 The stereo rendering mode is set to Single Pass Instanced.
