@@ -54,7 +54,7 @@ When doing this, it is recommended to make a copy of the base shaders, which are
 
 Importantly, the `ENABLE_ELEVATION_TEXTURE` keyword used by the shaders will need to be maintained. Certain draw calls for the terrain require an elevation texture while others do not.
 
-_TODO: Provide path to shaders once checked in._
+Shaders are checked into the repro [here](https://github.com/Microsoft/MapsSDK-Unity/tree/master/SupportingScripts/Shaders).
 
 ## Copyrights
 In order to properly attribute the map data providers, applications are required to display the copyright text specified by the MapRenderer. This copyright text may change based on the current view of the map.
