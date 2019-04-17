@@ -10,7 +10,7 @@ Use the [Unity Hub](https://unity3d.com/get-unity/download) to install the lates
 | 2018.1  | _unknown_ | _unknown_ | 
 | 2018.2  | ✅ | ✅ | 
 | **2018.3** | ✅ | ✅ | 
-| 2019.1*  | ✅ | ✅ |
+| 2019.1  | ✅ | ✅ |
 | 2019.2*  | TBD | TBD |
 
 _*2019.2 support still needs to be verified._
