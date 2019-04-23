@@ -47,8 +47,8 @@ Fields
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Int16` | LevelOfDetail | The level of detail that this cluster represents. | 
-| `Int32` | Size | Number of pins in this cluster. | 
+| `Int16` | LevelOfDetail | The level of detail represented by this cluster. | 
+| `Int32` | Size | The number of pins in this cluster. | 
 
 
 ## `FontStyle`
@@ -187,6 +187,8 @@ Fields
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
+| `Double` | Altitude | The altitude above the specified `Microsoft.Maps.Unity.MapPin.AltitudeReference`. | 
+| `AltitudeReference` | AltitudeReference | The altitude reference to use for the location. By default, uses a Surface altitude reference.  If unsure what altitude reference to use, stick with the default. If data is known to be in a specific reference system,  e.g. Ellipsoid, then this value must be updated accordingly. | 
 | `Action<MapPin, LatLon>` | LocationChanged | Action that is invoked when the Location of the MapPin is changed. | 
 
 
@@ -194,7 +196,6 @@ Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `AltitudeReference` | AltitudeReference | The altitude reference to use for the location. By default, uses a Surface altitude reference.  If unsure what altitude reference to use, stick with the default. If data is known to be in a specific reference system,  e.g. Ellipsoid, then this value must be updated accordingly. | 
 | `LatLon` | Location | The location of the MapPin. | 
 
 
@@ -395,24 +396,6 @@ Properties
 | `FontStyle` | FontStyle | Gets the recommended style of the the label. | 
 | `FontWeight` | FontWeight | Gets the recommended weight of the label. | 
 | `Int32` | Rank | Gets the recommended ranking of the label which can be used to determine label size. | 
-
-
-## `TerrainMaterialType`
-
-The type of material used to render the terrain.
-```csharp
-public enum Microsoft.Maps.Unity.TerrainMaterialType
-    : Enum, IComparable, IFormattable, IConvertible
-
-```
-
-Enum
-
-| Value | Name | Summary | 
-| --- | --- | --- | 
-| `0` | Standard | The terrain is rendered with standard rendering, i.e. surface shader. | 
-| `1` | Unlit | The terrain is rendered with a basic unlit shader. | 
-| `2` | Custom | The terrain is rendered with custom materials. This option should be used when you need to apply custom shading to the terrain. | 
 
 
 ## `WaitForMapSceneAnimation`
