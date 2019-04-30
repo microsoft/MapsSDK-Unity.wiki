@@ -36,18 +36,19 @@ Methods
 
 ## `ClusterMapPin`
 
-Specific type of MapPin used to display clusters.
+Represents a cluster of MapPins at the specified level of detail.
 ```csharp
 public class Microsoft.Maps.Unity.ClusterMapPin
-    : MapPin
+    : Pinnable
 
 ```
 
-Fields
+Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Int16` | LevelOfDetail | The level of detail represented by this cluster. | 
+| `LatLon` | Location | The location of the MapPin. | 
 | `Int32` | Size | The number of pins in this cluster. | 
 
 
