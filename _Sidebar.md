@@ -38,6 +38,7 @@
     * [MapPin](Microsoft.Maps.Unity#mappin)
     * [MapPinLayer](Microsoft.Maps.Unity#mappinlayer)
     * [MapRenderer](Microsoft.Maps.Unity#maprenderer)
+    * [MapRendererRaycastHit](Microsoft.Maps.Unity#maprendererraycasthit)
     * [MapScene](Microsoft.Maps.Unity#mapscene)
     * [MapSceneAnimationKind](Microsoft.Maps.Unity#mapsceneanimationkind)
     * [MapSceneOfLabelAndZoomLevel](Microsoft.Maps.Unity#mapsceneoflabelandzoomlevel)

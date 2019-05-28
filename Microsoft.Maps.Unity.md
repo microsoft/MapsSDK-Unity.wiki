@@ -86,6 +86,22 @@ Enum
 | `1` | Bold | Thick stroked font weight. | 
 
 
+## `Intersection`
+
+Helpers to do intersection tests.
+```csharp
+public static class Microsoft.Maps.Unity.Intersection
+
+```
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | Intersect(`Ray&` ray, `Vector3&` v0, `Vector3&` v1, `Vector3&` v2, `Single&` distanceAlongRayToIntersection) | Intersects a ray and triangle. | 
+| `Boolean` | Intersect(`Vector3&` linePoint, `Vector3&` lineDirection, `Vector3&` planeNormal, `Vector3&` planePoint, `Vector3&` intersection, `Single&` length) | Intersects a ray and triangle. | 
+
+
 ## `LatLonWrapper`
 
 Serializable wrapper class for a LatLon.
@@ -260,7 +276,25 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
+| `Boolean` | Raycast(`Ray` ray, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
+| `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirectionInWorldSpace, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `WaitForMapSceneAnimation` | SetMapScene(`MapScene` mapScene, `MapSceneAnimationKind` mapSceneAnimationKind = Bow) | Sets the MapRenderer's view to reflect the new MapScene. A MapSceneAnimationKind may also be specified. | 
+
+
+## `MapRendererRaycastHit`
+
+Structure used to get information back form a raycast of a MapRenderer.
+```csharp
+public struct Microsoft.Maps.Unity.MapRendererRaycastHit
+
+```
+
+Fields
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `LatLonAlt` | Location | The geographic location where the ray hit the MapRenderer. | 
+| `Vector3` | Point | The impact point in world space where the ray hit the MapRenderer. | 
 
 
 ## `MapScene`
