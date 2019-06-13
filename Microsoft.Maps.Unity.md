@@ -260,6 +260,7 @@ Properties
 | `GeoBoundingBox` | Bounds | The LatLon bounds of the current map view. | 
 | `LatLon` | Center | Center of the map. | 
 | `String` | Copyright | The copyrights and attribution text, which may change based on the current view of the MapRenderer.  This string must be displayed near the associated MapRenderer. | 
+| `Double` | ElevationBaseline | The altitude in WGS84 meters in which the map's terrain surface has been negatively offset. | 
 | `Single` | LocalMapHeight | The height of the map object in its local coordinate system before any transforms are applied. | 
 | `Vector2` | MapDimension | The width and length of the map object with global scale applied. | 
 | `Color` | MapEdgeColor | The color of the map edge. | 
@@ -277,7 +278,9 @@ Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Boolean` | Raycast(`Ray` ray, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
-| `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirectionInWorldSpace, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
+| `Boolean` | Raycast(`Ray` ray, `MapRendererRaycastHit&` hitInfo, `Single` maxDistance) | Casts a ray against the map and returns detailed information about the hitpoint. | 
+| `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirection, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
+| `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirection, `MapRendererRaycastHit&` hitInfo, `Single` maxDistance) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `WaitForMapSceneAnimation` | SetMapScene(`MapScene` mapScene, `MapSceneAnimationKind` mapSceneAnimationKind = Bow) | Sets the MapRenderer's view to reflect the new MapScene. A MapSceneAnimationKind may also be specified. | 
 
 
@@ -293,7 +296,9 @@ Fields
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
+| `Single` | Distance | Distance to the hit point from the origin of the raycast. | 
 | `LatLonAlt` | Location | The geographic location where the ray hit the MapRenderer. | 
+| `Vector3` | Normal | The normal vector of the triangle that was hit. | 
 | `Vector3` | Point | The impact point in world space where the ray hit the MapRenderer. | 
 
 
