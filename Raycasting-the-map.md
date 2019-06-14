@@ -1,6 +1,6 @@
 ### Overview
 
-Using the [MapRenderer's Raycast API](https://github.com/microsoft/MapsSDK-Unity/wiki/Microsoft.Maps.Unity#maprenderer), it is possible to detect the point and location where a ray intersects the map surface.
+Using the [MapRenderer's Raycast API](https://github.com/microsoft/MapsSDK-Unity/wiki/Microsoft.Maps.Unity#maprenderer), it is possible to detect the point and location (LatLonAlt) where a ray intersects the map surface.
 
 If a ray intersects the map, the following information is provided about the hit:
 * The point in world space
