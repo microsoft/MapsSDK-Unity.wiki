@@ -19,6 +19,14 @@ More complex scenarios that enable map manipulations like dragging and panning t
 Generate a ray first. Unity provides [helper functions](https://docs.unity3d.com/Manual/CameraRays.html) like `ScreenPointToRay` to generate rays based on a pixel position and camera. Likewise, the Mixed Reality Toolkit allows you to query the ray associated with a given pointer.
 
 Once a ray has been acquired, used that along with optional parameters like max distance, to perform the raycast on a specified MapRenderer.
+```c#
+var ray = camera.ScreenPointToRay(Input.mousePosition);
+if (mapRenderer.Raycast(ray, out MapRendererRaycastHit hitInfo))
+{
+    var hitPoint = hitInfo.Point;
+    // ...
+}
+````
 
 To build functionality that leverages the raycast API, like map interactions, it may also be useful to convert points from Unity space to LatLon relative to the map. The [MapRendererTransformExtensions](https://github.com/microsoft/MapsSDK-Unity/blob/master/SupportingScripts/Scripts/MapRendererTransformExtensions.cs) provide the methods for these conversions.
 
