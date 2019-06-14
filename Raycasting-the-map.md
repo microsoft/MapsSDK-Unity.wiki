@@ -1,6 +1,6 @@
 ### Overview
 
-Using the MapRenderer's [Raycast](link-TODO) API, it is possible to detect the point and location where a ray intersects the map surface.
+Using the [MapRenderer's Raycast API](https://github.com/microsoft/MapsSDK-Unity/wiki/Microsoft.Maps.Unity#maprenderer), it is possible to detect the point and location where a ray intersects the map surface.
 
 If a ray intersects the map, the following information is provided about the hit:
 * The point in world space
@@ -16,11 +16,15 @@ More complex scenarios that enable map manipulations like dragging and panning t
 
 ### Usage
 
-_TODO_
+Generate a ray first. Unity provides [helper functions](https://docs.unity3d.com/Manual/CameraRays.html) like `ScreenPointToRay` to generate rays based on a pixel position and camera. Likewise, the Mixed Reality Toolkit allows you to query the ray associated with a given pointer.
 
-To build functionality that leverages the raycast API, like map interactions, it may also be useful to convert points from Unity space to LatLon relative to the map. The [MapRendererTransformExtensions](link-TODO) provide the methods for these conversions.
+Once a ray has been acquired, used that along with optional parameters like max distance, to perform the raycast on a specified MapRenderer.
+
+To build functionality that leverages the raycast API, like map interactions, it may also be useful to convert points from Unity space to LatLon relative to the map. The [MapRendererTransformExtensions](https://github.com/microsoft/MapsSDK-Unity/blob/master/SupportingScripts/Scripts/MapRendererTransformExtensions.cs) provide the methods for these conversions.
 
 ### Performance considerations
 Raycasting takes a short amount of time to execute, but this is done on the Unity thread where time is critical, especially for mixed reality scenarios where frame targets can be upwards of 90 FPS.
 
 It is best to minimize the raycast API usage: Don't call the API unnecessarily. Also, avoid cases where the API is called with the same arguments in a given frame, in this case, the original result can be cached and reused.
+
+Furthermore, if it makes sense, use the overload API that provides a max distance. This may reduce the overall time of the raycast by avoiding testing portions of the map that may be along the ray direction but exceed the maximum distance.
