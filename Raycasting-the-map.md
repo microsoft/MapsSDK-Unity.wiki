@@ -33,6 +33,6 @@ To build functionality that leverages the raycast API, like map interactions, it
 ### Performance considerations
 Raycasting takes a short amount of time to execute, but this is done on the Unity thread where time is critical, especially for mixed reality scenarios where frame targets can be upwards of 90 FPS.
 
-It is best to minimize the raycast API usage: Don't call the API unnecessarily. Also, avoid cases where the API is called with the same arguments in a given frame, in this case, the original result can be cached and reused.
+It is best to minimize the raycast API usage: Don't call the API unnecessarily. Also, avoid cases where the API is called with the same arguments in a given frame. In this case, the original result can be cached and reused.
 
 Furthermore, if it makes sense, use the overload API that provides a max distance. This may reduce the overall time of the raycast by avoiding testing portions of the map that may be along the ray direction but exceed the maximum distance.
