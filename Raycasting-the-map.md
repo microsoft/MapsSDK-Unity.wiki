@@ -10,15 +10,15 @@ If a ray intersects the map, the following information is provided about the hit
 
 The raycast API enables various features and scenarios. A basic example would be handling tap and mouse-clicks to determine what LatLon a user is clicking on.
 
-<img src="Content/RaycastPan.gif">
+Examples of more complex scenarios are those that enable map manipulations like dragging and panning the map with a mouse, or the pointer of a mixed reality controller:
 
-Examples of more complex scenarios are those that enable map manipulations like dragging and panning the map with a mouse, or the pointer of a mixed reality controller, like in the clip shown above.
+<img src="Content/RaycastPan.gif">
 
 ### Usage
 
 Generate a ray first. Unity provides [helper functions](https://docs.unity3d.com/Manual/CameraRays.html) like `ScreenPointToRay` to generate rays based on a pixel position and camera. Likewise, the Mixed Reality Toolkit allows you to query the ray associated with a given pointer.
 
-Once a ray has been acquired, used that along with optional parameters like max distance, to perform the raycast on a specified MapRenderer.
+Once a ray has been acquired, use that along with optional parameters like max distance, to perform the raycast on a specified MapRenderer.
 ```c#
 var ray = camera.ScreenPointToRay(Input.mousePosition);
 if (mapRenderer.Raycast(ray, out MapRendererRaycastHit hitInfo))
