@@ -86,6 +86,29 @@ Enum
 | `1` | Bold | Thick stroked font weight. | 
 
 
+## `IMapSceneAnimationController`
+
+Animates a MapRenderer to the specified MapScene.
+```csharp
+public interface Microsoft.Maps.Unity.IMapSceneAnimationController
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `WaitForMapSceneAnimation` | YieldInstruction | Returns a yieldable object that can be used to wait for animation to complete. | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `void` | Initialize(`MapRenderer` mapRenderer, `MapScene` mapScene, `Single` animationTimeScale, `MapSceneAnimationKind` mapSceneAnimationKind) | Initializes the controller to animate the specified MapScene. | 
+| `Boolean` | UpdateAnimation(`Single` currentZoomLevel, `LatLon` currentLocation, `Single&` zoomLevel, `LatLon&` location) | Updates the zoom level and location for this frame of the animation. | 
+
+
 ## `Intersection`
 
 Helpers to do intersection tests.
@@ -281,7 +304,7 @@ Methods
 | `Boolean` | Raycast(`Ray` ray, `MapRendererRaycastHit&` hitInfo, `Single` maxDistance) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirection, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirection, `MapRendererRaycastHit&` hitInfo, `Single` maxDistance) | Casts a ray against the map and returns detailed information about the hitpoint. | 
-| `WaitForMapSceneAnimation` | SetMapScene(`MapScene` mapScene, `MapSceneAnimationKind` mapSceneAnimationKind = Bow) | Sets the MapRenderer's view to reflect the new MapScene. A MapSceneAnimationKind may also be specified. | 
+| `WaitForMapSceneAnimation` | SetMapScene(`MapScene` mapScene, `IMapSceneAnimationController` mapSceneAnimationController, `MapSceneAnimationKind` mapSceneAnimationKind = Bow, `Single` animationTimeScale = 1) | Sets the MapRenderer's view to reflect the new MapScene using the specified IMapSceneAnimationController. | 
 
 
 ## `MapRendererRaycastHit`
@@ -440,7 +463,7 @@ Properties
 
 ## `WaitForMapSceneAnimation`
 
-Suspends coroutine execution once the associated MapScene animation has been completed or cancelled.
+Used to suspend coroutine execution once the associated MapScene animation has been completed or cancelled.
 ```csharp
 public class Microsoft.Maps.Unity.WaitForMapSceneAnimation
     : CustomYieldInstruction, IEnumerator
@@ -452,5 +475,12 @@ Properties
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Boolean` | keepWaiting | Returns false once the animation has been completed or cancelled. | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `void` | SetComplete() | Completes the yield instruction. | 
 
 

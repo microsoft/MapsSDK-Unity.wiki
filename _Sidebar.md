@@ -31,6 +31,8 @@
     * [ClusterMapPin](Microsoft.Maps.Unity#clustermappin)
     * [FontStyle](Microsoft.Maps.Unity#fontstyle)
     * [FontWeight](Microsoft.Maps.Unity#fontweight)
+    * [IMapSceneAnimationController](Microsoft.Maps.Unity#imapsceneanimationcontroller)
+    * [Intersection](Microsoft.Maps.Unity#intersection)
     * [LatLonWrapper](Microsoft.Maps.Unity#latlonwrapper)
     * [MapConstants](Microsoft.Maps.Unity#mapconstants)
     * [MapLabel](Microsoft.Maps.Unity#maplabel)
@@ -46,5 +48,5 @@
     * [ObservableList<T>](Microsoft.Maps.Unity#observablelistt)
     * [Pinnable](Microsoft.Maps.Unity#pinnable)
     * [Style](Microsoft.Maps.Unity#style)
-    * [TerrainMaterialType](Microsoft.Maps.Unity#terrainmaterialtype)
     * [WaitForMapSceneAnimation](Microsoft.Maps.Unity#waitformapsceneanimation)
+
