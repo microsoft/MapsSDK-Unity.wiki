@@ -68,4 +68,4 @@ The color and font used for the default copyright display can be customized.
 
 ![MapRenderer-CopyrightOptions](Content/MapRenderer-CopyrightOptions.png)
 
-If the default placement of the copyright text displayed by the MapRenderer is unacceptable, it can be disabled and a placed manually in a new, custom location. To place manually, retrieve the copyright text string from the MapRenderer’s Copyright property. The copyright text must be displayed in a conspicuous manner, near in proximity to the map.
+If the default placement of the copyright text displayed by the MapRenderer is unacceptable, it can be disabled and the text can be displayed manually by retrieving the copyright text string from the MapRenderer’s Copyright property and rendering it with a TextMesh or TextMeshPro component. The copyright text must be displayed in a conspicuous manner, near in proximity to the map.
