@@ -1,4 +1,4 @@
-# API Reference
+# API Reference - 0.2.3
 ## [Microsoft.Geospatial](Microsoft.Geospatial)
 
 - [`AltitudeReference`](Microsoft.Geospatial#altitudereference)
