@@ -1,39 +1,3 @@
-## `Cache<TKey, TValue>`
-
-Cache class for dynamic types.
-```csharp
-public class Microsoft.Maps.Unity.Cache<TKey, TValue>
-
-```
-
-Properties
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Int32` | Generation | The generation is incremented each time there is a change to the cache, i.e. an item is added or removed. | 
-| `Boolean` | IsWeakCacheEnabled | Gets a value indicating whether this cache supports weak reference cache. | 
-
-
-Events
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `EventHandler<TKey>` | ItemEvicted |  | 
-
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `void` | Add(`TKey` key, `TValue` value, `Boolean` isPinned = False) | Adds the specified key and value to the cache. | 
-| `void` | Clear() | Removes all entries from the cache. | 
-| `void` | Clear(`List`1&` values) | Removes all entries from the cache. | 
-| `Boolean` | ContainsKey(`TKey` key) | Returns true if the key is contained in the Cache.  If IsWeakCacheEnabled = true, this checks weak reference cache and promote to _cache if alive. | 
-| `TValue` | Get(`TKey` key) | Gets the value for the associated key. Returns null if the value does not exist in the cache. | 
-| `TValue[]` | GetAll() | Returns all values in the cache. | 
-| `Boolean` | TryGet(`TKey` key, `TValue&` value) | Gets the value for the associated key. | 
-
-
 ## `ClusterMapPin`
 
 Represents a cluster of MapPins at the specified level of detail.
@@ -165,6 +129,15 @@ Static Fields
 | `Int32` | MinimumZoomLevel | Lowest zoom level for the map. | 
 
 
+## `MapCopyrightLayer`
+
+Handles rendering and positioning of copyright text associated with the MapRenderer.  This layer is automatically added when the MapRenderer component is added to a GameObject.
+```csharp
+public class Microsoft.Maps.Unity.MapCopyrightLayer
+    : MapLayer
+
+```
+
 ## `MapLabel`
 
 This component is used to transfer labeling information to a GameObject.
@@ -212,6 +185,7 @@ Properties
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `String` | LayerName | The name of the MapLayer. This may be useful for disambiguating multiple layers on the same GameObject. | 
+| `MapRenderer` | MapRenderer | The MapRenderer that this layer has been attached to. | 
 
 
 ## `MapPin`
@@ -241,7 +215,7 @@ Properties
 
 ## `MapPinLayer`
 
-Maintains a collection of MapPins. Supports clustering. This layer is queried by the associated MapRenderer to get the  MapPins or clusters in the map's current view.
+Maintains a collection of MapPins. Supports clustering. This layer is queried by the associated MapRenderer to get the  MapPins or clusters in the map's current view. All associated MapPins are parented to a child GameObject with  the same name as this MapPinLayer.
 ```csharp
 public class Microsoft.Maps.Unity.MapPinLayer
     : MapLayer
@@ -252,6 +226,8 @@ Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
+| `IReadOnlyCollection<ClusterMapPin>` | ActiveClusterMapPins | The ClusterMapPins which are active. | 
+| `IReadOnlyCollection<MapPin>` | ActiveMapPins | The MapPins which are active. | 
 | `ClusterMapPin` | ClusterMapPinPrefab | The prefab to use for clusters. | 
 | `Int32` | ClusterThreshold | If the number of pins in a spatial region exceed the ClusterThreshold, a single cluster MapPin will be rendered instead. | 
 | `Boolean` | IsClusteringEnabled | True if the MapPins in this data source should be clustered. Note, if this is set to true, it is expected that a prefab  has been provided to ClusterMapPinPrefab. | 
@@ -260,7 +236,7 @@ Properties
 
 ## `MapRenderer`
 
-The MapRenderer component can be applied to a GameObject to manage streaming and rendering of map data.
+Includes RayCasting specific logic for the MapRenderer.
 ```csharp
 public class Microsoft.Maps.Unity.MapRenderer
     : MonoBehaviour
@@ -278,11 +254,11 @@ Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `IReadOnlyList<MapPin>` | ActiveMapPins | Array of MapPins currently visible within the Bounds of the map. | 
 | `String` | BingMapsKey | The key used to enable Bing maps services. Must be set to a valid key before the MapRenderer is usable. | 
 | `GeoBoundingBox` | Bounds | The LatLon bounds of the current map view. | 
 | `LatLon` | Center | Center of the map. | 
 | `String` | Copyright | The copyrights and attribution text, which may change based on the current view of the MapRenderer.  This string must be displayed near the associated MapRenderer. | 
+| `Single` | DetailOffset | Increases or decreases the detail of the map. Lower values are less detailed. Higher values are more detailed. Default is 0. | 
 | `Double` | ElevationBaseline | The altitude in WGS84 meters in which the map's terrain surface has been negatively offset. | 
 | `Single` | LocalMapHeight | The height of the map object in its local coordinate system before any transforms are applied. | 
 | `Vector2` | MapDimension | The width and length of the map object with global scale applied. | 
@@ -290,6 +266,7 @@ Properties
 | `Single` | MapEdgeColorFadeDistance | Starting at the map edge, this value is the distance normalized from the map dimension over which the edge color is faded. | 
 | `Single` | MapHeight | The height of the map with global scale applied, i.e. LocalMapHeight * transform.lossyScale.y. | 
 | `IReadOnlyList<MapLayer>` | MapLayers | The MapLayers associated with this MapRenderer. | 
+| `MapTerrainType` | MapTerrainType | The type of terrain used for rendering the map. | 
 | `Single` | MaximumZoomLevel | The maximum zoom level to enforce on the map. 1.0 is the smallest possible zoom level value, and 20.0 is the largest. | 
 | `Single` | MinimumZoomLevel | The minimum zoom level to enforce on the map. 1.0 is the smallest possible zoom level value, and 20.0 is the largest. | 
 | `Boolean` | ShowMapDataInEditor | If true, during edit mode shows map data. Data usage in the editor will apply to the specified Bing maps key. | 
@@ -382,48 +359,69 @@ Methods
 | `void` | GetLocationAndZoomLevel(`LatLon&` location, `Double&` zoomLevel) |  | 
 
 
+## `MapTerrainType`
+
+The type of terrain used for rendering the map.
+```csharp
+public enum Microsoft.Maps.Unity.MapTerrainType
+    : Enum, IComparable, IFormattable, IConvertible
+
+```
+
+Enum
+
+| Value | Name | Summary | 
+| --- | --- | --- | 
+| `0` | Default | The map terrain consists of either elevation data or high resolution 3D models. | 
+| `1` | Elevated | The map terrain consists only of elevation data. No high resolution 3D models are used. | 
+| `2` | Flat | Both elevation and high resolution 3D models are disabled. The map terrain surface will be flat. | 
+
+
+## `OberservableMapPinList`
+
+List of MapPins with callbacks for item addition and removal. Also, this list can be serialized.
+```csharp
+public class Microsoft.Maps.Unity.OberservableMapPinList
+    : ObservableList<MapPin>, IList<MapPin>, ICollection<MapPin>, IEnumerable<MapPin>, IEnumerable
+
+```
+
 ## `ObservableList<T>`
 
-A list with notifications for add and remove.
+A list implementation with notifications for add and remove.
 ```csharp
 public class Microsoft.Maps.Unity.ObservableList<T>
     : IList<T>, ICollection<T>, IEnumerable<T>, IEnumerable
 
 ```
 
-Fields
+Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
+| `Int32` | Count | Gets the number of elements in the list. | 
+| `Boolean` | IsReadOnly | Gets a value indicating whether the ObservableList is readonly. | 
+| `T` | Item | Gets or sets the element at the specified index. | 
 | `Action<T>` | OnItemAdded | Action that handles a single item being added to the last. | 
 | `Action<T>` | OnItemRemoved | Action that handles a single item being removed from the list. | 
 | `Action<IEnumerable<T>>` | OnRangeAdded | Action that handles a range of items being added to the list. | 
 | `Action<IEnumerable<T>>` | OnRangeRemoved | Action that handles a range of items being removed from the list. | 
 
 
-Properties
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Int32` | Count |  | 
-| `Boolean` | IsReadOnly |  | 
-| `T` | Item |  | 
-
-
 Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `void` | Add(`T` item) |  | 
-| `void` | AddRange(`IEnumerable<T>` items) |  | 
-| `void` | Clear() |  | 
-| `Boolean` | Contains(`T` item) |  | 
-| `void` | CopyTo(`T[]` array, `Int32` arrayIndex) |  | 
-| `IEnumerator<T>` | GetEnumerator() |  | 
-| `Int32` | IndexOf(`T` item) |  | 
-| `void` | Insert(`Int32` index, `T` item) |  | 
-| `Boolean` | Remove(`T` item) |  | 
-| `void` | RemoveAt(`Int32` index) |  | 
+| `void` | Add(`T` item) | Adds an item to the ObservableCollection. | 
+| `void` | AddRange(`IEnumerable<T>` items) | Adds a range of items to the ObservableCollection. | 
+| `void` | Clear() | Removes all items from the ObservableCollection. | 
+| `Boolean` | Contains(`T` item) | Determines whether the ObservableCollection contains a specific value. | 
+| `void` | CopyTo(`T[]` array, `Int32` arrayIndex) | Copies the elements of the ObservableCollection to an Array, starting at a particular Array index. | 
+| `IEnumerator<T>` | GetEnumerator() | Returns an enumerator that iterates through a collection. | 
+| `Int32` | IndexOf(`T` item) | Determines the index of a specific item in the ObservableCollection. | 
+| `void` | Insert(`Int32` index, `T` item) | Inserts an item to the ObservableCollection at the specified index. | 
+| `Boolean` | Remove(`T` item) | Removes the first occurrence of a specific object from the ObservableCollection. | 
+| `void` | RemoveAt(`Int32` index) | Removes the item at the specified index. | 
 
 
 ## `Pinnable`
@@ -459,6 +457,30 @@ Properties
 | `FontStyle` | FontStyle | Gets the recommended style of the the label. | 
 | `FontWeight` | FontWeight | Gets the recommended weight of the label. | 
 | `Int32` | Rank | Gets the recommended ranking of the label which can be used to determine label size. | 
+
+
+## `UnityWebRequestAwaiter`
+
+Enables UnityWebRequest operations to be awaited from within an async method.
+```csharp
+public class Microsoft.Maps.Unity.UnityWebRequestAwaiter
+    : INotifyCompletion
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | IsCompleted | True if the underlying async operation is completed. | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `void` | GetResult() | Returns the result. Void in this case. | 
+| `void` | OnCompleted(`Action` continuation) | Schedules the continuation action that's invoked when the instance completes. | 
 
 
 ## `WaitForMapSceneAnimation`

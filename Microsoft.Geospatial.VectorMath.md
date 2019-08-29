@@ -22,7 +22,7 @@ Methods
 | `Double` | AbsMaximal() | Get the maximal of the absolute values of the elements of this vector | 
 | `Double` | AbsMinimal() | Get the minimal of the absolute values of the elements of this vector | 
 | `Vector2D` | Add(`Vector2D` vec) | Adds two 2-D vectors together and returns the result. | 
-| `void` | AddTo(`Vector2D` right) | Adds a 2-D vector to the current vector. | 
+| `Int32` | CompareTo(`Vector2D` other) | Compare points | 
 | `Double` | Dot(`Vector2D` vec) | Get the dot product of the vectors. | 
 | `Boolean` | Equals(`Vector2D` other) | Compares two `Microsoft.Geospatial.VectorMath.Vector2D` structures for equality. | 
 | `Boolean` | Equals(`Vector2D&` other) | Compares two `Microsoft.Geospatial.VectorMath.Vector2D` structures for equality. | 
@@ -30,7 +30,6 @@ Methods
 | `Int32` | GetHashCode() | Returns the hash code for this `Microsoft.Geospatial.VectorMath.Vector2D`. | 
 | `Double` | Length() | Returns the length of the current 2-D vector. | 
 | `Double` | LengthSq() | Returns the square of the length of the current 2-D vector. | 
-| `Vector2D` | Lerp(`Vector2D` vec, `Double` w) | Linearly interpolate from this vector to the passed-in vector | 
 | `Vector2D` | Max(`Vector2D` vec) | Return a new vector that, for each entry, contains the maximal corresponding element of the two vectors | 
 | `Double` | Maximal() | Get the maximal element of this vector | 
 | `void` | Maximize(`Vector2D` toMaximize) | Maximize by the given vector | 
@@ -43,7 +42,7 @@ Methods
 | `Vector2D` | Negate() | Get a copy of this vector multiplied by -1 | 
 | `void` | Normalize() | Normalizes the current 2-D vector. | 
 | `Vector2D` | Subtract(`Vector2D` vec) | Subtracts two 2-D vectors from one another and returns the result. | 
-| `void` | SubtractFrom(`Vector2D` right) | Subtracts a 2-D vector from the current vector. | 
+| `void` | Swap(`Vector2D&` other) | Swap the values in this vector with another vector. | 
 | `String` | ToString() | Returns a string that represents the current object. | 
 
 
@@ -70,7 +69,9 @@ Static Methods
 | `Vector2D` | GetNormalVector(`Vector2D` v) | Returns a vector normal to this vector. | 
 | `Double` | Length(`Vector2D` vector) | Returns the length of the current 2-D vector. | 
 | `Double` | LengthSq(`Vector2D` vector) | Returns the square of the length of the current 2-D vector. | 
+| `Vector2D` | Lerp(`Vector2D` a, `Vector2D` b, `Double` percent) | Linearly interpolate percent (0...1) distance from a to b. | 
 | `Vector2D` | Multiply(`Vector2D` source, `Double` value) | Multiplies a 2-D vector by a value. | 
+| `Vector2D` | Multiply(`Vector2D` vec0, `Vector2D` vec1) | Multiplies a 2-D vector by a value. | 
 | `Vector2D` | Normalize(`Vector2D` vector) | Normalizes the current 2-D vector. | 
 | `Vector2D` | Subtract(`Vector2D` left, `Vector2D` right) | Subtracts two 2-D vectors from one another and returns the result. | 
 
