@@ -53,8 +53,8 @@ The color of the map edge can also be customized in the render settings.
 
 The type of terrain rendered by the map can be modified with the `MapTerrainType`.
 * **Default**: The map terrain consists of either elevation data or high resolution 3D models.
-* **Elevated**:The map terrain consists only of elevation data. No high resolution 3D models are used.
-* **Flat**:Both elevation and high resolution 3D models are disabled. The map terrain surface will be flat.
+* **Elevated**: The map terrain consists only of elevation data. No high resolution 3D models are used.
+* **Flat**: Both elevation and high resolution 3D models are disabled. The map terrain surface will be flat.
 
 | <img src="Content/MapTerrainType-Default.jpg" width="512"> | <img src="Content/MapTerrainType-Elevated.jpg" width="512"> | <img src="Content/MapTerrainType-Flat.jpg" width="512"> |
 |---- |---- |---- |
