@@ -58,6 +58,13 @@ For reference, shaders are checked into the repro [here](https://github.com/Micr
 
 Importantly, the `ENABLE_ELEVATION_TEXTURE` keyword used by the shaders will need to be maintained. Certain draw calls for the terrain require an elevation texture while others do not.
 
+## Quality settings
+The quality, i.e. the level of detail, rendered by the map for a given zoom level can be modified in the quality settings. This allows for increasing or decreasing the quality of the map data that is rendered. 
+
+![MapRenderer-QualitySettings](Content/MapRenderer-QualitySettings.png)
+
+It is important to note that this can have a large impact on performance. The trade-off being higher quality will come with a higher performance impact. Lowering the quality may be beneficial on devices that are performance constrained.
+
 ## Copyrights
 In order to properly attribute the map data providers, applications are required to display the copyright text specified by the MapRenderer. This copyright text may change based on the current view of the map.
 
