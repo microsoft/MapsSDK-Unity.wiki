@@ -1,6 +1,6 @@
 ## Credentials
 
-A valid Bing Maps Key is required for the MapRenderer to stream and render data.
+A valid Bing Maps Key is required for the `MapRenderer` to stream and render data.
 
 See [[Getting started]] for information on how to signup for a key.
 
@@ -39,7 +39,7 @@ The visuals of the map can be configured in the render settings.
 
 ![MapRenderer-Render](Content/MapRenderer-Render.png)
 
-Like a MeshRenderer, the MapRenderer can be configured to cast and/or receive shadows.
+Like a `MeshRenderer`, the `MapRenderer` can be configured to cast and/or receive shadows.
 
 The side of the map, referred to as the clipping volume wall, will be visible by default. If this visual is not necessary for your scenario, it can be disabled to prevent the additional rendering overhead. 
 
@@ -48,6 +48,12 @@ The color of the map edge can also be customized in the render settings.
 | <img src="Content/MapRenderer-RenderSettings-1.png" width="400"> | <img src="Content/MapRenderer-RenderSettings-2.png" width="400"> |
 |---- |---- |
 | Shadows and clipping volume wall enabled | Shadows and clipping volume wall disabled. |
+
+### Map Terrain Type
+
+| <img src="Content/MapTerrainType-Default.png" width="400"> | <img src="Content/MapTerrainType-Elevated.png" width="400"> | <img src="Content/MapTerrainType-Flat.png" width="400"> |
+|---- |---- |---- |
+| Default | Elevated | Flat |
 
 ### Custom materials and shaders
 It is possible to replace the material used for either the terrain or the clipping volume wall.
@@ -58,10 +64,17 @@ For reference, shaders are checked into the repro [here](https://github.com/Micr
 
 Importantly, the `ENABLE_ELEVATION_TEXTURE` keyword used by the shaders will need to be maintained. Certain draw calls for the terrain require an elevation texture while others do not.
 
+## Quality settings
+The quality, i.e. the level of detail, rendered by the map for a given zoom level can be modified in the quality settings. This allows for increasing or decreasing the quality of the map data that is rendered. 
+
+![MapRenderer-QualitySettings](Content/MapRenderer-QualitySettings.png)
+
+It is important to note that this can have a large impact on performance. The trade-off being higher quality will come with a higher performance impact. Lowering the quality may be beneficial on devices that are performance constrained.
+
 ## Copyrights
 In order to properly attribute the map data providers, applications are required to display the copyright text specified by the MapRenderer. This copyright text may change based on the current view of the map.
 
-By default, the MapRenderer will display the copyright text automatically.
+By default, the `MapRenderer` will display the copyright text automatically.
 
 <img src="Content/MapRenderer-Copyright.png" width="400">
 <br/><br/>
@@ -70,4 +83,4 @@ The color and font used for the default copyright display can be customized.
 
 ![MapRenderer-CopyrightOptions](Content/MapRenderer-CopyrightOptions.png)
 
-If the default placement of the copyright text displayed by the MapRenderer is unacceptable, it can be disabled and the text can be displayed manually by retrieving the copyright text string from the MapRenderer’s Copyright property and rendering it with a TextMesh or TextMeshPro component. The copyright text must be displayed in a conspicuous manner, near in proximity to the map.
+If the default placement of the copyright text displayed by the `MapRenderer` is unacceptable, it can be disabled and the text can be displayed manually by retrieving the copyright text string from the `MapRenderer.Copyright` property and rendering it with a `TextMesh` or `TextMeshPro` component. The copyright text must be displayed in a conspicuous manner, near in proximity to the map.
