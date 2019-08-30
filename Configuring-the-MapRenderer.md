@@ -56,7 +56,7 @@ The type of terrain rendered by the map can be modified with the `MapTerrainType
 * **Elevated**:The map terrain consists only of elevation data. No high resolution 3D models are used.
 * **Flat**:Both elevation and high resolution 3D models are disabled. The map terrain surface will be flat.
 
-| <img src="Content/MapTerrainType-Default.jpg" width="400"> | <img src="Content/MapTerrainType-Elevated.jpg" width="400"> | <img src="Content/MapTerrainType-Flat.jpg" width="400"> |
+| <img src="Content/MapTerrainType-Default.jpg" width="512"> | <img src="Content/MapTerrainType-Elevated.jpg" width="512"> | <img src="Content/MapTerrainType-Flat.jpg" width="512"> |
 |---- |---- |---- |
 | Default | Elevated | Flat |
 
