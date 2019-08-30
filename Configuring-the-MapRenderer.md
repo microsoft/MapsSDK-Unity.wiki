@@ -1,6 +1,6 @@
 ## Credentials
 
-A valid Bing Maps Key is required for the MapRenderer to stream and render data.
+A valid Bing Maps Key is required for the `MapRenderer` to stream and render data.
 
 See [[Getting started]] for information on how to signup for a key.
 
@@ -61,7 +61,7 @@ Importantly, the `ENABLE_ELEVATION_TEXTURE` keyword used by the shaders will nee
 ## Copyrights
 In order to properly attribute the map data providers, applications are required to display the copyright text specified by the MapRenderer. This copyright text may change based on the current view of the map.
 
-By default, the MapRenderer will display the copyright text automatically.
+By default, the `MapRenderer` will display the copyright text automatically.
 
 <img src="Content/MapRenderer-Copyright.png" width="400">
 <br/><br/>
