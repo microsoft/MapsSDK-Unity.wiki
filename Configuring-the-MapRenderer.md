@@ -4,7 +4,7 @@ A valid Bing Maps Key is required for the MapRenderer to stream and render data.
 
 See [[Getting started]] for information on how to signup for a key.
 
-![MapRenderer-Credentials](Content/MapRenderer-Credentials.png)
+![MapRenderer-APISettings](Content/MapRenderer-APISettings.png)
 
 Once a valid key has been provided, the map will render in the editor as well, unless the `Show Map Data in Editor` option has been disabled.
 
