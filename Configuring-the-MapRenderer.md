@@ -49,6 +49,12 @@ The color of the map edge can also be customized in the render settings.
 |---- |---- |
 | Shadows and clipping volume wall enabled | Shadows and clipping volume wall disabled. |
 
+### Map Terrain Type
+
+| <img src="Content/MapTerrainType-Default.png" width="400"> | <img src="Content/MapTerrainType-Elevated.png" width="400"> | <img src="Content/MapTerrainType-Flat.png" width="400"> |
+|---- |---- |---- |
+| Default | Elevated | Flat |
+
 ### Custom materials and shaders
 It is possible to replace the material used for either the terrain or the clipping volume wall.
 
