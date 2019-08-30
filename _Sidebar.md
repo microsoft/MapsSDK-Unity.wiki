@@ -10,6 +10,7 @@
 * [[Adding labels to the map]]
 * [[Animating with MapScenes]]
 * [[Raycasting the map]]
+* [[Customizing copyrights display]]
 
 ---
 
