@@ -51,7 +51,7 @@ The color of the map edge can also be customized in the render settings.
 
 ### Map Terrain Type
 
-| <img src="Content/MapTerrainType-Default.png" width="400"> | <img src="Content/MapTerrainType-Elevated.png" width="400"> | <img src="Content/MapTerrainType-Flat.png" width="400"> |
+| <img src="Content/MapTerrainType-Default.jpg" width="400"> | <img src="Content/MapTerrainType-Elevated.jpg" width="400"> | <img src="Content/MapTerrainType-Flat.jpg" width="400"> |
 |---- |---- |---- |
 | Default | Elevated | Flat |
 
