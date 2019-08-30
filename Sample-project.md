@@ -37,7 +37,7 @@ Displays the Space Needle with pre-canned weather information.
 
 MRTK's `BoundingBox` script is used to scale and rotate the map.
 
-#### MapServiceExample.scne
+#### MapServiceExample.scene
 
 Demonstrates how to use the `MapLocationFinder` to reverse geocode locations and display the results on a `MapRenderer`.
 
