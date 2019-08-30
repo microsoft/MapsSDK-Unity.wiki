@@ -77,17 +77,3 @@ The quality, i.e. the level of detail, rendered by the map for a given zoom leve
 ![MapRenderer-QualitySettings](Content/MapRenderer-QualitySettings.png)
 
 It is important to note that this can have a large impact on performance. The trade-off being higher quality will come with a higher performance impact. Lowering the quality may be beneficial on devices that are performance constrained.
-
-## Copyrights
-In order to properly attribute the map data providers, applications are required to display the copyright text specified by the MapRenderer. This copyright text may change based on the current view of the map.
-
-By default, the `MapRenderer` will display the copyright text automatically.
-
-<img src="Content/MapRenderer-Copyright.png" width="400">
-<br/><br/>
-
-The color and font used for the default copyright display can be customized.
-
-![MapRenderer-CopyrightOptions](Content/MapRenderer-CopyrightOptions.png)
-
-If the default placement of the copyright text displayed by the `MapRenderer` is unacceptable, it can be disabled and the text can be displayed manually by retrieving the copyright text string from the `MapRenderer.Copyright` property and rendering it with a `TextMesh` or `TextMeshPro` component. The copyright text must be displayed in a conspicuous manner, near in proximity to the map.
