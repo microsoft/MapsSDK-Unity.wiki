@@ -37,6 +37,8 @@ Larger map dimensions will require more data to be downloaded and rendered. This
 ## Render settings
 The visuals of the map can be configured in the render settings.
 
+![MapRenderer-Render](Content/MapRenderer-Render.png)
+
 Like a MeshRenderer, the MapRenderer can be configured to cast and/or receive shadows.
 
 The side of the map, referred to as the clipping volume wall, will be visible by default. If this visual is not necessary for your scenario, it can be disabled to prevent the additional rendering overhead. 
@@ -47,7 +49,7 @@ The color of the map edge can also be customized in the render settings.
 |---- |---- |
 | Shadows and clipping volume wall enabled | Shadows and clipping volume wall disabled. |
 
-## Custom materials and shaders
+### Custom materials and shaders
 It is possible to replace the material used for either the terrain or the clipping volume wall.
 
 When doing this, it is recommended to make a copy of the base shaders, which are imported as part of the NuGet package under _lib\unity\map\Resources_. Use the copies made of these shaders as the starting point for new materials.
