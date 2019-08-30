@@ -51,7 +51,7 @@ Custom profiles are provided that can route touch-controller input to map intera
 ## TextMeshPro
 TextMeshPro is used for `MapLabels` and various UI text. 
 
-TextMeshPro text rendering is very high quality and looks very good. In mixed reality scenarios, where readability of text is sometimes challenging, TextMeshPro works quite well.
+TextMeshPro text rendering is very high quality. In mixed reality scenarios, where readability of text is sometimes challenging, TextMeshPro works quite well.
 
 
 
