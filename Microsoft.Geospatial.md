@@ -300,12 +300,52 @@ Static Methods
 | `GeoBoundingBox` | CalculateGeoBoundingBox(this `TileId` tileId) | Calculates the bounding box for the provided tile id. | 
 | `TileLevelOfDetail` | CalculateLevelOfDetail(this `TileId` tileId) | Calculates the TileLevelOfDetail for the TileId. | 
 | `void` | GetChildren(this `TileId` tileId, `TileId[]` output) | Fills out the specified array with the immediate children of this tile. | 
+| `void` | GetChildrenTileIds(this `TilePosition` tilePosition, `TileId[]` output) | Fills out the specified array with the immediate children as TileIds. | 
 | `IEnumerable<TileId>` | GetCoveredTileIds(`MercatorBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TileIds that cover the specified MercatorBoundingBox at the given level of detail. The enumeration  starts in the upper left tile and ends at the lower right tile. | 
 | `IEnumerable<TileId>` | GetCoveredTileIds(`GeoBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TileIds that cover the specified MercatorBoundingBox at the given level of detail. The enumeration  starts in the upper left tile and ends at the lower right tile. | 
+| `IEnumerable<TilePosition>` | GetCoveredTilePositions(`MercatorBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TilePositions that cover the specified MercatorBoundingBox at the given level of detail. The  enumeration starts in the upper left tile and ends at the lower right tile. | 
+| `IEnumerable<TilePosition>` | GetCoveredTilePositions(`GeoBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TilePositions that cover the specified MercatorBoundingBox at the given level of detail. The  enumeration starts in the upper left tile and ends at the lower right tile. | 
 | `TileId` | GetParent(this `TileId` tileId, `IEnumerable<TileLevelOfDetail>` levelsOfDetailToCheck) | Calculate the id of the tile that is one level of detail up from  this tile.  This method will return `Microsoft.Geospatial.TileId.Null` if  this tile has no parents. | 
+| `String` | GetQuadKey(this `TilePosition` tilePosition) | Creates the quad key string for the TilePosition. | 
 | `Byte` | GetSubdomain(this `TileId` tile) | Gets the subdomain of the tile, a value between 0 and 3. This id is relative to the parent tile. 0 is the first child, etc. | 
+| `Boolean` | IsParentOf(this `TilePosition` tilePosition, `TilePosition` otherTilePosition) | Returns true if the TilePosition is a parent of the specified TilePosition. | 
+| `GeoBoundingBox` | ToGeoBoundingBox(this `TilePosition` tilePosition) | Converts the specified TilePosition to a Box. | 
+| `MercatorBoundingBox` | ToMercatorBoundingBox(this `TileId` tileId) | Converts the specified TileId to a MercatorBoundingBox. | 
+| `MercatorBoundingBox` | ToMercatorBoundingBox(this `TilePosition` tilePosition) | Converts the specified TileId to a MercatorBoundingBox. | 
+| `TileId` | ToTileId(this `TilePosition` tilePosition) | Calculates the `Microsoft.Geospatial.TileId` from a `Microsoft.Geospatial.TilePosition`. | 
+| `TilePosition` | ToTilePosition(this `TileId` tileId, `TileLevelOfDetail` levelOfDetail) | Calculates our position using the specified level of detail rather than going to the trouble of extracting ours. | 
+| `TilePosition` | ToTilePosition(this `TileId` tileId) | Calculates our position using the specified level of detail rather than going to the trouble of extracting ours. | 
 | `Boolean` | TryGetChildren(this `TileId` tileId, `IEnumerable<TileLevelOfDetail>` levelsOfDetailToCheck, `TileId[]&` children) | Calculate the children TileIds that have valid Lod from the current TileId. | 
 | `Boolean` | TryGetParent(this `TileId` tileId, `IEnumerable<TileLevelOfDetail>` levelsOfDetailToCheck, `TileId&` parent) | Try to calculate the id of the tile that is one level of detail up  from this tile, on condition that this parent tile is a valid Lod. If not, keep getting  the grand parents till finding one with valid lod. | 
 | `Boolean` | TryGetParent(this `TileId` tileId, `TileLevelOfDetail` validLevelOfDetail, `TileId&` parent) | Try to calculate the id of the tile that is one level of detail up  from this tile, on condition that this parent tile is a valid Lod. If not, keep getting  the grand parents till finding one with valid lod. | 
+| `Boolean` | TryGetParent(this `TilePosition` tilePosition, `Int16` delta, `TilePosition&` parentTilePosition) | Try to calculate the id of the tile that is one level of detail up  from this tile, on condition that this parent tile is a valid Lod. If not, keep getting  the grand parents till finding one with valid lod. | 
+
+
+## `TilePosition`
+
+The position of a `Microsoft.Geospatial.TileId` within a specific `Microsoft.Geospatial.TileLevelOfDetail`  of tiles.  This is an alternate, more verbose, expression of a single tile's Id.
+```csharp
+public struct Microsoft.Geospatial.TilePosition
+    : IEquatable<TilePosition>
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `TileLevelOfDetail` | LevelOfDetail | Gets or sets the level of detail for this position. | 
+| `Int32` | X | Gets or sets the horizontal offset for this position. | 
+| `Int32` | Y | Gets or sets the vertical offset for this position. | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | Equals(`Object` obj) | Overrides `System.Object.Equals(System.Object)`. | 
+| `Boolean` | Equals(`TilePosition` other) | Overrides `System.Object.Equals(System.Object)`. | 
+| `Int32` | GetHashCode() | Overrides `System.Object.GetHashCode`. | 
+| `String` | ToString() |  | 
 
 

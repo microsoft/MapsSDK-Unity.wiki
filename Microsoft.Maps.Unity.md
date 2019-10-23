@@ -16,6 +16,23 @@ Properties
 | `Int32` | Size | The number of pins in this cluster. | 
 
 
+## `DefaultTextureTileLayer`
+
+Encapsulates a `Microsoft.Maps.Unity.TextureTileLayer` that displays Bing Maps textures.
+```csharp
+public class Microsoft.Maps.Unity.DefaultTextureTileLayer
+    : TextureTileLayer
+
+```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Task<TextureTile>` | GetTexture(`TileId` tileId, `CancellationToken` cancellationToken = null) | This method can only be used by `Microsoft.Maps.Unity.MapRenderer.TextureTileLayers` and will fail if called. | 
+| `String` | ToString() |  | 
+
+
 ## `FontStyle`
 
 The style of the font.
@@ -127,6 +144,27 @@ Static Fields
 | --- | --- | --- | 
 | `Int32` | MaximumZoomLevel | Highest zoom level for the map. | 
 | `Int32` | MinimumZoomLevel | Lowest zoom level for the map. | 
+
+
+## `MapContourLineLayer`
+
+Enables contour rendering on the map to show lines of constant elevation relative to the WGS84 ellipsoid.  The interval, line width, and line color of the contour is configurable.
+```csharp
+public class Microsoft.Maps.Unity.MapContourLineLayer
+    : MapLayer
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Color` | MajorColor | The color used for the major contour lines. | 
+| `Single` | MajorIntervalAltitudeInMeters | The altitude interval between major contour lines. This will automatically adjust  to the current zoom level of the MapRenderer. This value specifies the interval used  at zoom level 20. | 
+| `Single` | MajorLinePixelSize | The pixel size of the major contour lines. | 
+| `Color` | MinorColor | The color used for the minor contour lines. | 
+| `Single` | MinorLinePixelSize | The pixel size of the minor contour lines. | 
+| `Int32` | NumMinorIntervalSections | The number of minor sections between major contour lines. | 
 
 
 ## `MapCopyrightLayer`
@@ -270,6 +308,7 @@ Properties
 | `Single` | MaximumZoomLevel | The maximum zoom level to enforce on the map. 1.0 is the smallest possible zoom level value, and 20.0 is the largest. | 
 | `Single` | MinimumZoomLevel | The minimum zoom level to enforce on the map. 1.0 is the smallest possible zoom level value, and 20.0 is the largest. | 
 | `Boolean` | ShowMapDataInEditor | If true, during edit mode shows map data. Data usage in the editor will apply to the specified Bing maps key. | 
+| `TextureTileLayerList` | TextureTileLayers | The collection of active `Microsoft.Maps.Unity.TextureTileLayer`s.  Only the first `Microsoft.Maps.Unity.MapRenderer.MaxTextureTileLayerCount` entries will be used. | 
 | `Single` | ZoomLevel | Zoom level. Lower values are more zoomed out. Higher values are more zoomed in. | 
 
 
@@ -277,11 +316,20 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
+| `void` | DisableMaterialKeyword(`String` keyword) | Disables the specified keyword on the active terrain and clipping volume materials. | 
+| `void` | EnableMaterialKeyword(`String` keyword) | Enables the specified keyword on the active terrain and clipping volume materials. | 
 | `Boolean` | Raycast(`Ray` ray, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `Boolean` | Raycast(`Ray` ray, `MapRendererRaycastHit&` hitInfo, `Single` maxDistance) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirection, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirection, `MapRendererRaycastHit&` hitInfo, `Single` maxDistance) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `WaitForMapSceneAnimation` | SetMapScene(`MapScene` mapScene, `IMapSceneAnimationController` mapSceneAnimationController, `MapSceneAnimationKind` mapSceneAnimationKind = Bow, `Single` animationTimeScale = 1) | Sets the MapRenderer's view to reflect the new MapScene using the specified IMapSceneAnimationController. | 
+
+
+Static Fields
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Int32` | MaxTextureTileLayerCount | Gets the maximum number of `Microsoft.Maps.Unity.TextureTileLayer` instances that can be put into `Microsoft.Maps.Unity.MapRenderer.TextureTileLayers`.  This is dictated by the slots set up in the shader. | 
 
 
 ## `MapRendererRaycastHit`
@@ -302,6 +350,55 @@ Fields
 | `Vector3` | Point | The impact point in world space where the ray hit the MapRenderer. | 
 
 
+## `MapRendererSetMapSceneExtensions`
+
+Extension method that allows for setting MapScene using the default MapSceneAnimationController.
+```csharp
+public static class Microsoft.Maps.Unity.MapRendererSetMapSceneExtensions
+
+```
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `WaitForMapSceneAnimation` | SetMapScene(this `MapRenderer` mapRenderer, `MapScene` mapScene, `MapSceneAnimationKind` mapSceneAnimationKind = Bow, `Single` animationTimeScale = 1) | Sets the MapRenderer's view to reflect the new MapScene using the default IMapSceneAnimationController. | 
+
+
+## `MapRendererTransformExtensions`
+
+Helpers to transform between Unity's world and local spaces to the geographic coordinate system of the MapRenderer.
+```csharp
+public static class Microsoft.Maps.Unity.MapRendererTransformExtensions
+
+```
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Vector3` | TransformLatLonAltToWorld(this `MapRenderer` mapRenderer, `LatLonAlt` location) | Transforms an XYZ point in world space to a LatLonAlt. | 
+| `LatLon` | TransformWorldToLatLon(this `MapRenderer` mapRenderer, `Vector3` worldSpacePoint) | Transforms an XYZ point in world space to a LatLon. | 
+| `LatLonAlt` | TransformWorldToLatLonAlt(this `MapRenderer` mapRenderer, `Vector3` worldSpacePoint) | Transforms an XYZ point in world space to a LatLonAlt. | 
+| `Vector2D` | TransformWorldToMercator(this `MapRenderer` mapRenderer, `Vector3` worldSpacePoint) | Transforms an XYZ point in world space to a Mercator position. | 
+
+
+## `MapScaleRatioExtensions`
+
+Helpers to provide a map scale relative to Unity's world space.
+```csharp
+public static class Microsoft.Maps.Unity.MapScaleRatioExtensions
+
+```
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Double` | ComputeUnityToMapScaleRatio(this `MapRenderer` mapRenderer) | Computes approximate scale of the map relative to Unity's world space, i.e. the number of real-world meters in the map  per a single unit in Unity's world space. Uses the MapRenderer's center as the reference location. | 
+| `Double` | ComputeUnityToMapScaleRatio(this `MapRenderer` mapRenderer, `LatLon` referenceLocation) | Computes approximate scale of the map relative to Unity's world space, i.e. the number of real-world meters in the map  per a single unit in Unity's world space. Uses the MapRenderer's center as the reference location. | 
+
+
 ## `MapScene`
 
 MapScene is used for changing and animating the map view.
@@ -315,6 +412,30 @@ Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `void` | GetLocationAndZoomLevel(`LatLon&` location, `Double&` zoomLevel) | Returns the location and zoom level for the MapScene. | 
+
+
+## `MapSceneAnimationController`
+
+Animates a MapRenderer to the specified MapScene. Derives the animation duration and preforms a preceptually smooth animation,  based on the work of van Wijk and Nuij, "Smooth and Efficient Zooming and Panning". https://www.win.tue.nl/~vanwijk/zoompan.pdf
+```csharp
+public class Microsoft.Maps.Unity.MapSceneAnimationController
+    : IMapSceneAnimationController
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `WaitForMapSceneAnimation` | YieldInstruction |  | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `void` | Initialize(`MapRenderer` mapRenderer, `MapScene` mapScene, `Single` animationTimeScale, `MapSceneAnimationKind` mapSceneAnimationKind) |  | 
+| `Boolean` | UpdateAnimation(`Single` currentZoomLevel, `LatLon` currentLocation, `Single&` zoomLevel, `LatLon&` location) |  | 
 
 
 ## `MapSceneAnimationKind`
@@ -358,6 +479,29 @@ Methods
 | --- | --- | --- | 
 | `void` | GetLocationAndZoomLevel(`LatLon&` location, `Double&` zoomLevel) |  | 
 
+## `MapSceneOfLocationAndZoomLevel`
+
+The most basic MapScene that can be used to change the map's location and zoom level.
+```csharp
+public class Microsoft.Maps.Unity.MapSceneOfLocationAndZoomLevel
+    : MapScene
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `LatLon` | Location | The final location. | 
+| `Single` | ZoomLevel | The final zoom level. | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `void` | GetLocationAndZoomLevel(`LatLon&` location, `Double&` zoomLevel) |  | 
+
 
 ## `MapTerrainType`
 
@@ -374,7 +518,7 @@ Enum
 | --- | --- | --- | 
 | `0` | Default | The map terrain consists of either elevation data or high resolution 3D models. | 
 | `1` | Elevated | The map terrain consists only of elevation data. No high resolution 3D models are used. | 
-| `2` | Flat | Both elevation and high resolution 3D models are disabled. The map terrain surface will be flat. | 
+| `2` | Flat | Both elevation and high resolution 3D models are disabled. The map will be flat. | 
 
 
 ## `OberservableMapPinList`
@@ -402,25 +546,31 @@ Properties
 | `Int32` | Count | Gets the number of elements in the list. | 
 | `Boolean` | IsReadOnly | Gets a value indicating whether the ObservableList is readonly. | 
 | `T` | Item | Gets or sets the element at the specified index. | 
-| `Action<T>` | OnItemAdded | Action that handles a single item being added to the last. | 
-| `Action<T>` | OnItemRemoved | Action that handles a single item being removed from the list. | 
-| `Action<IEnumerable<T>>` | OnRangeAdded | Action that handles a range of items being added to the list. | 
-| `Action<IEnumerable<T>>` | OnRangeRemoved | Action that handles a range of items being removed from the list. | 
+
+
+Events
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `ItemChangedEventHandler<T>` | ItemAdded |  | 
+| `ItemChangedEventHandler<T>` | ItemRemoved |  | 
+| `RangeChangedEventHandler<T>` | RangeAdded |  | 
+| `RangeChangedEventHandler<T>` | RangeRemoved |  | 
 
 
 Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `void` | Add(`T` item) | Adds an item to the ObservableCollection. | 
-| `void` | AddRange(`IEnumerable<T>` items) | Adds a range of items to the ObservableCollection. | 
-| `void` | Clear() | Removes all items from the ObservableCollection. | 
-| `Boolean` | Contains(`T` item) | Determines whether the ObservableCollection contains a specific value. | 
-| `void` | CopyTo(`T[]` array, `Int32` arrayIndex) | Copies the elements of the ObservableCollection to an Array, starting at a particular Array index. | 
+| `void` | Add(`T` item) | Adds an item to this list. | 
+| `void` | AddRange(`IEnumerable<T>` items) | Adds a range of items to this list. | 
+| `void` | Clear() | Removes all items from this list. | 
+| `Boolean` | Contains(`T` item) | Determines whether this list contains a specific value. | 
+| `void` | CopyTo(`T[]` array, `Int32` arrayIndex) | Copies the elements of this list to an Array, starting at a particular Array index. | 
 | `IEnumerator<T>` | GetEnumerator() | Returns an enumerator that iterates through a collection. | 
-| `Int32` | IndexOf(`T` item) | Determines the index of a specific item in the ObservableCollection. | 
-| `void` | Insert(`Int32` index, `T` item) | Inserts an item to the ObservableCollection at the specified index. | 
-| `Boolean` | Remove(`T` item) | Removes the first occurrence of a specific object from the ObservableCollection. | 
+| `Int32` | IndexOf(`T` item) | Determines the index of a specific item in this list. | 
+| `void` | Insert(`Int32` index, `T` item) | Inserts an item to this list at the specified index. | 
+| `Boolean` | Remove(`T` item) | Removes the first occurrence of a specific object from this list. | 
 | `void` | RemoveAt(`Int32` index) | Removes the item at the specified index. | 
 
 
@@ -457,6 +607,97 @@ Properties
 | `FontStyle` | FontStyle | Gets the recommended style of the the label. | 
 | `FontWeight` | FontWeight | Gets the recommended weight of the label. | 
 | `Int32` | Rank | Gets the recommended ranking of the label which can be used to determine label size. | 
+
+
+## `TextureTile`
+
+A `Microsoft.Maps.Unity.TextureTile` contains the data used to render a given tile in a `Microsoft.Maps.Unity.TextureTileLayer`.
+```csharp
+public class Microsoft.Maps.Unity.TextureTile
+
+```
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `TextureTile` | FromImageData(`Byte[]` data) | Creates a `Microsoft.Maps.Unity.TextureTile` from PNG and JPEG byte data, or any data type consumable by  `UnityEngine.ImageConversion.LoadImage(UnityEngine.Texture2D,System.Byte[])`. | 
+| `TextureTile` | FromRawData(`TextureFormat` textureFormat, `Int32` width, `Int32` height, `Byte[]` data, `Boolean` mipChain) | Creates a `Microsoft.Maps.Unity.TextureTile` from raw texture data directly consumable by the GPU. | 
+
+
+## `TextureTileLayer`
+
+The TextureTileLayer provides texture data spatially organized in Mercator tiles (EPSG:3857). The textures are used by the  `Microsoft.Maps.Unity.MapRenderer` to display the map and can be composited with other TextureTileLayers.
+```csharp
+public abstract class Microsoft.Maps.Unity.TextureTileLayer
+    : TileLayer
+
+```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Task<TextureTile>` | GetTexture(`TileId` tileId, `CancellationToken` cancellationToken = null) | Retrieves the texture data that will be rendered for the specified `Microsoft.Geospatial.TileId`. | 
+
+
+## `TextureTileLayerList`
+
+A serlizable list of `Microsoft.Maps.Unity.TextureTileLayer`s.
+```csharp
+public class Microsoft.Maps.Unity.TextureTileLayerList
+    : TileLayerList<TextureTileLayer>, IReadOnlyList<TextureTileLayer>, IReadOnlyCollection<TextureTileLayer>, IEnumerable<TextureTileLayer>, IEnumerable
+
+```
+
+## `TileLayer`
+
+Common base class for `Microsoft.Maps.Unity.TileLayer`s. These are specially handled components that must be associated  with a `Microsoft.Maps.Unity.MapRenderer`.
+```csharp
+public abstract class Microsoft.Maps.Unity.TileLayer
+    : MonoBehaviour
+
+```
+
+Events
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Action` | Changed | Event that is raised when the `Microsoft.Maps.Unity.TileLayer` needs to be refreshed. | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `void` | SetDirty() | Marks the `Microsoft.Maps.Unity.TileLayer` as dirty to trigger a refresh of the `Microsoft.Maps.Unity.TileLayer`'s data. | 
+
+
+## `TileLayerList<T>`
+
+A read-only list of `Microsoft.Maps.Unity.TileLayer`s associated with the `Microsoft.Maps.Unity.MapRenderer`. This list maintains a speific  ordering of `Microsoft.Maps.Unity.TileLayer`s which reflects their priority. Because `Microsoft.Maps.Unity.TileLayer`s are  `UnityEngine.MonoBehaviour`s, their lifetime is managed through Unity (not this list).
+```csharp
+public class Microsoft.Maps.Unity.TileLayerList<T>
+    : IReadOnlyList<T>, IReadOnlyCollection<T>, IEnumerable<T>, IEnumerable
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Int32` | Count | Gets the number of items in the list. | 
+| `T` | Item | Gets or sets the item at the specified index. | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | Contains(`T` item) | Determines whether this list contains a specific value. | 
+| `IEnumerator<T>` | GetEnumerator() | Returns an enumerator that iterates through a collection. | 
+| `Int32` | IndexOf(`T` item) | Determines the index of a specific item in this list. | 
+| `void` | ReorderHappened(`Int32` oldIndex, `Int32` newIndex) | If the underlying list object was reordered without notifying this class,  then re-perform the re-order and raise the appropriate events. | 
 
 
 ## `UnityWebRequestAwaiter`
