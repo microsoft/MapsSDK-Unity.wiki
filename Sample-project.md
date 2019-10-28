@@ -17,19 +17,19 @@ The stereo rendering mode is set to Single Pass Instanced.
 
 ## Example scenes
 
-#### MapPinExample.scene
+#### MapPinExample.unity
 
-This scene demonstrates how to use the `MapPin` system to pin `GameObjects` to the map.
+This scene demonstrates how to use the `MapPin` system to pin `GameObjects` to the map. The `MapContourLineLayer` is used to emphasize elevation.
 
 The MRTK input system is configured for panning, zooming, and rotating the map. For Windows Mixed Reality touch controllers, these actions are mapped to the right-hand controller.
 
-#### CityTourExample.scene
+#### CityTourExample.unity
 
 This scene continually animates the map to various locations around Seattle to demonstrate how the map can dynamically stream 3D data. 
 
 The `MapScene`-related APIs are used to chain the animations together.
 
-#### WeatherCubeExample.scene
+#### WeatherCubeExample.unity
 
 A scene intended for use with HoloLens/HoloLens 2. 
 
@@ -37,11 +37,17 @@ Displays the Space Needle with pre-canned weather information.
 
 MRTK's `BoundingBox` script is used to scale and rotate the map.
 
-#### MapServiceExample.scene
+#### MapServiceExample.unity
 
 Demonstrates how to use the `MapLocationFinder` to reverse geocode locations and display the results on a `MapRenderer`.
 
 This scene uses MRTK's input system to interact with the `MapRenderer` via motion controllers or hand controls. As locations are selected on the MapRenderer via these sorts of input, the selected location is reverse geocoded and the resulting address is displayed via a `MapPin`.
+
+#### HudExample.unity
+
+Displays a "2D"/flat map using `TextureTileLayer`s to overlay weather radar imagery and using `MapScene` animations to change the location of the map.
+
+The map is oriented to face the camera, i.e. stands up, so this is more similar to a 2D UI component that may be used in a heads-up display rather than as a 3D object in the scene.
 
 ## Mixed Reality Toolkit
 The project includes a drop of the Mixed Reality Toolkit to handle various tasks like controller tracking, rendering, and input management. 
