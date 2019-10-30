@@ -1,5 +1,7 @@
 The MapRenderer's SetMapScene API automatically handles animation of the map view. The MapScene instance will specify a target zoom level and location which the MapRenderer will animate to. 
 
+<img src="Content/MtFujiZoom.gif">
+
 The SetMapScene API returns a yieldable object that can be used within a co-routine to wait until the animation has completed. Note, it is **not** required to call the animation from a co-routine. If the yield-ing is not required, the object returned from SetMapScene can be ignored.
 
 ## MapScene types
