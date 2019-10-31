@@ -3,7 +3,6 @@ The [`MapContourLineLayer`](Microsoft.Maps.Unity#mapcontourlinelayer) enables re
 | <img src="Content/ContourLines-EagleMesa.png"> 
 | :--- 
 | <img src="Content/ContourLines-MtStHelens.png">
-| :--- 
 |  <img src="Content/ContourLines-NorthAbsarokaWilderness.png">
 
 To setup:
