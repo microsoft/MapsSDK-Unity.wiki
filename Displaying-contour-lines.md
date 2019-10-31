@@ -5,7 +5,6 @@ The [`MapContourLineLayer`](Microsoft.Maps.Unity#mapcontourlinelayer) enables re
 | <img src="Content/ContourLines-MtStHelens.png">
 | :--- 
 |  <img src="Content/ContourLines-NorthAbsarokaWilderness.png">
-| :--- 
 
 To setup:
 * Add a [`MapContourLineLayer`](Microsoft.Maps.Unity#mapcontourlinelayer) component to the MapRenderer's GameObject.
