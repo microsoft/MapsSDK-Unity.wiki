@@ -11,5 +11,3 @@ To setup:
 * Adjust interval, color and width as needed.
 
 <img src="Content/MapContourLineLayer.png">
-
-Elevation units are in meters.
