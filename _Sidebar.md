@@ -11,6 +11,7 @@
 * [[Animating with MapScenes]]
 * [[Raycasting the map]]
 * [[Customizing copyrights display]]
+* [[Displaying contour lines]]
 
 ---
 
