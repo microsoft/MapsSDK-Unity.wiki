@@ -99,6 +99,7 @@ Enum
 
 ## `MapLocationOptions`
 
+Encapsulates various options related to finding locations.
 ```csharp
 public class Microsoft.Maps.Unity.Search.MapLocationOptions
 

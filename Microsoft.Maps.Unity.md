@@ -18,12 +18,23 @@ Properties
 
 ## `DefaultTextureTileLayer`
 
-Encapsulates a `Microsoft.Maps.Unity.TextureTileLayer` that displays Bing Maps textures.
+Encapsulates a `Microsoft.Maps.Unity.TextureTileLayer` that displays Bing Maps imagery.
 ```csharp
 public class Microsoft.Maps.Unity.DefaultTextureTileLayer
     : TextureTileLayer
 
 ```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | AreLabelsEnabled | True if labels are included in the texture. | 
+| `Boolean` | AreRoadsEnabled | True if roads are included in the texture. | 
+| `MapImageryStyle` | ImageryStyle | The style to use for the imagery. | 
+| `MapImageryType` | ImageryType | The base imagery to use for the `Microsoft.Maps.Unity.TextureTileLayer`, aerial or symbolic. | 
+| `Boolean` | IsHillShadingEnabled | True if hill shading is enabled. Does not apply to `Microsoft.Maps.Unity.MapImageryType.Aerial`. | 
+
 
 Methods
 
@@ -65,6 +76,29 @@ Enum
 | --- | --- | --- | 
 | `0` | Normal | Default weight. | 
 | `1` | Bold | Thick stroked font weight. | 
+
+
+## `HttpTextureTileLayer`
+
+Provides tiles for a `Microsoft.Maps.Unity.TextureTileLayer`. The tiles are fetched by using the HTTP or HTTPS protocol.  Results are assumed to be JPEG or PNG, i.e. anything decodable by `UnityEngine.ImageConversion.LoadImage(UnityEngine.Texture2D,System.Byte[])`.
+```csharp
+public class Microsoft.Maps.Unity.HttpTextureTileLayer
+    : TextureTileLayer
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `String` | UrlFormatString | The UriFormat property accepts the following case-insensitive replacement strings:  {x}, {y}, {zoomLevel}, and {quadKey}. For more info about these replacement strings,  see Bing Maps Tile System. https://docs.microsoft.com/en-us/bingmaps/articles/bing-maps-tile-system | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Task<TextureTile>` | GetTexture(`TileId` tileId, `CancellationToken` cancellationToken = null) | Retrieves the texture data that will be rendered for the specified `Microsoft.Geospatial.TileId`. | 
 
 
 ## `IMapSceneAnimationController`
@@ -176,6 +210,46 @@ public class Microsoft.Maps.Unity.MapCopyrightLayer
 
 ```
 
+## `MapImageryStyle`
+
+The style to apply to the imagery. This does not apply to `Microsoft.Maps.Unity.MapImageryType.Aerial`.
+```csharp
+public enum Microsoft.Maps.Unity.MapImageryStyle
+    : Enum, IComparable, IFormattable, IConvertible
+
+```
+
+Enum
+
+| Value | Name | Summary | 
+| --- | --- | --- | 
+| `0` | Light | The default symbolic imagery style. | 
+| `1` | Dark | A dark version of the default `Microsoft.Maps.Unity.MapImageryStyle.Light` style. | 
+| `2` | CanvasLight | A simplified version of the map which also has some of the details such as hill shading disabled. | 
+| `3` | CanvasDark | A dark version of the `Microsoft.Maps.Unity.MapImageryStyle.CanvasLight` style. | 
+| `4` | CanvasGray | A grayscale version of the `Microsoft.Maps.Unity.MapImageryStyle.CanvasLight` style. | 
+| `5` | HighContrastLight | A high contrast style. | 
+| `6` | HighContrastDark | A dark version of the `Microsoft.Maps.Unity.MapImageryStyle.HighContrastLight` style. | 
+| `7` | Vibrant | The vibrant style. | 
+
+
+## `MapImageryType`
+
+The type of imagery to use for the `Microsoft.Maps.Unity.DefaultTextureTileLayer`.
+```csharp
+public enum Microsoft.Maps.Unity.MapImageryType
+    : Enum, IComparable, IFormattable, IConvertible
+
+```
+
+Enum
+
+| Value | Name | Summary | 
+| --- | --- | --- | 
+| `0` | Symbolic | Symbolic imagery. | 
+| `1` | Aerial | Aerial imagery. | 
+
+
 ## `MapLabel`
 
 This component is used to transfer labeling information to a GameObject.
@@ -190,7 +264,7 @@ Fields
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Style` | Style | Gets or sets the recommended styling information for this label. | 
-| `String` | Text | Gets or sets the test of the label. | 
+| `String` | Text | Gets or sets the text of the label. | 
 
 
 ## `MapLabelLayer`
@@ -274,7 +348,7 @@ Properties
 
 ## `MapRenderer`
 
-Includes RayCasting specific logic for the MapRenderer.
+Includes RayCasting specific logic for the `Microsoft.Maps.Unity.MapRenderer`.
 ```csharp
 public class Microsoft.Maps.Unity.MapRenderer
     : MonoBehaviour
@@ -367,20 +441,35 @@ Static Methods
 
 ## `MapRendererTransformExtensions`
 
-Helpers to transform between Unity's world and local spaces to the geographic coordinate system of the MapRenderer.
+Helpers to transform between Unity's world and local spaces to the geographic coordinate system of the `Microsoft.Maps.Unity.MapRenderer`.
 ```csharp
 public static class Microsoft.Maps.Unity.MapRendererTransformExtensions
 
 ```
 
+Static Fields
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Double` | EquatorialCircumferenceInWgs84Meters | The WGS84 ellipsoid circumference measured in meters. | 
+| `Double` | TwoPi | Constat for 2 * Math.PI. | 
+
+
 Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Vector3` | TransformLatLonAltToWorld(this `MapRenderer` mapRenderer, `LatLonAlt` location) | Transforms an XYZ point in world space to a LatLonAlt. | 
-| `LatLon` | TransformWorldToLatLon(this `MapRenderer` mapRenderer, `Vector3` worldSpacePoint) | Transforms an XYZ point in world space to a LatLon. | 
-| `LatLonAlt` | TransformWorldToLatLonAlt(this `MapRenderer` mapRenderer, `Vector3` worldSpacePoint) | Transforms an XYZ point in world space to a LatLonAlt. | 
-| `Vector2D` | TransformWorldToMercator(this `MapRenderer` mapRenderer, `Vector3` worldSpacePoint) | Transforms an XYZ point in world space to a Mercator position. | 
+| `Vector3` | TransformLatLonAltToWorldPoint(this `MapRenderer` mapRenderer, `LatLonAlt` location) | Transforms an XYZ point in world space to a `Microsoft.Geospatial.LatLonAlt`. | 
+| `Vector2D` | TransformLocalDirectionToMercator(this `MapRenderer` mapRenderer, `Vector3` directionInLocalSpace) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a direction in Mercator space. | 
+| `Vector2D` | TransformLocalDirectionToMercator(`Vector3` directionInLocalSpace, `Double` zoomLevel) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a direction in Mercator space. | 
+| `Vector2D` | TransformLocalPointToMercator(this `MapRenderer` mapRenderer, `Vector3` pointInLocalSpace) | Transforms an XYZ point in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a Mercator position. | 
+| `Vector2D` | TransformLocalPointToMercatorWithAltitude(this `MapRenderer` mapRenderer, `Vector3` pointInLocalSpace, `Double&` altitudeInMeters, `Double&` mercatorScale) | Transforms an XYZ point in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a Mercator position. Includes the altitude  measured as meters from the WGS84 ellipsoid. | 
+| `Vector2D` | TransformWorldDirectionToMercator(this `MapRenderer` mapRenderer, `Vector3` directionInWorldSpace) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a direction in Mercator space. | 
+| `Vector2D` | TransformWorldDirectionToMercator(this `MapRenderer` mapRenderer, `Vector3` directionInWorldSpace, `Double` zoomLevel) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a direction in Mercator space. | 
+| `LatLon` | TransformWorldPointToLatLon(this `MapRenderer` mapRenderer, `Vector3` pointInWorldSpace) | Transforms an XYZ point in world space to a `Microsoft.Geospatial.LatLon`. | 
+| `LatLonAlt` | TransformWorldPointToLatLonAlt(this `MapRenderer` mapRenderer, `Vector3` pointInWorldSpace) | Transforms an XYZ point in world space to a `Microsoft.Geospatial.LatLonAlt`. | 
+| `Vector2D` | TransformWorldPointToMercator(this `MapRenderer` mapRenderer, `Vector3` pointInWorldSpace) | Transforms an XYZ point in world space to a Mercator position. | 
+| `Vector2D` | TransformWorldPointToMercatorWithAltitude(this `MapRenderer` mapRenderer, `Vector3` pointInWorldSpace, `Double&` altitudeInMeters, `Double&` mercatorScale) | Transforms an XYZ point in world space to a Mercator position. | 
 
 
 ## `MapScaleRatioExtensions`
@@ -478,6 +567,7 @@ Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `void` | GetLocationAndZoomLevel(`LatLon&` location, `Double&` zoomLevel) |  | 
+
 
 ## `MapSceneOfLocationAndZoomLevel`
 
@@ -659,13 +749,6 @@ public abstract class Microsoft.Maps.Unity.TileLayer
 
 ```
 
-Events
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Action` | Changed | Event that is raised when the `Microsoft.Maps.Unity.TileLayer` needs to be refreshed. | 
-
-
 Methods
 
 | Type | Name | Summary | 
@@ -697,7 +780,6 @@ Methods
 | `Boolean` | Contains(`T` item) | Determines whether this list contains a specific value. | 
 | `IEnumerator<T>` | GetEnumerator() | Returns an enumerator that iterates through a collection. | 
 | `Int32` | IndexOf(`T` item) | Determines the index of a specific item in this list. | 
-| `void` | ReorderHappened(`Int32` oldIndex, `Int32` newIndex) | If the underlying list object was reordered without notifying this class,  then re-perform the re-order and raise the appropriate events. | 
 
 
 ## `UnityWebRequestAwaiter`

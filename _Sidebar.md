@@ -15,7 +15,7 @@
 
 ---
 
-**Reference - 0.4.0**
+**Reference - 0.4.1**
 * [Microsoft.Geospatial](Microsoft.Geospatial)
     * [AltitudeReference](Microsoft.Geospatial#altitudereference)
     * [Constants](Microsoft.Geospatial#constants)
@@ -34,12 +34,15 @@
     * [DefaultTextureTileLayer](Microsoft.Maps.Unity#defaulttexturetilelayer)
     * [FontStyle](Microsoft.Maps.Unity#fontstyle)
     * [FontWeight](Microsoft.Maps.Unity#fontweight)
+    * [HttpTextureTileLayer](Microsoft.Maps.Unity#httptexturetilelayer)
     * [IMapSceneAnimationController](Microsoft.Maps.Unity#imapsceneanimationcontroller)
     * [Intersection](Microsoft.Maps.Unity#intersection)
     * [LatLonWrapper](Microsoft.Maps.Unity#latlonwrapper)
     * [MapConstants](Microsoft.Maps.Unity#mapconstants)
     * [MapContourLineLayer](Microsoft.Maps.Unity#mapcontourlinelayer)
     * [MapCopyrightLayer](Microsoft.Maps.Unity#mapcopyrightlayer)
+    * [MapImageryStyle](Microsoft.Maps.Unity#mapimagerystyle)
+    * [MapImageryType](Microsoft.Maps.Unity#mapimagerytype)
     * [MapLabel](Microsoft.Maps.Unity#maplabel)
     * [MapLabelLayer](Microsoft.Maps.Unity#maplabellayer)
     * [MapLayer](Microsoft.Maps.Unity#maplayer)

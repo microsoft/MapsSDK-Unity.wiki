@@ -28,8 +28,10 @@ Static Fields
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
+| `Double` | DegreesPerRadian | The number of degrees in a radian (180 / PI).  This is not an exact value.  This value can be used for conversion from radians to degrees.  For example: degreeAngle = radianAngle * DegreesPerRadian | 
 | `Double` | MaximumMercatorLatitudeInRadians | Maximum Latitude. Anything above this will be pinned. | 
 | `Double` | MinimumMercatorLatitudeInRadians | Minimum Latitude. Anything below this will be pinned. | 
+| `Double` | RadiansPerDegree | The number of radians in a degree (PI / 180).  This is not an exact value.  This value can be used for conversion from degrees to radians.  For example: radianAngle = degreeAngle * RadiansPerDegree | 
 
 
 ## `GeoBoundingBox`
@@ -47,6 +49,7 @@ Properties
 | --- | --- | --- | 
 | `LatLon` | BottomLeft | The minimum coordinate for the GeoBoundingBox. | 
 | `LatLon` | Center | The center of the GeoBoundingBox. | 
+| `IEnumerable<LatLon>` | Corners | Enumerates each of the corners in this box. | 
 | `LatLon` | TopRight | The maximum coordinate for the GeoBoundingBox. | 
 
 
@@ -59,6 +62,8 @@ Methods
 | `Int32` | GetHashCode() |  | 
 | `Boolean` | Intersects(`LatLon` location) | Returns true if the specified location is in this GeoBoundingBox or intersects the edge of this GeoBoundingBox. | 
 | `Boolean` | Intersects(`GeoBoundingBox` other) | Returns true if the specified location is in this GeoBoundingBox or intersects the edge of this GeoBoundingBox. | 
+| `Boolean` | Overlaps(`IList<LatLon>` ring) | Tests whether this bounding box overlaps the provided polygon. | 
+| `Boolean` | Overlaps(`LatLon` p1, `LatLon` p2) | Tests whether this bounding box overlaps the provided polygon. | 
 | `MercatorBoundingBox` | ToMercatorBoundingBox() | Returns the MercatorBoundingBox for this BoundingBox. | 
 | `String` | ToString() |  | 
 
@@ -68,7 +73,7 @@ Methods
 Represents Latitude + Longitude.
 ```csharp
 public struct Microsoft.Geospatial.LatLon
-    : IEquatable<LatLon>
+    : #=zeFMQSxQa3_ueOxTpiV_i2ggB56Y9, IEquatable<LatLon>
 
 ```
 
@@ -93,6 +98,7 @@ Methods
 | `Boolean` | Equals(`LatLon&` other) |  | 
 | `Int32` | GetHashCode() |  | 
 | `Boolean` | IsOnTheEdgeOfTheWorld() | Check if a vertex lies on the edge of the world, from -180 to 180 longitude, and from -90 to 90 latitude | 
+| `Boolean` | Overlaps(`IList<LatLon>` ring) | Determines if the point is inside or outside the ring. Uses the crossing count algorithm  to count the number of times a horizontal ray from the point  crosses the ring. It is assumed that though the ring is closed, it does not duplicate  the first vertex. | 
 | `void` | Read(`BinaryReader` reader) | Hydrate the contents from binary storage. Expected order of data is Longitude, Latitude. | 
 | `Vector2D` | ToMercatorPosition() | Returns the Mercator position x,y where x and y are in the range [-0.5,0.5]. | 
 | `String` | ToString() |  | 
@@ -116,6 +122,7 @@ Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
+| `LatLon` | CreateFromRadians(`Double` latitudeInRadians, `Double` longitudeInRadians) | Initializes a new instance of the `Microsoft.Geospatial.LatLon`  structure using radians. | 
 | `Double` | DegreesToRadians(`Double` degrees) |  | 
 | `Double` | MercatorToWgs84Latitude(`Double` mercatorUnitLatitude) | Converts from Mercator unit latitude value (-0.5...0.5) to WGS 84 latitudes in radians (-PI/2...PI/2). | 
 | `Double` | RadiansToDegrees(`Double` radians) |  | 
@@ -190,7 +197,7 @@ Methods
 Encompasses a single Tile Id    At level of detail 0, there is one tile with a value of 1 ("").  At level of detail 1, there are four tiles with values of 4 ("0"), 5 ("1"), 6 ("2"), 7 ("3").  At level of detail 2, there are sixteen tiles with value starting at 16 ("00").
 ```csharp
 public struct Microsoft.Geospatial.TileId
-    : IEquatable<TileId>
+    : #=zeFMQSxQa3_ueOxTpiV_i2ggB56Y9, IEquatable<TileId>
 
 ```
 
@@ -242,7 +249,7 @@ Static Methods
 Encapsulates the value of a tile level-of-detail.
 ```csharp
 public struct Microsoft.Geospatial.TileLevelOfDetail
-    : IComparable<TileLevelOfDetail>
+    : #=zeFMQSxQa3_ueOxTpiV_i2ggB56Y9, IComparable<TileLevelOfDetail>
 
 ```
 
@@ -297,8 +304,13 @@ Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `GeoBoundingBox` | CalculateGeoBoundingBox(this `TileId` tileId) | Calculates the bounding box for the provided tile id. | 
+| `void` | CalculateBounds(this `TileId` tileId, `Double&` westLongitudeInDegrees, `Double&` eastLongitudeInDegrees, `Double&` southLatitudeInDegrees, `Double&` northLatitudeInDegrees) | Calculates the bounding box for this tile id. | 
+| `LatLon` | CalculateCenter(this `TileId` tileId) | Calculates the center, in lat/lon space, of this tile id. | 
+| `GeoBoundingBox` | CalculateGeoBoundingBox(this `TileId` tileId) | Calculates the bounding box for this tile id. | 
 | `TileLevelOfDetail` | CalculateLevelOfDetail(this `TileId` tileId) | Calculates the TileLevelOfDetail for the TileId. | 
+| `void` | CalculateSidePlanes(this `TileId` tileId, `#=zJZtIRmkSU4gdsiyB64GEvHiH4ZCWZUG5dccWkvs=&` west, `#=zJZtIRmkSU4gdsiyB64GEvHiH4ZCWZUG5dccWkvs=&` east, `#=zJZtIRmkSU4gdsiyB64GEvHiH4ZCWZUG5dccWkvs=&` south, `#=zJZtIRmkSU4gdsiyB64GEvHiH4ZCWZUG5dccWkvs=&` north) | Gets the planes that run along the four sides of this tile id. | 
+| `#=zAySmbb_tlmD8JErXFtq40mS48qgT` | CalculateTileBorders(this `TileId` tileId, `LatLon` point) | Given a point, calculates if the point falls on a tile border or not.  If the point is on a corner, then the point will fall into two sides. | 
+| `#=zAySmbb_tlmD8JErXFtq40mS48qgT` | CalculateTileBorders(this `GeoBoundingBox` tileBoundingBox, `LatLon` point) | Given a point, calculates if the point falls on a tile border or not.  If the point is on a corner, then the point will fall into two sides. | 
 | `void` | GetChildren(this `TileId` tileId, `TileId[]` output) | Fills out the specified array with the immediate children of this tile. | 
 | `void` | GetChildrenTileIds(this `TilePosition` tilePosition, `TileId[]` output) | Fills out the specified array with the immediate children as TileIds. | 
 | `IEnumerable<TileId>` | GetCoveredTileIds(`MercatorBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TileIds that cover the specified MercatorBoundingBox at the given level of detail. The enumeration  starts in the upper left tile and ends at the lower right tile. | 
