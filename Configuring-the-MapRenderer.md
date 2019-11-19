@@ -75,6 +75,8 @@ Importantly, the `ENABLE_ELEVATION_TEXTURE` keyword used by the shaders will nee
 ## DefaultTextureTileLayer
  A [TextureTileLayer](Microsoft.Maps.Unity#texturetilelayer) specifies which texture source to use for map tiles. The MapRenderer will automatically be instantiated with the DefaultTextureTileLayer.
 
+<img src="Content/MapRenderer-DefaultTextureTileLayer.png">
+
 The DefaultTextureTileLayer specifically uses Bing Maps imagery and can be configured to use different styles and variations of this imagery. The default setting is to use aerial imagery.
 
 | <img src="Content/TextureTileLayer-Aerial-RoadsAndLabels.png" width="512"> | <img src="Content/TextureTileLayer-Symbolic-Light.png" width="512"> | <img src="Content/TextureTileLayer-Symbolic-Dark.png" width="512"> |
