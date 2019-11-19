@@ -5,7 +5,7 @@
 **[[Sample project]]**
 
 **Overview**
-* [[Configuring the MapRenderer]]
+* [Configuring the map](Configuring-the-MapRenderer)
 * [Attaching GameObjects](Attaching-GameObjects-to-the-map)
 * [Adding labels](Adding-labels-to-the-map)
 * [Animating the map](Animating-with-MapScenes)
