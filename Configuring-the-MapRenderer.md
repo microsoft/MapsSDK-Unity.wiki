@@ -72,14 +72,14 @@ For reference, shaders are checked into the repo [here](https://github.com/Micro
 
 Importantly, the `ENABLE_ELEVATION_TEXTURE` keyword used by the shaders will need to be maintained. Certain draw calls for the terrain require an elevation texture while others do not.
 
-## TextureTileLayers
- A texture tile layer specifies which texture source to use for texture map tiles. The MapRenderer will automatically be instantiated with the DefaultTextureTileLayer.
+## DefaultTextureTileLayer
+ A [TextureTileLayer](Microsoft.Maps.Unity#texturetilelayer) specifies which texture source to use for map tiles. The MapRenderer will automatically be instantiated with the DefaultTextureTileLayer.
 
 The DefaultTextureTileLayer specifically uses Bing Maps imagery and can be configured to use different styles and variations of this imagery. The default setting is to use aerial imagery.
 
 | <img src="Content/TextureTileLayer-Aerial-RoadsAndLabels.png" width="512"> | <img src="Content/TextureTileLayer-Symbolic-Light.png" width="512"> | <img src="Content/TextureTileLayer-Symbolic-Dark.png" width="512"> |
 |---- |---- |---- |
-| Aerial, Roads & Labels | Light | Dark | High Contast |
+| Aerial, Roads & Labels | Light | Dark |
 
 ## Quality settings
 The quality, i.e. the level of detail, rendered by the map for a given zoom level can be modified in the quality settings. This allows for increasing or decreasing the quality of the map data that is rendered. 
