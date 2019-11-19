@@ -6,11 +6,11 @@
 
 **Overview**
 * [[Configuring the MapRenderer]]
-* [[Attaching GameObjects to the map]]
-* [[Adding labels to the map]]
-* [[Animating with MapScenes]]
-* [[Raycasting the map]]
-* [[Customizing copyrights display]]
+* [Attaching GameObjects](Attaching-GameObjects-to-the-map)
+* [Adding labels](Adding-labels-to-the-map)
+* [Animating the map](Animating-with-MapScenes)
+* [Raycasting](Raycasting-the-map)
+* [Customizing copyrights](Customizing-copyrights-display)
 * [[Displaying contour lines]]
 
 ---
