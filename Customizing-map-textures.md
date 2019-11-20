@@ -13,11 +13,11 @@ A default implementation is provided by the [DefaultTextureTileLayer](Microsoft.
 ## Stacking layers
 Moreover, TextureTileLayers can be stacked. This allows for different texture sources to be overlaid on top of one another, e.g. a transparent weather texture can be overlaid on-top of the DefaultTextureTileLayer's base imagery.
 
-<img src="Content/HttpTextureTileLayer-Weather.png"/>
+<img src="Content/HttpTextureTileLayer-Weather.png" width="400"/>
 
 The order of the layers can be configured through the MapRenderer's Editor UI. Layers can be dragged up or down the list to rearrange the priority.
 
-<img src="Content/TextureTileLayerList.png" width="400"/>
+<img src="Content/TextureTileLayerList.png"/>
 
 Up to 4 texture tile layers can be applied  to the map.
 
