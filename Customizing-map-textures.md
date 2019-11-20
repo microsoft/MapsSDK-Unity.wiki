@@ -44,7 +44,21 @@ In general, TextureTileLayers can be used to provide data from a variety of sour
 
 A TextureTileLayer implementation must provide a `GetTexture` method.
 
-   TODO
+```C#
+public class FooTextureTileLayer : TextureTileLayer
+{
+    public override async Task<TextureTile> GetTexture(TileId tileId, CancellationToken cancellationToken = default)
+    {
+        // Request, load, and/or process data asynchronously...
+
+        // For PNG/JPG...
+        return TextureTile.FromImageData(/*...*/);
+
+        // For GPU consumable format (RGB24, RGBA32, etc...)
+        return TextureTile.FromRawData(/*...*/);
+    }
+}
+```
 
 `GetTexture` is called asynchronously-- not on the Unity thread. So web requests or file IO can be performed here without impacting framerate.
 
