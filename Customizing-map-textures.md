@@ -21,6 +21,8 @@ The order of the layers can be configured through the MapRenderer's Editor UI. L
 
 Up to 4 texture tile layers can be applied  to the map.
 
+Transparency is represented in the alpha channel of the texture and assumed to not to be premultiplied into the color channels.
+
 ## HTTP texture sources
 A common scenario is to request textures from a remote server. The [HttpTextureTileLayer](Microsoft.Maps.Unity#httptexturetilelayer) provided as part of the SDK makes this simpler.
 
