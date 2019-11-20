@@ -21,8 +21,10 @@ The order of the layers can be configured through the MapRenderer's Editor UI. L
 
 Up to 4 texture tile layers can be applied  to the map.
 
-## HttpTextureTileLayer
-A common scenario is to request textures from a remote server. The HttpTextureTileLayer provided as part of the SDK makes this process easier. Tiled data sources are typically requested by a standardized X, Y and zoom level format.
+## HTTP texture sources
+A common scenario is to request textures from a remote server. The [HttpTextureTileLayer](Microsoft.Maps.Unity#httptexturetilelayer) provided as part of the SDK makes this simpler.
+
+Tiled data sources are typically requested by a standardized X, Y and zoom level format.
 
 To use the HttpTextureTileLayer, specify a URL with the **these** placeholders, e.g.:
 
