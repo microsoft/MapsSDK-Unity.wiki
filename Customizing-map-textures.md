@@ -26,7 +26,7 @@ A common scenario is to request textures from a remote server. The [HttpTextureT
 
 Tiled data sources are typically requested by a standardized X, Y and zoom level format.
 
-To use the HttpTextureTileLayer, specify a URL with the **these** placeholders, e.g.:
+To use the HttpTextureTileLayer, specify a URL with the **these** placeholders:
 
 > http[]()://www.\<web service name\>.com/{**x**}/{**y**}/{**zoomlevel**}
 
