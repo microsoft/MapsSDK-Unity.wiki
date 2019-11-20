@@ -32,5 +32,19 @@ To use the HttpTextureTileLayer, specify a URL with the **these** placeholders:
 
 This format can be adapted to actual URLs.
 
-## Implementing a TextureTileLayer
- TODO
+## Implementing a custom TextureTileLayer
+If a different data source is required or the HttpTextureTileLayer does not work with a specific tile format, a custom implementation can be created by extending from the TextureTileLayer.
+
+In general, TextureTileLayers can be used to provide data from a variety of sources:
+* Remote servers
+* Local disk
+* Textures generated procedurally
+
+A TextureTileLayer implementation must provide a `GetTexture` method.
+
+   TODO
+
+`GetTexture` is called asynchronously-- not on the Unity thread. So web requests or file IO can be performed here without impacting framerate.
+
+
+
