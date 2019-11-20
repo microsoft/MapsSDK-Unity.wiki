@@ -34,7 +34,7 @@ To use the HttpTextureTileLayer, specify a URL with the **these** placeholders:
 
 > http[]()://www.\<web service name\>.com/{**x**}/{**y**}/{**zoomlevel**}
 
-This format can be adapted to actual URLs.
+<img src="Content/HttpTextureTileLayer.png"/>
 
 ## Implementing a custom TextureTileLayer
 If a different data source is required or the HttpTextureTileLayer does not work with a specific tile format, a custom implementation can be created by extending from the TextureTileLayer.
