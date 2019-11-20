@@ -8,7 +8,7 @@ The content used to render the map, including the textures, are also spatially d
 
 The texture source used to render the map can be configured via the [TextureTileLayer](Microsoft.Maps.Unity#TextureTileLayer) system. The map calls into a layer to request the textures relevant for the given view. The layer is responsible for requesting and providing texture data on a per-tile basis. 
 
-A default implementation is provided by the [DefaultTextureTileLayer](MapRenderer#defaulttexturetilelayer) which uses Bing Maps imagery.
+A default implementation is provided by the [DefaultTextureTileLayer](Configuring-the-MapRenderer#defaulttexturetilelayer) which uses Bing Maps imagery.
 
 ## HttpTextureTileLayer
 A common scenario is to request textures from a remote server. The [HttpTextureTileLayer](Microsoft.Maps.Unity#httptexturetilelayer) provided as part of the SDK makes this simpler.
