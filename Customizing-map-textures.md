@@ -25,7 +25,7 @@ Up to 4 texture tile layers can be applied  to the map.
 
 Transparency is represented in the alpha channel of the texture and assumed to not to be premultiplied into the color channels.
 
-## HTTP texture sources
+## HttpTextureTileLayer
 A common scenario is to request textures from a remote server. The [HttpTextureTileLayer](Microsoft.Maps.Unity#httptexturetilelayer) provided as part of the SDK makes this simpler.
 
 Tiled data sources are typically requested by a standardized X, Y and zoom level format.
