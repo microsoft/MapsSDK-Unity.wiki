@@ -1,17 +1,23 @@
-# WIP
+The content of the map is spatially organized into Mercator tiles.
 
-The content of the map is spatially organized into Mercator tiles. This is described in more detail [here](https://docs.microsoft.com/en-us/bingmaps/articles/bing-maps-tile-system).
+| <img src="https://docs.microsoft.com/en-us/bingmaps/articles/media/209e5af1-34c1-45f6-ba24-41df3e1a1b10.jpg" width="400"/> |
+| :---: |
+| [_Bing Maps tile system_](https://docs.microsoft.com/en-us/bingmaps/articles/bing-maps-tile-system) |
 
-One of the most important sources of content that map uses is texture data. A texture will be overlaid on the map for each visible tile.
+The content used to render the map, including the textures, are also spatially divided into these Mercator tiles. 
 
-The textures used to render the map are configurable via the [TextureTileLayer](Microsoft.Maps.Unity#TextureTileLayer) abstraction. A TextureTileLayer is responsible for requesting and providing texture data on a per-tile basis. The map calls into the layer to request the textures relevant for the given view.
+The texture source used to render the map can be configured via the [TextureTileLayer](Microsoft.Maps.Unity#TextureTileLayer) system. The map calls into a layer to request the textures relevant for the given view. The layer is responsible for requesting and providing texture data on a per-tile basis. 
 
-A default implementation is provided by the [DefaultTextureTileLayer](Microsoft.Maps.Unity#DefaultTextureTileLayer) which uses Bing Maps imagery to provide texture data. More details about the default layer are provided [here](Configuring-the-MapRenderer#defaulttexturetilelayer).
+A default implementation is provided by the [DefaultTextureTileLayer](Microsoft.Maps.Unity#DefaultTextureTileLayer) which uses Bing Maps imagery. More details about the default layer are provided [here](Configuring-the-MapRenderer#defaulttexturetilelayer).
 
 ## Stacking layers
-Moreover, TextureTileLayers can be stacked. This allows for different textures to be overlaid on top of one another, e.g. a transparent weather texture can be overlaid on-top of the DefaultTextureTileLayer's base imagery.
+Moreover, TextureTileLayers can be stacked. This allows for different texture sources to be overlaid on top of one another, e.g. a transparent weather texture can be overlaid on-top of the DefaultTextureTileLayer's base imagery.
+
+<img src="Content/HttpTextureTileLayer-Weather.png" width="400"/>
 
 The order of the layers can be configured through the MapRenderer's Editor UI. Layers can be dragged up or down the list to rearrange the priority.
+
+<img src="Content/TextureTileLayerList.png" width="400"/>
 
 Up to 4 texture tile layers can be applied  to the map.
 
