@@ -73,7 +73,7 @@ For reference, shaders are checked into the repo [here](https://github.com/Micro
 Importantly, the `ENABLE_ELEVATION_TEXTURE` keyword used by the shaders will need to be maintained. Certain draw calls for the terrain require an elevation texture while others do not.
 
 ## DefaultTextureTileLayer
- A [TextureTileLayer](Microsoft.Maps.Unity#texturetilelayer) specifies which texture source to use for map tiles. The MapRenderer will automatically be instantiated with the DefaultTextureTileLayer.
+ A [TextureTileLayer](Customizing-map-textures) specifies which texture source to use for map tiles. The MapRenderer will automatically be instantiated with the DefaultTextureTileLayer.
 
 <img src="Content/MapRenderer-DefaultTextureTileLayer.png">
 
