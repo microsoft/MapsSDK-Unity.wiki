@@ -1,8 +1,8 @@
-The MapPin component can be added to GameObjects which you want to attach to the MapRenderer at a specific lat-lon. When attached, the MapRenderer will take over management of the MapPin GameObject's transform.
+The MapPin component can be added to GameObjects which you want to attach to the MapRenderer at a specific lat-lon. When attached, the MapRenderer will take over positioning of the MapPin's Transform component.
 
 <img src="Content/MtFujiZoom.gif">
 
-There are two approaches that can be used to attach a MapPin to a MapRenderer. Both approaches are used in the demo scene.
+There are two approaches that can be used to attach a MapPin to a MapRenderer. Both approaches are used in the sample project.
 
 ## Adding a child MapPin to the MapRenderer
 
