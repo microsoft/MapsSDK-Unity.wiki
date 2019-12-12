@@ -84,8 +84,8 @@ The DefaultTextureTileLayer specifically uses Bing Maps imagery and can be confi
 | Aerial, Roads & Labels | Symbolic Light | Symbolic Dark |
 
 ## Quality settings
-The quality, i.e. the level of detail, rendered by the map for a given zoom level can be modified in the quality settings. This allows for increasing or decreasing the quality of the map data that is rendered. 
+The quality, i.e. the level of detail, rendered by the map for a given zoom level can be modified in the quality settings. Similarly, the maximum size reserved for caching data can be configured here as well.
 
 ![MapRenderer-QualitySettings](Content/MapRenderer-QualitySettings.png)
 
-It is important to note that this can have a large impact on performance. The trade-off being higher quality will come with a higher performance impact. Lowering the quality may be beneficial on devices that are performance constrained.
+It is important to note that the level of detail offset can have a large impact on performance. The trade-off being higher quality will come with a higher performance impact where the cache size will grow more quickly. Lowering the quality may be beneficial on devices that are performance constrained.
