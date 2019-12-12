@@ -302,7 +302,7 @@ Properties
 
 ## `MapPin`
 
-A MapPin can be used to pin a GameObject to the map at a specified coordinate.
+A MapPin can be used to pin a `UnityEngine.GameObject` to a `Microsoft.Maps.Unity.MapRenderer` at a specified  `Microsoft.Geospatial.LatLon` and altitude.
 ```csharp
 public class Microsoft.Maps.Unity.MapPin
     : Pinnable
@@ -313,16 +313,16 @@ Fields
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Double` | Altitude | The altitude above the specified `Microsoft.Maps.Unity.MapPin.AltitudeReference`. | 
-| `AltitudeReference` | AltitudeReference | The altitude reference to use for the location. By default, uses a Surface altitude reference.  If unsure what altitude reference to use, stick with the default. If data is known to be in a specific reference system,  e.g. Ellipsoid, then this value must be updated accordingly. | 
-| `Action<MapPin, LatLon>` | LocationChanged | Action that is invoked when the Location of the MapPin is changed. | 
+| `Double` | Altitude | The altitude in meters above the specified `Microsoft.Maps.Unity.MapPin.AltitudeReference`. | 
+| `AltitudeReference` | AltitudeReference | The altitude reference to use for the location. By default, uses `Microsoft.Geospatial.AltitudeReference.Surface`. If unsure what  AltitudeReference to use, stick with the default. If data is known to be in a specific reference system,  e.g. `Microsoft.Geospatial.AltitudeReference.Ellipsoid`, then this value must be updated accordingly. | 
+| `Action<MapPin, LatLon>` | LocationChanged | Action that is invoked when the `Microsoft.Maps.Unity.MapPin.Location` is changed. | 
 
 
 Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `LatLon` | Location | The location of the MapPin. | 
+| `LatLon` | Location | The location of the `Microsoft.Maps.Unity.MapPin`. | 
 
 
 ## `MapPinLayer`
@@ -379,6 +379,7 @@ Properties
 | `Single` | MapHeight | The height of the map with global scale applied, i.e. LocalMapHeight * transform.lossyScale.y. | 
 | `IReadOnlyList<MapLayer>` | MapLayers | The MapLayers associated with this MapRenderer. | 
 | `MapTerrainType` | MapTerrainType | The type of terrain used for rendering the map. | 
+| `Int64` | MaxCacheSizeInBytes | The maximum possible cache size used by `Microsoft.Maps.Unity.MapRenderer`s.  Modifications to this value have no effect once the `Microsoft.Maps.Unity.MapRenderer` has been enabled. | 
 | `Single` | MaximumZoomLevel | The maximum zoom level to enforce on the map. 1.0 is the smallest possible zoom level value, and 20.0 is the largest. | 
 | `Single` | MinimumZoomLevel | The minimum zoom level to enforce on the map. 1.0 is the smallest possible zoom level value, and 20.0 is the largest. | 
 | `Boolean` | ShowMapDataInEditor | If true, during edit mode shows map data. Data usage in the editor will apply to the specified Bing maps key. | 
@@ -677,6 +678,7 @@ Fields
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
+| `Boolean` | IsLayerSynchronized | If true, synchronizes this `UnityEngine.GameObject`'s and it's childrens' layers to the same value as the  associated `Microsoft.Maps.Unity.MapRenderer`'s layer. | 
 | `AnimationCurve` | ScaleCurve | The scale of the Pinnable relative to ZoomLevel. | 
 | `Boolean` | UseRealWorldScale | If true, the ScaleCurve is relative to the real-world scale at a given zoom level. As the map zooms out, size falls off  exponentially. If false, the ScaleCurve represents the direct scale of the MapPin at a given zoom level. | 
 

@@ -73,7 +73,7 @@ Methods
 Represents Latitude + Longitude.
 ```csharp
 public struct Microsoft.Geospatial.LatLon
-    : #=zeFMQSxQa3_ueOxTpiV_i2ggB56Y9, IEquatable<LatLon>
+    : IEquatable<LatLon>
 
 ```
 
@@ -197,7 +197,7 @@ Methods
 Encompasses a single Tile Id    At level of detail 0, there is one tile with a value of 1 ("").  At level of detail 1, there are four tiles with values of 4 ("0"), 5 ("1"), 6 ("2"), 7 ("3").  At level of detail 2, there are sixteen tiles with value starting at 16 ("00").
 ```csharp
 public struct Microsoft.Geospatial.TileId
-    : #=zeFMQSxQa3_ueOxTpiV_i2ggB56Y9, IEquatable<TileId>
+    : IEquatable<TileId>
 
 ```
 
@@ -249,7 +249,7 @@ Static Methods
 Encapsulates the value of a tile level-of-detail.
 ```csharp
 public struct Microsoft.Geospatial.TileLevelOfDetail
-    : #=zeFMQSxQa3_ueOxTpiV_i2ggB56Y9, IComparable<TileLevelOfDetail>
+    : IComparable<TileLevelOfDetail>
 
 ```
 
@@ -308,9 +308,6 @@ Static Methods
 | `LatLon` | CalculateCenter(this `TileId` tileId) | Calculates the center, in lat/lon space, of this tile id. | 
 | `GeoBoundingBox` | CalculateGeoBoundingBox(this `TileId` tileId) | Calculates the bounding box for this tile id. | 
 | `TileLevelOfDetail` | CalculateLevelOfDetail(this `TileId` tileId) | Calculates the TileLevelOfDetail for the TileId. | 
-| `void` | CalculateSidePlanes(this `TileId` tileId, `#=zJZtIRmkSU4gdsiyB64GEvHiH4ZCWZUG5dccWkvs=&` west, `#=zJZtIRmkSU4gdsiyB64GEvHiH4ZCWZUG5dccWkvs=&` east, `#=zJZtIRmkSU4gdsiyB64GEvHiH4ZCWZUG5dccWkvs=&` south, `#=zJZtIRmkSU4gdsiyB64GEvHiH4ZCWZUG5dccWkvs=&` north) | Gets the planes that run along the four sides of this tile id. | 
-| `#=zAySmbb_tlmD8JErXFtq40mS48qgT` | CalculateTileBorders(this `TileId` tileId, `LatLon` point) | Given a point, calculates if the point falls on a tile border or not.  If the point is on a corner, then the point will fall into two sides. | 
-| `#=zAySmbb_tlmD8JErXFtq40mS48qgT` | CalculateTileBorders(this `GeoBoundingBox` tileBoundingBox, `LatLon` point) | Given a point, calculates if the point falls on a tile border or not.  If the point is on a corner, then the point will fall into two sides. | 
 | `void` | GetChildren(this `TileId` tileId, `TileId[]` output) | Fills out the specified array with the immediate children of this tile. | 
 | `void` | GetChildrenTileIds(this `TilePosition` tilePosition, `TileId[]` output) | Fills out the specified array with the immediate children as TileIds. | 
 | `IEnumerable<TileId>` | GetCoveredTileIds(`MercatorBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TileIds that cover the specified MercatorBoundingBox at the given level of detail. The enumeration  starts in the upper left tile and ends at the lower right tile. | 
