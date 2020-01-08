@@ -16,7 +16,7 @@
 
 ---
 
-**Reference - 0.4.2**
+**Reference - 0.5.0**
 * [Microsoft.Geospatial](Microsoft.Geospatial)
     * [AltitudeReference](Microsoft.Geospatial#altitudereference)
     * [Constants](Microsoft.Geospatial#constants)
@@ -31,6 +31,7 @@
 * [Microsoft.Geospatial.VectorMath](Microsoft.Geospatial.VectorMath)
     * [Vector2D](Microsoft.Geospatial.VectorMath#vector2d)
 * [Microsoft.Maps.Unity](Microsoft.Maps.Unity)
+    * [ClippingVolumeDistanceTextureResolution](Microsoft.Maps.Unity#clippingvolumedistancetextureresolution)
     * [ClusterMapPin](Microsoft.Maps.Unity#clustermappin)
     * [DefaultTextureTileLayer](Microsoft.Maps.Unity#defaulttexturetilelayer)
     * [FontStyle](Microsoft.Maps.Unity#fontstyle)
@@ -38,9 +39,11 @@
     * [HttpTextureTileLayer](Microsoft.Maps.Unity#httptexturetilelayer)
     * [IMapSceneAnimationController](Microsoft.Maps.Unity#imapsceneanimationcontroller)
     * [Intersection](Microsoft.Maps.Unity#intersection)
+    * [IntersectionType](Microsoft.Maps.Unity#intersectiontype)
     * [LatLonWrapper](Microsoft.Maps.Unity#latlonwrapper)
     * [MapConstants](Microsoft.Maps.Unity#mapconstants)
     * [MapContourLineLayer](Microsoft.Maps.Unity#mapcontourlinelayer)
+    * [MapCopyrightAlignment](Microsoft.Maps.Unity#mapcopyrightalignment)
     * [MapCopyrightLayer](Microsoft.Maps.Unity#mapcopyrightlayer)
     * [MapImageryStyle](Microsoft.Maps.Unity#mapimagerystyle)
     * [MapImageryType](Microsoft.Maps.Unity#mapimagerytype)
@@ -59,6 +62,7 @@
     * [MapSceneAnimationKind](Microsoft.Maps.Unity#mapsceneanimationkind)
     * [MapSceneOfLabelAndZoomLevel](Microsoft.Maps.Unity#mapsceneoflabelandzoomlevel)
     * [MapSceneOfLocationAndZoomLevel](Microsoft.Maps.Unity#mapsceneoflocationandzoomlevel)
+    * [MapShape](Microsoft.Maps.Unity#mapshape)
     * [MapTerrainType](Microsoft.Maps.Unity#mapterraintype)
     * [OberservableMapPinList](Microsoft.Maps.Unity#oberservablemappinlist)
     * [ObservableList<T>](Microsoft.Maps.Unity#observablelistt)

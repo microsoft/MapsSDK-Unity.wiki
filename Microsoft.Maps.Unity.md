@@ -1,3 +1,21 @@
+## `ClippingVolumeDistanceTextureResolution`
+
+Texture resolution used to render clipping volume walls.  Higher resolution will have the best quality in terms of how closely the wall edge matches the terrain.
+```csharp
+public enum Microsoft.Maps.Unity.ClippingVolumeDistanceTextureResolution
+    : Enum, IComparable, IFormattable, IConvertible
+
+```
+
+Enum
+
+| Value | Name | Summary | 
+| --- | --- | --- | 
+| `0` | Low | Low resolution texture. | 
+| `1` | Medium | Medium resolution texture. | 
+| `2` | High | High resolution texture. | 
+
+
 ## `ClusterMapPin`
 
 Represents a cluster of MapPins at the specified level of detail.
@@ -136,8 +154,28 @@ Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Boolean` | Intersect(`Ray&` ray, `Vector3&` v0, `Vector3&` v1, `Vector3&` v2, `Single&` distanceAlongRayToIntersection) | Intersects a ray and triangle. | 
-| `Boolean` | Intersect(`Vector3&` linePoint, `Vector3&` lineDirection, `Vector3&` planeNormal, `Vector3&` planePoint, `Vector3&` intersection, `Single&` length) | Intersects a ray and triangle. | 
+| `Boolean` | IntersectLinePlane(`Vector3&` linePoint, `Vector3&` lineDirection, `Vector3&` planeNormal, `Vector3&` planePoint, `Vector3&` intersection, `Single&` length) | Intersects a line and a plane. | 
+| `Boolean` | IntersectRayCylinder(`Single` cylinderHeight, `Single` cylinderRadius, `Ray` ray, `Single&` distance, `Boolean&` isCapHit) | Intersects a ray and a cylinder that sits on origin. | 
+| `Boolean` | IntersectRayTriangle(`Ray&` ray, `Vector3&` v0, `Vector3&` v1, `Vector3&` v2, `Single&` distanceAlongRayToIntersection) | Intersects a ray and a triangle. | 
+| `IntersectionType` | IntersectSquareCircle(`Vector2` squareCenter, `Single` squareSideLength, `Vector2` circleCenter, `Single` circleRadius, `Single` circleRadiusSquared) | Test for intersection between a square AABB and a circle. | 
+
+
+## `IntersectionType`
+
+This enum can be used to determine if primitives partially overlap.
+```csharp
+public enum Microsoft.Maps.Unity.IntersectionType
+    : Enum, IComparable, IFormattable, IConvertible
+
+```
+
+Enum
+
+| Value | Name | Summary | 
+| --- | --- | --- | 
+| `0` | None | Does not intersect at all. | 
+| `1` | Overlaps | There is a partial overlap of the primitives. | 
+| `2` | Inside | One primitive is contained completely within or inside the other. | 
 
 
 ## `LatLonWrapper`
@@ -199,6 +237,23 @@ Properties
 | `Color` | MinorColor | The color used for the minor contour lines. | 
 | `Single` | MinorLinePixelSize | The pixel size of the minor contour lines. | 
 | `Int32` | NumMinorIntervalSections | The number of minor sections between major contour lines. | 
+
+
+## `MapCopyrightAlignment`
+
+Alignment options for `Microsoft.Maps.Unity.MapCopyrightLayer`.
+```csharp
+public enum Microsoft.Maps.Unity.MapCopyrightAlignment
+    : Enum, IComparable, IFormattable, IConvertible
+
+```
+
+Enum
+
+| Value | Name | Summary | 
+| --- | --- | --- | 
+| `0` | Bottom | Default alignment. Copyright text is rendered at the bottom of the map. | 
+| `1` | Top | Copyright text is rendered at the top of the map. | 
 
 
 ## `MapCopyrightLayer`
@@ -360,6 +415,7 @@ Fields
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Vector2` | LocalMapDimension | The width and length of the map object in its local coordinate system before any transforms are applied. | 
+| `Single` | LocalMapRadius | The radius of the map object in its local coordinate system before any transforms are applied. | 
 
 
 Properties
@@ -378,6 +434,7 @@ Properties
 | `Single` | MapEdgeColorFadeDistance | Starting at the map edge, this value is the distance normalized from the map dimension over which the edge color is faded. | 
 | `Single` | MapHeight | The height of the map with global scale applied, i.e. LocalMapHeight * transform.lossyScale.y. | 
 | `IReadOnlyList<MapLayer>` | MapLayers | The MapLayers associated with this MapRenderer. | 
+| `MapShape` | MapShape | The shape of the map we are rendering on. | 
 | `MapTerrainType` | MapTerrainType | The type of terrain used for rendering the map. | 
 | `Int64` | MaxCacheSizeInBytes | The maximum possible cache size used by `Microsoft.Maps.Unity.MapRenderer`s.  Modifications to this value have no effect once the `Microsoft.Maps.Unity.MapRenderer` has been enabled. | 
 | `Single` | MaximumZoomLevel | The maximum zoom level to enforce on the map. 1.0 is the smallest possible zoom level value, and 20.0 is the largest. | 
@@ -592,6 +649,23 @@ Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `void` | GetLocationAndZoomLevel(`LatLon&` location, `Double&` zoomLevel) |  | 
+
+
+## `MapShape`
+
+The shape of the `Microsoft.Maps.Unity.MapRenderer`.
+```csharp
+public enum Microsoft.Maps.Unity.MapShape
+    : Enum, IComparable, IFormattable, IConvertible
+
+```
+
+Enum
+
+| Value | Name | Summary | 
+| --- | --- | --- | 
+| `0` | Block | Default shape. The map is rendered on a rectangular block. | 
+| `1` | Cylinder | Map is rendered on a cylinder. | 
 
 
 ## `MapTerrainType`
