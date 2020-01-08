@@ -19,17 +19,19 @@ The `ZoomLevel` is the area of the map that is visible. Lower zoom levels corres
 
 The map uses a web Mercator projection.
 
-## Map dimensions
-
-The size of the map in Unity's world space can be configured in the layout section.
+## Map layout
+The shape and dimension of the map can be configured in the layout section.
 
 ![MapRenderer-Layout](Content/MapRenderer-Layout.png)
 
-These sizes are specified in local space. For convenience, the sizes scaled to Unity's world space are displayed in the editor as well.
+The shape of the map can be a block or a cylinder. The default is block.
 
-| <img src="Content/MapRenderer-Layout-1.png" width="400"> | <img src="Content/MapRenderer-Layout-2.png" width="400"> |
+| <img src="Content/MapRenderer-Block.png" width="400"> | <img src="Content/MapRenderer-Cylinder.png" width="400"> |
 |---- |---- |
-| Map dimensions = 1x1, height = 0.4 | Map dimensions = 1x3, height = 0.1 |
+
+Dimensions are specified in local space. For convenience, the sizes scaled to Unity's world space are displayed in the editor as well.
+
+![MapRenderer-Dimensions](Content/MapRenderer-Dimensions.png)
 
 ### _A note on performance_
 Larger map dimensions will require more data to be downloaded and rendered. This will affect the overall performance of the app. It is recommended to stay with the default settings or smaller, or only increase the map dimensions on devices that are capable. Regardless, the map dimensions are clamped to a maximum size.
