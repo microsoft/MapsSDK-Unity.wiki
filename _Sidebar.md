@@ -16,7 +16,7 @@
 
 ---
 
-**Reference - 0.5.0**
+**Reference - 0.5.1**
 * [Microsoft.Geospatial](Microsoft.Geospatial)
     * [AltitudeReference](Microsoft.Geospatial#altitudereference)
     * [Constants](Microsoft.Geospatial#constants)
@@ -64,8 +64,8 @@
     * [MapSceneOfLocationAndZoomLevel](Microsoft.Maps.Unity#mapsceneoflocationandzoomlevel)
     * [MapShape](Microsoft.Maps.Unity#mapshape)
     * [MapTerrainType](Microsoft.Maps.Unity#mapterraintype)
-    * [OberservableMapPinList](Microsoft.Maps.Unity#oberservablemappinlist)
     * [ObservableList<T>](Microsoft.Maps.Unity#observablelistt)
+    * [ObservableMapPinList](Microsoft.Maps.Unity#observablemappinlist)
     * [Pinnable](Microsoft.Maps.Unity#pinnable)
     * [Style](Microsoft.Maps.Unity#style)
     * [TextureTile](Microsoft.Maps.Unity#texturetile)
@@ -73,6 +73,7 @@
     * [TextureTileLayerList](Microsoft.Maps.Unity#texturetilelayerlist)
     * [TileLayer](Microsoft.Maps.Unity#tilelayer)
     * [TileLayerList<T>](Microsoft.Maps.Unity#tilelayerlistt)
+    * [UnityTaskFactory](Microsoft.Maps.Unity#unitytaskfactory)
     * [UnityWebRequestAwaiter](Microsoft.Maps.Unity#unitywebrequestawaiter)
     * [WaitForMapSceneAnimation](Microsoft.Maps.Unity#waitformapsceneanimation)
 * [Microsoft.Maps.Unity.Search](Microsoft.Maps.Unity.Search)

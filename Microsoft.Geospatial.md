@@ -122,10 +122,11 @@ Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `LatLon` | CreateFromRadians(`Double` latitudeInRadians, `Double` longitudeInRadians) | Initializes a new instance of the `Microsoft.Geospatial.LatLon`  structure using radians. | 
-| `Double` | DegreesToRadians(`Double` degrees) |  | 
+| `Double` | DegreesToRadians(`Double` degrees) | Converts degrees to radians. | 
+| `LatLon` | FromMercatorPosition(`Vector2D` mercatorPosition) | Initializes new instance of the `Microsoft.Geospatial.LatLon` struct by transforming a mercator position (where x andy are in the range -0.5 to 0.5). | 
+| `LatLon` | FromRadians(`Double` latitudeInRadians, `Double` longitudeInRadians) | Initializes a new instance of the `Microsoft.Geospatial.LatLon` struct from radians. | 
 | `Double` | MercatorToWgs84Latitude(`Double` mercatorUnitLatitude) | Converts from Mercator unit latitude value (-0.5...0.5) to WGS 84 latitudes in radians (-PI/2...PI/2). | 
-| `Double` | RadiansToDegrees(`Double` radians) |  | 
+| `Double` | RadiansToDegrees(`Double` radians) | Converts radians to degrees. | 
 | `Double` | Wgs84LatitudeToMercator(`Double` wgs84LatitudeInRadians) | Converts from WGS 84 latitudes in radians (-PI/2...PI/2) to Mercator unit latitude value (-0.5...0.5). | 
 | `Double` | WrapLongitude(`Double` longitude) | Wraps a longitudinal value to the -180 to 180 range. | 
 
@@ -307,17 +308,22 @@ Static Methods
 | `void` | CalculateBounds(this `TileId` tileId, `Double&` westLongitudeInDegrees, `Double&` eastLongitudeInDegrees, `Double&` southLatitudeInDegrees, `Double&` northLatitudeInDegrees) | Calculates the bounding box for this tile id. | 
 | `LatLon` | CalculateCenter(this `TileId` tileId) | Calculates the center, in lat/lon space, of this tile id. | 
 | `GeoBoundingBox` | CalculateGeoBoundingBox(this `TileId` tileId) | Calculates the bounding box for this tile id. | 
+| `LatLon` | CalculateLatLongAtPixel(this `TileId` tileId, `Int32` xPixel, `Int32` yPixel, `Int32` pixelWidth, `Int32` pixelHeight) | Calculates the Latitude and Longitude at a given coordinate in pixel space.  Pixel origin 0,0 is at the bottom left, proceeding up and to the right. | 
 | `TileLevelOfDetail` | CalculateLevelOfDetail(this `TileId` tileId) | Calculates the TileLevelOfDetail for the TileId. | 
+| `IEnumerable<TileId>` | CalculateOverlappingTiles(`IList<LatLon>` ring, `TileLevelOfDetail` levelOfDetail) | Returns a list of tiles that overlap the specified ring. | 
 | `void` | GetChildren(this `TileId` tileId, `TileId[]` output) | Fills out the specified array with the immediate children of this tile. | 
 | `void` | GetChildrenTileIds(this `TilePosition` tilePosition, `TileId[]` output) | Fills out the specified array with the immediate children as TileIds. | 
 | `IEnumerable<TileId>` | GetCoveredTileIds(`MercatorBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TileIds that cover the specified MercatorBoundingBox at the given level of detail. The enumeration  starts in the upper left tile and ends at the lower right tile. | 
 | `IEnumerable<TileId>` | GetCoveredTileIds(`GeoBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TileIds that cover the specified MercatorBoundingBox at the given level of detail. The enumeration  starts in the upper left tile and ends at the lower right tile. | 
 | `IEnumerable<TilePosition>` | GetCoveredTilePositions(`MercatorBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TilePositions that cover the specified MercatorBoundingBox at the given level of detail. The  enumeration starts in the upper left tile and ends at the lower right tile. | 
 | `IEnumerable<TilePosition>` | GetCoveredTilePositions(`GeoBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TilePositions that cover the specified MercatorBoundingBox at the given level of detail. The  enumeration starts in the upper left tile and ends at the lower right tile. | 
+| `List<TileId>` | GetNeighbors(this `TileId` tileId) | For a given tileId, returns a list containing the tile id and all (up to 8) neighbors for that tile | 
 | `TileId` | GetParent(this `TileId` tileId, `IEnumerable<TileLevelOfDetail>` levelsOfDetailToCheck) | Calculate the id of the tile that is one level of detail up from  this tile.  This method will return `Microsoft.Geospatial.TileId.Null` if  this tile has no parents. | 
 | `String` | GetQuadKey(this `TilePosition` tilePosition) | Creates the quad key string for the TilePosition. | 
+| `void` | GetRelativeOffsetScale(this `TileId` childTileId, `TileId` parentTile, `Single&` offsetScaleX, `Single&` offsetScaleY, `Single&` childScale) | Gets the normalized extent of this tile within the given parent tile. | 
 | `Byte` | GetSubdomain(this `TileId` tile) | Gets the subdomain of the tile, a value between 0 and 3. This id is relative to the parent tile. 0 is the first child, etc. | 
 | `Boolean` | IsParentOf(this `TilePosition` tilePosition, `TilePosition` otherTilePosition) | Returns true if the TilePosition is a parent of the specified TilePosition. | 
+| `void` | PopulateCoveredTilePositionsList(`MercatorBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail, `List<TilePosition>` tilePositionList) | Populates the tilePositionList passed in with a list of TilePositions that cover the specified MercatorBoundingBox at the given level of detail.  The list starts in the upper left tile and ends at the lower right tile. | 
 | `GeoBoundingBox` | ToGeoBoundingBox(this `TilePosition` tilePosition) | Converts the specified TilePosition to a Box. | 
 | `MercatorBoundingBox` | ToMercatorBoundingBox(this `TileId` tileId) | Converts the specified TileId to a MercatorBoundingBox. | 
 | `MercatorBoundingBox` | ToMercatorBoundingBox(this `TilePosition` tilePosition) | Converts the specified TileId to a MercatorBoundingBox. | 

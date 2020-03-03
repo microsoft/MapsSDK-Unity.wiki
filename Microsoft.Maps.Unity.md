@@ -58,7 +58,7 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Task<TextureTile>` | GetTexture(`TileId` tileId, `CancellationToken` cancellationToken = null) | This method can only be used by `Microsoft.Maps.Unity.MapRenderer.TextureTileLayers` and will fail if called. | 
+| `Task<Nullable<TextureTile>>` | GetTexture(`TileId` tileId, `CancellationToken` cancellationToken = null) | This method can only be used by `Microsoft.Maps.Unity.MapRenderer.TextureTileLayers` and will fail if called. | 
 | `String` | ToString() |  | 
 
 
@@ -116,7 +116,7 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Task<TextureTile>` | GetTexture(`TileId` tileId, `CancellationToken` cancellationToken = null) | Retrieves the texture data that will be rendered for the specified `Microsoft.Geospatial.TileId`. | 
+| `Task<Nullable<TextureTile>>` | GetTexture(`TileId` tileId, `CancellationToken` cancellationToken = null) | Retrieves the texture data that will be rendered for the specified `Microsoft.Geospatial.TileId`. | 
 
 
 ## `IMapSceneAnimationController`
@@ -403,7 +403,7 @@ Properties
 
 ## `MapRenderer`
 
-Includes RayCasting specific logic for the `Microsoft.Maps.Unity.MapRenderer`.
+The MapRenderer component can be applied to a GameObject to manage streaming and rendering of map data.
 ```csharp
 public class Microsoft.Maps.Unity.MapRenderer
     : MonoBehaviour
@@ -433,7 +433,6 @@ Properties
 | `Color` | MapEdgeColor | The color of the map edge. | 
 | `Single` | MapEdgeColorFadeDistance | Starting at the map edge, this value is the distance normalized from the map dimension over which the edge color is faded. | 
 | `Single` | MapHeight | The height of the map with global scale applied, i.e. LocalMapHeight * transform.lossyScale.y. | 
-| `IReadOnlyList<MapLayer>` | MapLayers | The MapLayers associated with this MapRenderer. | 
 | `MapShape` | MapShape | The shape of the map we are rendering on. | 
 | `MapTerrainType` | MapTerrainType | The type of terrain used for rendering the map. | 
 | `Int64` | MaxCacheSizeInBytes | The maximum possible cache size used by `Microsoft.Maps.Unity.MapRenderer`s.  Modifications to this value have no effect once the `Microsoft.Maps.Unity.MapRenderer` has been enabled. | 
@@ -450,10 +449,10 @@ Methods
 | --- | --- | --- | 
 | `void` | DisableMaterialKeyword(`String` keyword) | Disables the specified keyword on the active terrain and clipping volume materials. | 
 | `void` | EnableMaterialKeyword(`String` keyword) | Enables the specified keyword on the active terrain and clipping volume materials. | 
-| `Boolean` | Raycast(`Ray` ray, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
-| `Boolean` | Raycast(`Ray` ray, `MapRendererRaycastHit&` hitInfo, `Single` maxDistance) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirection, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirection, `MapRendererRaycastHit&` hitInfo, `Single` maxDistance) | Casts a ray against the map and returns detailed information about the hitpoint. | 
+| `Boolean` | Raycast(`Ray` ray, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
+| `Boolean` | Raycast(`Ray` ray, `MapRendererRaycastHit&` hitInfo, `Single` maxDistance) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `WaitForMapSceneAnimation` | SetMapScene(`MapScene` mapScene, `IMapSceneAnimationController` mapSceneAnimationController, `MapSceneAnimationKind` mapSceneAnimationKind = Bow, `Single` animationTimeScale = 1) | Sets the MapRenderer's view to reflect the new MapScene using the specified IMapSceneAnimationController. | 
 
 
@@ -686,15 +685,6 @@ Enum
 | `2` | Flat | Both elevation and high resolution 3D models are disabled. The map will be flat. | 
 
 
-## `OberservableMapPinList`
-
-List of MapPins with callbacks for item addition and removal. Also, this list can be serialized.
-```csharp
-public class Microsoft.Maps.Unity.OberservableMapPinList
-    : ObservableList<MapPin>, IList<MapPin>, ICollection<MapPin>, IEnumerable<MapPin>, IEnumerable
-
-```
-
 ## `ObservableList<T>`
 
 A list implementation with notifications for add and remove.
@@ -739,6 +729,15 @@ Methods
 | `void` | RemoveAt(`Int32` index) | Removes the item at the specified index. | 
 
 
+## `ObservableMapPinList`
+
+List of MapPins with callbacks for item addition and removal. Also, this list can be serialized.
+```csharp
+public class Microsoft.Maps.Unity.ObservableMapPinList
+    : ObservableList<MapPin>, IList<MapPin>, ICollection<MapPin>, IEnumerable<MapPin>, IEnumerable
+
+```
+
 ## `Pinnable`
 
 Encapsulates a Unity component that can be positioned on a map.  This should not be derived from directly. Use MapPin instead.
@@ -779,16 +778,29 @@ Properties
 
 A `Microsoft.Maps.Unity.TextureTile` contains the data used to render a given tile in a `Microsoft.Maps.Unity.TextureTileLayer`.
 ```csharp
-public class Microsoft.Maps.Unity.TextureTile
+public struct Microsoft.Maps.Unity.TextureTile
+    : IEquatable<TextureTile>
 
 ```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | Equals(`TextureTile` o) | Check if 2 TextureTiles contains the same underlying data. | 
+| `Boolean` | Equals(`Object` obj) | Check if 2 TextureTiles contains the same underlying data. | 
+| `Int32` | GetHashCode() | Returns the hash code the this TextureTile. | 
+| `String` | ToString() | Returns the default ToString() method of this TextureTile | 
+
 
 Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `TextureTile` | FromImageData(`Byte[]` data) | Creates a `Microsoft.Maps.Unity.TextureTile` from PNG and JPEG byte data, or any data type consumable by  `UnityEngine.ImageConversion.LoadImage(UnityEngine.Texture2D,System.Byte[])`. | 
+| `TextureTile` | FromImageData(`Byte[]` data) | Creates a `Microsoft.Maps.Unity.TextureTile` from PNG or JPEG byte data, or any other data type consumable by  `UnityEngine.ImageConversion.LoadImage(UnityEngine.Texture2D,System.Byte[])`. | 
 | `TextureTile` | FromRawData(`TextureFormat` textureFormat, `Int32` width, `Int32` height, `Byte[]` data, `Boolean` mipChain) | Creates a `Microsoft.Maps.Unity.TextureTile` from raw texture data directly consumable by the GPU. | 
+| `TextureTile` | FromTexture2D(`Texture2D` texture) | Creates a `Microsoft.Maps.Unity.TextureTile` from a `UnityEngine.Texture2D`. No conversion is needed here,  and the `Microsoft.Maps.Unity.TextureTile` will use the specified `UnityEngine.Texture2D` directly. | 
+| `TextureTile` | FromUrl(`Uri` uri) | Creates a `Microsoft.Maps.Unity.TextureTile` from a `System.Uri` referencing a PNG or JPEG image. | 
 
 
 ## `TextureTileLayer`
@@ -804,12 +816,12 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Task<TextureTile>` | GetTexture(`TileId` tileId, `CancellationToken` cancellationToken = null) | Retrieves the texture data that will be rendered for the specified `Microsoft.Geospatial.TileId`. | 
+| `Task<Nullable<TextureTile>>` | GetTexture(`TileId` tileId, `CancellationToken` cancellationToken = null) | Retrieves the texture data that will be rendered for the specified `Microsoft.Geospatial.TileId`. | 
 
 
 ## `TextureTileLayerList`
 
-A serlizable list of `Microsoft.Maps.Unity.TextureTileLayer`s.
+A serializable list of `Microsoft.Maps.Unity.TextureTileLayer`s.
 ```csharp
 public class Microsoft.Maps.Unity.TextureTileLayerList
     : TileLayerList<TextureTileLayer>, IReadOnlyList<TextureTileLayer>, IReadOnlyCollection<TextureTileLayer>, IEnumerable<TextureTileLayer>, IEnumerable
@@ -834,7 +846,7 @@ Methods
 
 ## `TileLayerList<T>`
 
-A read-only list of `Microsoft.Maps.Unity.TileLayer`s associated with the `Microsoft.Maps.Unity.MapRenderer`. This list maintains a speific  ordering of `Microsoft.Maps.Unity.TileLayer`s which reflects their priority. Because `Microsoft.Maps.Unity.TileLayer`s are  `UnityEngine.MonoBehaviour`s, their lifetime is managed through Unity (not this list).
+A read-only list of `Microsoft.Maps.Unity.TileLayer`s associated with the `Microsoft.Maps.Unity.MapRenderer`. This list maintains a specific  ordering of `Microsoft.Maps.Unity.TileLayer`s which reflects their priority. Because `Microsoft.Maps.Unity.TileLayer`s are  `UnityEngine.MonoBehaviour`s, their lifetime is managed through Unity (not this list).
 ```csharp
 public class Microsoft.Maps.Unity.TileLayerList<T>
     : IReadOnlyList<T>, IReadOnlyCollection<T>, IEnumerable<T>, IEnumerable
@@ -856,6 +868,31 @@ Methods
 | `Boolean` | Contains(`T` item) | Determines whether this list contains a specific value. | 
 | `IEnumerator<T>` | GetEnumerator() | Returns an enumerator that iterates through a collection. | 
 | `Int32` | IndexOf(`T` item) | Determines the index of a specific item in this list. | 
+
+
+## `UnityTaskFactory`
+
+Runs Tasks on Unity's main thread.
+```csharp
+public class Microsoft.Maps.Unity.UnityTaskFactory
+
+```
+
+Static Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Int32` | UnityMainThreadId | The Unity main thread ID. | 
+
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `void` | AssertNotOnMainThread() | Asserts that the current thread is not the Unity main thread. | 
+| `void` | AssertOnMainThread() | Asserts that the current thread is the Unity main thread. | 
+| `Task` | StartNew(`Func<Task>` func, `CancellationToken` cancellationToken = null) | Starts a new task. The task will be executed on Unity's main thread. | 
+| `Task<T>` | StartNew(`Func<Task<T>>` func, `CancellationToken` cancellationToken = null) | Starts a new task. The task will be executed on Unity's main thread. | 
 
 
 ## `UnityWebRequestAwaiter`
