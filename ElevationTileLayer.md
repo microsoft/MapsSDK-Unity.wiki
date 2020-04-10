@@ -8,7 +8,15 @@ The [DefaultElevationTileLayer](Microsoft.Maps.Unity#DefaultElevationTileLayer) 
 
 As shown in the image above, a custom data set can provide higher detail.
 
-The following sections describe how to construct an ElevationTile and provide this data through an ElevationTileLayer implementation.
+Like TextureTileLayers, ElevationTileLayers are presented as a reorderable list in the MapRenderer's editor UI and are stacked in priority order. 
+
+<img src="Content/ElevationTileLayerList.png" />
+
+Layers are prioritized in this UI from the bottom up. If no data is available from the custom layer, the map will fall back to rendering the next highest priority layer, e.g. the default layer.
+
+Unlike TextureTileLayers, there is no concept of blending between different layers. Using the above image as an example, if any elevation data for a given tile is present from the "Custom Elevation Layer", it will be used regardless of what data is available in the "Default Elevation Layer", even if this default layer contains data at higher levels of detail, e.g. the custom layer may only cover a region up to LOD 16, but even if the default layer provides data in that region up to LOD 18, it will not be used since the custom layer has a higher priority in the list.
+
+Generally speaking, the DefaultElevationTileLayer can be used to provide a base amount of elevation detail and then a custom layer can be used to bring in higher resolution data in specific regions.
 
 ### Anatomy of an ElevationTile
 
