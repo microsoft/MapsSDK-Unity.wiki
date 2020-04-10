@@ -11,12 +11,14 @@
 * [Animating the map](Animating-with-MapScenes)
 * [Raycasting the map](Raycasting-the-map)
 * [Customizing copyrights](Customizing-copyrights-display)
-* [Customizing map textures](Customizing-map-textures)
-* [[Displaying contour lines]]
+* [Customizing map data](Customizing-map-textures)
+    * [Textures](TextureTileLayer)
+    * [Elevations](ElevationTileLayer)
+* [Displaying contour lines](Displaying-contour-lines)
 
 ---
 
-**Reference - 0.5.1**
+**Reference - 0.6.0**
 * [Microsoft.Geospatial](Microsoft.Geospatial)
     * [AltitudeReference](Microsoft.Geospatial#altitudereference)
     * [Constants](Microsoft.Geospatial#constants)
@@ -33,7 +35,11 @@
 * [Microsoft.Maps.Unity](Microsoft.Maps.Unity)
     * [ClippingVolumeDistanceTextureResolution](Microsoft.Maps.Unity#clippingvolumedistancetextureresolution)
     * [ClusterMapPin](Microsoft.Maps.Unity#clustermappin)
+    * [DefaultElevationTileLayer](Microsoft.Maps.Unity#defaultelevationtilelayer)
     * [DefaultTextureTileLayer](Microsoft.Maps.Unity#defaulttexturetilelayer)
+    * [ElevationTile](Microsoft.Maps.Unity#elevationtile)
+    * [ElevationTileLayer](Microsoft.Maps.Unity#elevationtilelayer)
+    * [ElevationTileLayerList](Microsoft.Maps.Unity#elevationtilelayerlist)
     * [FontStyle](Microsoft.Maps.Unity#fontstyle)
     * [FontWeight](Microsoft.Maps.Unity#fontweight)
     * [HttpTextureTileLayer](Microsoft.Maps.Unity#httptexturetilelayer)

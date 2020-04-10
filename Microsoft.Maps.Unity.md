@@ -34,6 +34,23 @@ Properties
 | `Int32` | Size | The number of pins in this cluster. | 
 
 
+## `DefaultElevationTileLayer`
+
+The `Microsoft.Maps.Unity.DefaultElevationTileLayer` is used to display Bing Maps 3D elevation data, which has world-wide coverage.
+```csharp
+public class Microsoft.Maps.Unity.DefaultElevationTileLayer
+    : ElevationTileLayer
+
+```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Task<ElevationTile>` | GetElevationTileData(`TileId` tileId, `CancellationToken` cancellationToken = null) |  | 
+| `Task<Boolean>` | HasElevationTile(`TileId` tileId, `CancellationToken` cancellationToken = null) |  | 
+
+
 ## `DefaultTextureTileLayer`
 
 Encapsulates a `Microsoft.Maps.Unity.TextureTileLayer` that displays Bing Maps imagery.
@@ -61,6 +78,61 @@ Methods
 | `Task<Nullable<TextureTile>>` | GetTexture(`TileId` tileId, `CancellationToken` cancellationToken = null) | This method can only be used by `Microsoft.Maps.Unity.MapRenderer.TextureTileLayers` and will fail if called. | 
 | `String` | ToString() |  | 
 
+
+## `ElevationTile`
+
+An `Microsoft.Maps.Unity.ElevationTile` contains the elevation data used for rendering, ray casting, and pin placement.  The data is provided in some form of a height map where each pixel or entry represents an elevation value in meters  relative to the WGS84 ellipsoid. The extents of the tile are defined in Mercator space by the `Microsoft.Maps.Unity.ElevationTile.TileId`.
+```csharp
+public class Microsoft.Maps.Unity.ElevationTile
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Int32` | Height | The width of the tile, i.e. number of elevation samples along lines of longitude. | 
+| `TileLevelOfDetail` | LevelOfDetail | The level of detail corresponding to the `Microsoft.Maps.Unity.ElevationTile.TileId`. | 
+| `TileId` | TileId | The `Microsoft.Maps.Unity.ElevationTile.TileId` which defines the extents of this tile. | 
+| `Int32` | Width | The width of the tile, i.e. number of elevation samples along lines of latitude. | 
+
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `ElevationTile` | FromDataInMeters(`TileId` tileId, `Int32` width, `Int32` height, `Single[]` dataInMeters) | Creates an `Microsoft.Maps.Unity.ElevationTile` from elevation data in meters.  The elevation data is expected to represent a 257 by 257 tile. Data should be row-major with origin in the northwest corner. | 
+| `ElevationTile` | FromDataInMeters(`TileId` tileId, `Int32` width, `Int32` height, `Byte[]` dataInMetersAsBytes, `Int32` dataOffset = 0) | Creates an `Microsoft.Maps.Unity.ElevationTile` from elevation data in meters.  The elevation data is expected to represent a 257 by 257 tile. Data should be row-major with origin in the northwest corner. | 
+| `ElevationTile` | FromNormalizedData(`TileId` tileId, `Int32` width, `Int32` height, `Single` minElevationInMeters, `Single` elevationRangeInMeters, `UInt16[]` normalizedData) | Creates an `Microsoft.Maps.Unity.ElevationTile` from elevation data normalized into fxied point 16-bit values encoded as ushorts.  The original elevation in meters can be reconstructed from the minElevationInMeters, the elevationRangeInMeters,  and the normalized data.  The elevation data is expected to represent a 257 by 257 tile. Data should be row-major with origin in the northwest corner. | 
+| `ElevationTile` | FromNormalizedData(`TileId` tileId, `Int32` width, `Int32` height, `Single` minElevationInMeters, `Single` elevationRangeInMeters, `Byte[]` normalizedDataAsBytes, `Int32` dataOffset = 0) | Creates an `Microsoft.Maps.Unity.ElevationTile` from elevation data normalized into fxied point 16-bit values encoded as ushorts.  The original elevation in meters can be reconstructed from the minElevationInMeters, the elevationRangeInMeters,  and the normalized data.  The elevation data is expected to represent a 257 by 257 tile. Data should be row-major with origin in the northwest corner. | 
+| `Task<ElevationTile>` | FromNull() | Used for an `Microsoft.Maps.Unity.ElevationTile` that is not present. This is equivalent to returning a task result from null.  It is more efficient to use this however as the return value is cached in order to reduce GC allocations. | 
+
+
+## `ElevationTileLayer`
+
+The ElevationTileLayer provides elevation data spatially organized in Mercator tiles (EPSG:3857). The elevation data is used by the  `Microsoft.Maps.Unity.MapRenderer` to display 3D terrain.
+```csharp
+public abstract class Microsoft.Maps.Unity.ElevationTileLayer
+    : TileLayer
+
+```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Task<ElevationTile>` | GetElevationTileData(`TileId` tileId, `CancellationToken` cancellationToken = null) | Gets the data for the specified `Microsoft.Geospatial.TileId`. Data is organized as a 257x257 array of floats. Each float represents  an elevation value, or altitude, in meters relative to the WGS84 ellipsoid. The array is organized as row-major, with origin  at the north-west corner of the tile. | 
+| `Task<Boolean>` | HasElevationTile(`TileId` tileId, `CancellationToken` cancellationToken = null) | Returns a bool for the specified `Microsoft.Geospatial.TileId` for the avaliability of the data. | 
+
+
+## `ElevationTileLayerList`
+
+A serlizable list of `Microsoft.Maps.Unity.ElevationTileLayer`s.
+```csharp
+public class Microsoft.Maps.Unity.ElevationTileLayerList
+    : TileLayerList<ElevationTileLayer>, IReadOnlyList<ElevationTileLayer>, IReadOnlyCollection<ElevationTileLayer>, IEnumerable<ElevationTileLayer>, IEnumerable
+
+```
 
 ## `FontStyle`
 
@@ -428,6 +500,7 @@ Properties
 | `String` | Copyright | The copyrights and attribution text, which may change based on the current view of the MapRenderer.  This string must be displayed near the associated MapRenderer. | 
 | `Single` | DetailOffset | Increases or decreases the detail of the map. Lower values are less detailed. Higher values are more detailed. Default is 0. | 
 | `Double` | ElevationBaseline | The altitude in WGS84 meters in which the map's terrain surface has been negatively offset. | 
+| `ElevationTileLayerList` | ElevationTileLayers | The collection of active `Microsoft.Maps.Unity.ElevationTileLayer`s. | 
 | `Single` | LocalMapHeight | The height of the map object in its local coordinate system before any transforms are applied. | 
 | `Vector2` | MapDimension | The width and length of the map object with global scale applied. | 
 | `Color` | MapEdgeColor | The color of the map edge. | 
@@ -449,10 +522,10 @@ Methods
 | --- | --- | --- | 
 | `void` | DisableMaterialKeyword(`String` keyword) | Disables the specified keyword on the active terrain and clipping volume materials. | 
 | `void` | EnableMaterialKeyword(`String` keyword) | Enables the specified keyword on the active terrain and clipping volume materials. | 
-| `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirection, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
-| `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirection, `MapRendererRaycastHit&` hitInfo, `Single` maxDistance) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `Boolean` | Raycast(`Ray` ray, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `Boolean` | Raycast(`Ray` ray, `MapRendererRaycastHit&` hitInfo, `Single` maxDistance) | Casts a ray against the map and returns detailed information about the hitpoint. | 
+| `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirection, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
+| `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirection, `MapRendererRaycastHit&` hitInfo, `Single` maxDistance) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `WaitForMapSceneAnimation` | SetMapScene(`MapScene` mapScene, `IMapSceneAnimationController` mapSceneAnimationController, `MapSceneAnimationKind` mapSceneAnimationKind = Bow, `Single` animationTimeScale = 1) | Sets the MapRenderer's view to reflect the new MapScene using the specified IMapSceneAnimationController. | 
 
 
@@ -798,6 +871,7 @@ Static Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `TextureTile` | FromImageData(`Byte[]` data) | Creates a `Microsoft.Maps.Unity.TextureTile` from PNG or JPEG byte data, or any other data type consumable by  `UnityEngine.ImageConversion.LoadImage(UnityEngine.Texture2D,System.Byte[])`. | 
+| `Task<Nullable<TextureTile>>` | FromNull() | Used for a `Microsoft.Maps.Unity.TextureTile` that is not present. This is equivalent to returning a nullable type with no value.  It is more efficient to use this however as the return value is cached in order to reduce GC allocation. | 
 | `TextureTile` | FromRawData(`TextureFormat` textureFormat, `Int32` width, `Int32` height, `Byte[]` data, `Boolean` mipChain) | Creates a `Microsoft.Maps.Unity.TextureTile` from raw texture data directly consumable by the GPU. | 
 | `TextureTile` | FromTexture2D(`Texture2D` texture) | Creates a `Microsoft.Maps.Unity.TextureTile` from a `UnityEngine.Texture2D`. No conversion is needed here,  and the `Microsoft.Maps.Unity.TextureTile` will use the specified `UnityEngine.Texture2D` directly. | 
 | `TextureTile` | FromUrl(`Uri` uri) | Creates a `Microsoft.Maps.Unity.TextureTile` from a `System.Uri` referencing a PNG or JPEG image. | 
