@@ -1,4 +1,4 @@
-The elevation data used to render the map can be configured via the [ElevationTileLayer](Microsoft.Maps.Unity#ElevationTileLayer) system. The map calls into the ElevationTileLayer to request the elevation data relevant for the given view. The layer is responsible for retrieving and providing elevation data on a per-tile basis.
+The elevation data used to render the map can be configured via the [ElevationTileLayer](Microsoft.Maps.Unity#ElevationTileLayer) system. The MapRenderer calls into an ElevationTileLayer to request data relevant to the current view. The layer is responsible for retrieving and providing elevation data on a per-tile basis.
 
 | <img src="Content/Deschutes-DefaultElevationTileLayer.jpg" height="233"/> | <img src="Content/Deschutes-CustomElevationTileLayer.jpg" height="233"/> |
 | :---: | :---: |
