@@ -11,7 +11,7 @@ As shown in the image above, a custom data set can provide higher detail. The fo
 ### Anatomy of an ElevationTile
 
 Similar to a TextureTile, an ElevationTile covers the extents of a specified Web Mercator tile.
-However, instead of the tile representing colors, values reperesent elevations. In this sense, the elevation tile is simply a heightmap.
+However, instead of the tile representing colors, values represent elevations. In this sense, the elevation tile is simply a heightmap.
 
 
 | <img src="Content/HeightmapPixels.png"/> | <img src="Content/HeightmapPixelsWithTriangleOverlay.png"/> |
@@ -34,7 +34,7 @@ ElevationTiles can be created in one of two ways.
 * `ElevationTile.FromNormalizedData`: Provide elevation values which have been normalized into 16-bit ushorts. A min and max elevation for the tile must also be provided.
 
 ## Implementing a custom ElevationTileLayer
-While the DefaultElevationTileLayer provides global elevation coverage with varying amounts of detail, there may be areas where higher detail data is availble from a different souce like LIDAR scans, drone capture, etc.
+While the DefaultElevationTileLayer provides global elevation coverage with varying amounts of detail, there may be areas where higher detail data is available from a different source like LIDAR scans, drone capture, etc.
 
 A custom ElevationTileLayer implementation can be used to provide this sort of data to the map, and it can be served from a variety of sources:
 * Remote servers
