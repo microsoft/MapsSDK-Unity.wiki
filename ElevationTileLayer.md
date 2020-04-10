@@ -1,6 +1,6 @@
-The elevation data used to render the map can be configured via the [ElevationTileLayer](Microsoft.Maps.Unity#ElevationTileLayer) system. The map calls into a layer to request the elevation data relevant for the given view. The layer is responsible for retrieving and providing elevation data on a per-tile basis.
+The elevation data used to render the map can be configured via the [ElevationTileLayer](Microsoft.Maps.Unity#ElevationTileLayer) system. The map calls into the ElevationTileLayer to request the elevation data relevant for the given view. The layer is responsible for retrieving and providing elevation data on a per-tile basis.
 
-| <img src="Content/Deschutes-DefaultElevationTileLayer.jpg"/> | <img src="Content/Deschutes-CustomElevationTileLayer.jpg"/> |
+| <img src="Content/Deschutes-DefaultElevationTileLayer.jpg" width="300"/> | <img src="Content/Deschutes-CustomElevationTileLayer.jpg" width="300"/> |
 | :---: | :---: |
 | Hillshaded terrain of the Deschutes River valley from the DefaultElevationTileLayer. | Using the ElevationTileLayer to provide higher detail data based on LIDAR collection, sourced from DOGAMI. |
 
