@@ -33,7 +33,7 @@ ElevationTiles can be created in one of two ways.
 * `ElevationTile.FromDataInMeters`: Provide elevation values in meters as 32-bit floats.
 * `ElevationTile.FromNormalizedData`: Provide elevation values which have been normalized into 16-bit ushorts. A min and max elevation for the tile must also be provided.
 
-## Implementing a custom ElevationTileLayer
+## Implementing an ElevationTileLayer
 While the DefaultElevationTileLayer provides global elevation coverage with varying amounts of detail, there may be areas where higher detail data is available from a different source like LIDAR scans, drone capture, etc.
 
 A custom ElevationTileLayer implementation can be used to provide this sort of data to the map, and it can be served from a variety of sources:
