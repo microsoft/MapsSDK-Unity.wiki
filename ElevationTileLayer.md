@@ -8,6 +8,8 @@ The [DefaultElevationTileLayer](Microsoft.Maps.Unity#DefaultElevationTileLayer) 
 
 As shown in the image above, a custom data set can provide higher detail.
 
+### Using multiple ElevationTileLayers
+
 Like TextureTileLayers, ElevationTileLayers are presented as a reorderable list in the MapRenderer's editor UI and are stacked in priority order. 
 
 <img src="Content/ElevationTileLayerList.png" />
