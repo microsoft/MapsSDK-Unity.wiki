@@ -8,18 +8,6 @@ The [DefaultElevationTileLayer](Microsoft.Maps.Unity#DefaultElevationTileLayer) 
 
 As shown in the image above, a custom data set can provide higher detail.
 
-## Using multiple ElevationTileLayers
-
-Like TextureTileLayers, ElevationTileLayers are presented as a reorderable list in the MapRenderer's editor UI and are stacked in priority order. 
-
-<img src="Content/ElevationTileLayerList.png" />
-
-Layers are prioritized in this UI from the bottom up. If no data is available from the "Custom Elevation Tile Layer", the map will fall back to rendering the next highest priority layer, e.g. the "Default Elevation Tile Layer".
-
-Unlike TextureTileLayers, there is no concept of blending between different layers. Using the above list as an example, if any elevation data for a given tile is present from the higher priority custom layer, it will be used regardless of what data is available in the default, even if this default layer contains tile data at higher levels of detail, e.g. the custom layer may only cover a region up to LOD 16, but even if the default layer provides data in that region up to LOD 18, it will not be used since the custom layer has a higher priority in the list.
-
-Generally speaking, a custom elevation layer need not provide global data. The DefaultElevationTileLayer can be used to provide a base level of elevation detail globally, and then a custom layer can be used to bring in higher resolution data in specific regions.
-
 ## Anatomy of an ElevationTile
 
 Similar to a TextureTile, an ElevationTile covers the extents of a specified Web Mercator tile.
@@ -79,10 +67,24 @@ public class FooElevationTileLayer : ElevationTileLayer
 }
 ```
 
-#### A note on performance
+## A note on performance
 * `HasElevationTile` and `GetElevationTile` are called asynchronously-- not on the Unity thread. Web requests or file IO can be performed in these methods without directly impacting framerate.
 If it is required to interop with Unity APIs, the [`UnityTaskFactory`](Microsoft.Maps.Unity#UnityTaskFactory) can be used to run tasks on Unity's main thread.
 Avoid long running work on the main thread however as it will impact framerate.
 * Serving large elevation data sets with thousands of tiles can be resource intensive both for network/file IO and CPU processing.
 Host or store the elevation data in a format that is easily decodable to the 16-bit normalized input as this format has a smaller memory footprint than the unnormalized 32-bit float alternative.
 In general, aim to minimize size of data and decrease time needed to transcode the data on the client to a format usable by the ElevationTile.
+
+
+
+## Using multiple ElevationTileLayers
+
+Like TextureTileLayers, ElevationTileLayers are presented as a reorderable list in the MapRenderer's editor UI and are stacked in priority order. 
+
+<img src="Content/ElevationTileLayerList.png" />
+
+Layers are prioritized in this UI from the bottom up. If no data is available from the "Custom Elevation Tile Layer", the map will fall back to rendering the next highest priority layer, e.g. the "Default Elevation Tile Layer".
+
+Unlike TextureTileLayers, there is no concept of blending between different layers. Using the above image as an example, if any elevation data for a given tile is present from the higher priority custom layer, it will be used regardless of what data is available in the default layer, even if this default layer contains tile data at higher levels of detail, e.g. the custom layer may only cover a region up to tile level of detail (LOD) 16, but even when the default layer provides data in that region up to LOD 18, it will not be used since the custom layer has a higher priority in the list.
+
+Generally speaking, a custom elevation layer need not provide global data. The DefaultElevationTileLayer can be used to provide a base level of elevation detail, and then a custom layer can be used to bring in higher resolution data for specific regions.
