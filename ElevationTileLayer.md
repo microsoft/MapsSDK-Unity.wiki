@@ -11,7 +11,7 @@ As shown in the image above, a custom data set can provide higher detail. The fo
 ### Anatomy of an ElevationTile
 
 Similar to a TextureTile, an ElevationTile covers the extents of a specified Web Mercator tile.
-However, instead of the tile representing colors, values in the tile reperesent elevations. In this sense, the elevation tile is simply a heightmap.
+However, instead of the tile representing colors, values reperesent elevations. In this sense, the elevation tile is simply a heightmap.
 
 
 | <img src="Content/HeightmapPixels.png"/> | <img src="Content/HeightmapPixelsWithTriangleOverlay.png"/> |
