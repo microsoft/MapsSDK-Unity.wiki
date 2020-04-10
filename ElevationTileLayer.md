@@ -8,7 +8,7 @@ The [DefaultElevationTileLayer](Microsoft.Maps.Unity#DefaultElevationTileLayer) 
 
 As shown in the image above, a custom data set can provide higher detail.
 
-### Using multiple ElevationTileLayers
+## Using multiple ElevationTileLayers
 
 Like TextureTileLayers, ElevationTileLayers are presented as a reorderable list in the MapRenderer's editor UI and are stacked in priority order. 
 
@@ -20,7 +20,7 @@ Unlike TextureTileLayers, there is no concept of blending between different laye
 
 Generally speaking, a custom elevation layer need not provide global data. The DefaultElevationTileLayer can be used to provide a base level of elevation detail globally, and then a custom layer can be used to bring in higher resolution data in specific regions.
 
-### Anatomy of an ElevationTile
+## Anatomy of an ElevationTile
 
 Similar to a TextureTile, an ElevationTile covers the extents of a specified Web Mercator tile.
 However, instead of the tile representing colors, values represent elevations. In this sense, the elevation tile is simply a heightmap.
