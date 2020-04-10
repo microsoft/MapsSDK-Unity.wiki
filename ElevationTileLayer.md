@@ -1,10 +1,10 @@
-The elevation data used to render the map can be configured via the [ElevationTileLayer](Microsoft.Maps.Unity#ElevationTileLayer) system. The MapRenderer calls into an ElevationTileLayer to request data relevant to the current view. The layer is responsible for retrieving and providing elevation data on a per-tile basis.
+The elevation data used to render the map can be configured via the [`ElevationTileLayer`](Microsoft.Maps.Unity#ElevationTileLayer) system. The MapRenderer calls into an ElevationTileLayer to request data relevant to the current view. The layer is responsible for retrieving and providing elevation data on a per-tile basis.
 
 | <img src="Content/Deschutes-DefaultElevationTileLayer.jpg" height="233"/> | <img src="Content/Deschutes-CustomElevationTileLayer.jpg" height="233"/> |
 | :---: | :---: |
 | Hillshaded terrain of the Deschutes River valley from the DefaultElevationTileLayer. | Using the ElevationTileLayer to provide higher detail data based on LIDAR collection, sourced from [DOGAMI](https://www.oregongeology.org/lidar/). |
 
-The [DefaultElevationTileLayer](Microsoft.Maps.Unity#DefaultElevationTileLayer) uses Bing Maps elevation data. This layer has global coverage with varying degrees of resolution.
+The [`DefaultElevationTileLayer`](Microsoft.Maps.Unity#DefaultElevationTileLayer) uses Bing Maps elevation data. This layer has global coverage with varying degrees of resolution.
 
 As shown in the image above, a custom data set can provide higher detail.
 
