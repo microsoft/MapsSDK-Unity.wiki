@@ -70,7 +70,7 @@ public class FooElevationTileLayer : ElevationTileLayer
 ## A note on performance
 * `HasElevationTile` and `GetElevationTile` are called asynchronously-- not on the Unity thread. Web requests or file IO can be performed in these methods without directly impacting framerate.
 If it is required to interop with Unity APIs, the [`UnityTaskFactory`](Microsoft.Maps.Unity#UnityTaskFactory) can be used to run tasks on Unity's main thread.
-Avoid long running work on the main thread however as it will impact framerate.
+Avoid long running work on the main thread.
 * Serving large elevation data sets with thousands of tiles can be resource intensive both for network/file IO and CPU processing.
 Host or store the elevation data in a format that is easily decodable to the 16-bit normalized input as this format has a smaller memory footprint than the unnormalized 32-bit float alternative.
 In general, aim to minimize size of data and decrease time needed to transcode the data on the client to a format usable by the ElevationTile.
