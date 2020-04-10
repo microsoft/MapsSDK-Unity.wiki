@@ -83,7 +83,7 @@ Like TextureTileLayers, ElevationTileLayers are presented as a reorderable list 
 
 <img src="Content/ElevationTileLayerList.png" />
 
-Layers are prioritized in this UI from the bottom up. If no data is available from the "Custom Elevation Tile Layer", the map will fall back to rendering the next highest priority layer, e.g. the "Default Elevation Tile Layer".
+Layers are prioritized in this UI from the bottom up. If no data is available from the _Custom Elevation Tile Layer_, the map will fall back to rendering the next highest priority layer, e.g. the _Default Elevation Tile Layer_.
 
 Unlike TextureTileLayers, there is no concept of blending between different layers. Using the above image as an example, if any elevation data for a given tile is present from the higher priority custom layer, it will be used regardless of what data is available in the default layer, even if this default layer contains tile data at higher levels of detail, e.g. the custom layer may only cover a region up to tile level of detail (LOD) 16, but even when the default layer provides data in that region up to LOD 18, it will not be used since the custom layer has a higher priority in the list.
 
