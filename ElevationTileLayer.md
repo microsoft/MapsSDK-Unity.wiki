@@ -2,7 +2,7 @@ The elevation data used to render the map can be configured via the [ElevationTi
 
 | <img src="Content/Deschutes-DefaultElevationTileLayer.jpg" height="233"/> | <img src="Content/Deschutes-CustomElevationTileLayer.jpg" height="233"/> |
 | :---: | :---: |
-| Hillshaded terrain of the Deschutes River valley from the DefaultElevationTileLayer. | Using the ElevationTileLayer to provide higher detail data based on LIDAR collection, sourced from DOGAMI. |
+| Hillshaded terrain of the Deschutes River valley from the DefaultElevationTileLayer. | Using the ElevationTileLayer to provide higher detail data based on LIDAR collection, sourced from [DOGAMI](https://www.oregongeology.org/lidar/). |
 
 The [DefaultElevationTileLayer](Microsoft.Maps.Unity#DefaultElevationTileLayer) uses Bing Maps elevation data. This layer has global coverage with varying degrees of resolution.
 
@@ -50,17 +50,20 @@ public class FooElevationTileLayer : ElevationTileLayer
 {
     public override async Task<bool> HasElevationTile(TileId tileId, CancellationToken cancellationToken = default)
     {
-        // If tiles are in a known area and LOD range, return true or false based on the TileIds inclusion.
-        // If working with many tiles stored on local disk, it is recommended to create an in-memory lookup table to know which tiles are present.
-        // If no lookup data structure is available, the ElevationTile data itself could be requested here and put in a pool that can be consumed in GetElevationTile.
-        // There may be instances where HasElevationTile is called for a TileId but GetElevationTile is not, so it is best to track items in this pool and age them out if necessary.
+        // This method will be called first, before GetElevationTile, to determine if the specified TileId is present.
+
+        // If working with many tiles, it is recommended to create a lookup table in order to quickly determine which
+        // tiles are present. If no lookup data structure is available, the ElevationTile data could be requested here 
+        // instead, and put in a pool that can be consumed when GetElevationTile is called. Regardless of the approach, 
+        // the map will cache the result of this method, so HasElevaitonTile is called just once per tile in a layer. 
     }
 
     public override async Task<ElevationTile> GetElevationTile(TileId tileId, CancellationToken cancellationToken = default)
     {
         // Request and decode elevation data asynchronously...
 
-        // return ElevationTile.FromDataInMeters(...);
+        // Possible options to construct an ElevationTile...
+        return ElevationTile.FromDataInMeters(...);
         return ElevationTile.FromNormalizedData(...);
     }
 }
