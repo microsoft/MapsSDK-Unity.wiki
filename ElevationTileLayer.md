@@ -6,7 +6,9 @@ The elevation data used to render the map can be configured via the [ElevationTi
 
 The [DefaultElevationTileLayer](Microsoft.Maps.Unity#DefaultElevationTileLayer) uses Bing Maps elevation data. This layer has global coverage with varying degrees of resolution.
 
-As shown in the image above, a custom data set can provide higher detail. The following sections describe how to construct an ElevationTile and provide this data through an ElevationTileLayer implementation.
+As shown in the image above, a custom data set can provide higher detail.
+
+The following sections describe how to construct an ElevationTile and provide this data through an ElevationTileLayer implementation.
 
 ### Anatomy of an ElevationTile
 
