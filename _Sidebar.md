@@ -11,7 +11,7 @@
 * [Animating the map](Animating-with-MapScenes)
 * [Raycasting the map](Raycasting-the-map)
 * [Customizing copyrights](Customizing-copyrights-display)
-* [Customizing map data](Customizing-map-data)
+* [Customizing map data](Customizing-data-sources)
     * [Textures](TextureTileLayer)
     * [Elevations](ElevationTileLayer)
 * [Displaying contour lines](Displaying-contour-lines)
