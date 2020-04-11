@@ -16,7 +16,7 @@ However, instead of the tile representing colors, values represent elevations. I
 
 | <img src="Content/HeightmapPixels.png"/> | <img src="Content/HeightmapPixelsWithTriangleOverlay.png"/> |
 | :---: | :---: |
-| A 5x5 grid of elevation values. | Each elevation value can be mapped to a vertex position in a mesh. |
+| An ElevationTile visualized as a grid of elevation values. | Each elevation value can be mapped to a vertex in a mesh. |
 
 For rendering, the elevation data is used to offset the height axis of a grid mesh. This offset is performed in the vertex shader by sampling the elevation tile as a texture and applying a corresponding shift to the vertical axis of each vertex.
 
