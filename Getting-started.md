@@ -39,9 +39,7 @@ After importing the SDK, to add a map to the scene...
 
 For the sample scenes, a Bing Maps developer key will also need to be provided in the MapRenderer.
 
-Once the a valid key is provided, the map will render at runtime and in the editor as well.
-
-See [[Configuring the MapRenderer]] for more details.
+Once a valid key is provided, the map will render at runtime and in the editor as well. See [[Configuring the MapRenderer]] for more details.
 
 ## Updating the SDK
 The sample project and the packages provided at the [Releases](https://github.com/Microsoft/MapsSDK-Unity/releases) page both use [NuGet for Unity](https://github.com/GlitchEnzo/NuGetForUnity) to import the SDK into a Unity project.
