@@ -1,4 +1,4 @@
-The Maps SDK is targeted towards Unity's Standalone and UWP platforms. Android/iOS are unsupported currently.
+The Maps SDK is targeted towards Unity's Standalone and UWP platforms.
 
 Problems using the Maps SDK which relate to specific configurations and versions of Unity can be filed on the [Issues](https://github.com/Microsoft/MapsSDK-Unity/issues) page.
 
@@ -10,3 +10,5 @@ Use the [Unity Hub](https://unity3d.com/get-unity/download) to install the lates
 | 2017.X | Unsupported | Unsupported |
 | **2018.4** | ✅ | ✅ | 
 | 2019.X  | ✅ | ✅ |
+
+**Deprecated support for .NET Scripting backend on UWP.** IL2CPP is supported.
