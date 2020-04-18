@@ -18,11 +18,12 @@
 
 ---
 
-**Reference - 0.6.0**
+**Reference - 0.6.1**
 * [Microsoft.Geospatial](Microsoft.Geospatial)
     * [AltitudeReference](Microsoft.Geospatial#altitudereference)
     * [Constants](Microsoft.Geospatial#constants)
     * [GeoBoundingBox](Microsoft.Geospatial#geoboundingbox)
+    * [IBinarySerializable](Microsoft.Geospatial#ibinaryserializable)
     * [LatLon](Microsoft.Geospatial#latlon)
     * [LatLonAlt](Microsoft.Geospatial#latlonalt)
     * [MercatorBoundingBox](Microsoft.Geospatial#mercatorboundingbox)
@@ -56,6 +57,7 @@
     * [MapLabel](Microsoft.Maps.Unity#maplabel)
     * [MapLabelLayer](Microsoft.Maps.Unity#maplabellayer)
     * [MapLayer](Microsoft.Maps.Unity#maplayer)
+    * [MapNavigation](Microsoft.Maps.Unity#mapnavigation)
     * [MapPin](Microsoft.Maps.Unity#mappin)
     * [MapPinLayer](Microsoft.Maps.Unity#mappinlayer)
     * [MapRenderer](Microsoft.Maps.Unity#maprenderer)
@@ -81,6 +83,7 @@
     * [TileLayerList<T>](Microsoft.Maps.Unity#tilelayerlistt)
     * [UnityTaskFactory](Microsoft.Maps.Unity#unitytaskfactory)
     * [UnityWebRequestAwaiter](Microsoft.Maps.Unity#unitywebrequestawaiter)
+    * [UnityWebRequestAwaiterExtensionMethods](Microsoft.Maps.Unity#unitywebrequestawaiterextensionmethods)
     * [WaitForMapSceneAnimation](Microsoft.Maps.Unity#waitformapsceneanimation)
 * [Microsoft.Maps.Unity.Search](Microsoft.Maps.Unity.Search)
     * [MapLocation](Microsoft.Maps.Unity.Search#maplocation)

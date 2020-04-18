@@ -101,10 +101,10 @@ Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `ElevationTile` | FromDataInMeters(`TileId` tileId, `Int32` width, `Int32` height, `Single[]` dataInMeters) | Creates an `Microsoft.Maps.Unity.ElevationTile` from elevation data in meters.  The elevation data is expected to represent a 257 by 257 tile. Data should be row-major with origin in the northwest corner. | 
-| `ElevationTile` | FromDataInMeters(`TileId` tileId, `Int32` width, `Int32` height, `Byte[]` dataInMetersAsBytes, `Int32` dataOffset = 0) | Creates an `Microsoft.Maps.Unity.ElevationTile` from elevation data in meters.  The elevation data is expected to represent a 257 by 257 tile. Data should be row-major with origin in the northwest corner. | 
-| `ElevationTile` | FromNormalizedData(`TileId` tileId, `Int32` width, `Int32` height, `Single` minElevationInMeters, `Single` elevationRangeInMeters, `UInt16[]` normalizedData) | Creates an `Microsoft.Maps.Unity.ElevationTile` from elevation data normalized into fxied point 16-bit values encoded as ushorts.  The original elevation in meters can be reconstructed from the minElevationInMeters, the elevationRangeInMeters,  and the normalized data.  The elevation data is expected to represent a 257 by 257 tile. Data should be row-major with origin in the northwest corner. | 
-| `ElevationTile` | FromNormalizedData(`TileId` tileId, `Int32` width, `Int32` height, `Single` minElevationInMeters, `Single` elevationRangeInMeters, `Byte[]` normalizedDataAsBytes, `Int32` dataOffset = 0) | Creates an `Microsoft.Maps.Unity.ElevationTile` from elevation data normalized into fxied point 16-bit values encoded as ushorts.  The original elevation in meters can be reconstructed from the minElevationInMeters, the elevationRangeInMeters,  and the normalized data.  The elevation data is expected to represent a 257 by 257 tile. Data should be row-major with origin in the northwest corner. | 
+| `ElevationTile` | FromDataInMeters(`TileId` tileId, `Int32` width, `Int32` height, `Single[]` dataInMeters) | Creates an `Microsoft.Maps.Unity.ElevationTile` from elevation data in meters.  Data should be row-major with origin in the northwest corner. | 
+| `ElevationTile` | FromDataInMeters(`TileId` tileId, `Int32` width, `Int32` height, `Byte[]` dataInMetersAsBytes, `Int32` dataOffset = 0) | Creates an `Microsoft.Maps.Unity.ElevationTile` from elevation data in meters.  Data should be row-major with origin in the northwest corner. | 
+| `ElevationTile` | FromNormalizedData(`TileId` tileId, `Int32` width, `Int32` height, `Single` minElevationInMeters, `Single` elevationRangeInMeters, `UInt16[]` normalizedData) | Creates an `Microsoft.Maps.Unity.ElevationTile` from elevation data normalized into fxied point 16-bit values encoded as ushorts.  The original elevation in meters can be reconstructed from the minElevationInMeters, the elevationRangeInMeters,  and the normalized data. Data should be row-major with origin in the northwest corner. | 
+| `ElevationTile` | FromNormalizedData(`TileId` tileId, `Int32` width, `Int32` height, `Single` minElevationInMeters, `Single` elevationRangeInMeters, `Byte[]` normalizedDataAsBytes, `Int32` dataOffset = 0) | Creates an `Microsoft.Maps.Unity.ElevationTile` from elevation data normalized into fxied point 16-bit values encoded as ushorts.  The original elevation in meters can be reconstructed from the minElevationInMeters, the elevationRangeInMeters,  and the normalized data. Data should be row-major with origin in the northwest corner. | 
 | `Task<ElevationTile>` | FromNull() | Used for an `Microsoft.Maps.Unity.ElevationTile` that is not present. This is equivalent to returning a task result from null.  It is more efficient to use this however as the return value is cached in order to reduce GC allocations. | 
 
 
@@ -121,7 +121,7 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Task<ElevationTile>` | GetElevationTileData(`TileId` tileId, `CancellationToken` cancellationToken = null) | Gets the data for the specified `Microsoft.Geospatial.TileId`. Data is organized as a 257x257 array of floats. Each float represents  an elevation value, or altitude, in meters relative to the WGS84 ellipsoid. The array is organized as row-major, with origin  at the north-west corner of the tile. | 
+| `Task<ElevationTile>` | GetElevationTileData(`TileId` tileId, `CancellationToken` cancellationToken = null) | Gets the data for the specified `Microsoft.Geospatial.TileId`. Data is organized as a NxN array of floats. Each float represents  an elevation value, or altitude, in meters relative to the WGS84 ellipsoid. The array is organized as row-major, with origin  at the north-west corner of the tile. | 
 | `Task<Boolean>` | HasElevationTile(`TileId` tileId, `CancellationToken` cancellationToken = null) | Returns a bool for the specified `Microsoft.Geospatial.TileId` for the avaliability of the data. | 
 
 
@@ -991,6 +991,21 @@ Methods
 | --- | --- | --- | 
 | `void` | GetResult() | Returns the result. Void in this case. | 
 | `void` | OnCompleted(`Action` continuation) | Schedules the continuation action that's invoked when the instance completes. | 
+
+
+## `UnityWebRequestAwaiterExtensionMethods`
+
+Provides the ability to use await keyword with `UnityEngine.Networking.UnityWebRequestAsyncOperation`.
+```csharp
+public static class Microsoft.Maps.Unity.UnityWebRequestAwaiterExtensionMethods
+
+```
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `UnityWebRequestAwaiter` | GetAwaiter(this `UnityWebRequestAsyncOperation` webRequestAsyncOperation) | Provides the ability to use await keyword with `UnityEngine.Networking.UnityWebRequestAsyncOperation`. | 
 
 
 ## `WaitForMapSceneAnimation`

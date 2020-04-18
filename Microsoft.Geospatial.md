@@ -68,12 +68,28 @@ Methods
 | `String` | ToString() |  | 
 
 
+## `IBinarySerializable`
+
+Interface to read/write types from/to binaries.
+```csharp
+public interface Microsoft.Geospatial.IBinarySerializable
+
+```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `void` | Read(`BinaryReader` reader) | Types that get serialized to blob implement this method to hydrate their contents  from binary storage. | 
+| `void` | Write(`BinaryWriter` writer) | Types that get serialized to blob must implement this method to commit their contents  to binary storage. | 
+
+
 ## `LatLon`
 
 Represents Latitude + Longitude.
 ```csharp
 public struct Microsoft.Geospatial.LatLon
-    : IEquatable<LatLon>
+    : IBinarySerializable, IEquatable<LatLon>
 
 ```
 
@@ -198,7 +214,7 @@ Methods
 Encompasses a single Tile Id    At level of detail 0, there is one tile with a value of 1 ("").  At level of detail 1, there are four tiles with values of 4 ("0"), 5 ("1"), 6 ("2"), 7 ("3").  At level of detail 2, there are sixteen tiles with value starting at 16 ("00").
 ```csharp
 public struct Microsoft.Geospatial.TileId
-    : IEquatable<TileId>
+    : IBinarySerializable, IEquatable<TileId>
 
 ```
 
@@ -250,7 +266,7 @@ Static Methods
 Encapsulates the value of a tile level-of-detail.
 ```csharp
 public struct Microsoft.Geospatial.TileLevelOfDetail
-    : IComparable<TileLevelOfDetail>
+    : IBinarySerializable, IComparable<TileLevelOfDetail>
 
 ```
 
@@ -311,6 +327,7 @@ Static Methods
 | `LatLon` | CalculateLatLongAtPixel(this `TileId` tileId, `Int32` xPixel, `Int32` yPixel, `Int32` pixelWidth, `Int32` pixelHeight) | Calculates the Latitude and Longitude at a given coordinate in pixel space.  Pixel origin 0,0 is at the bottom left, proceeding up and to the right. | 
 | `TileLevelOfDetail` | CalculateLevelOfDetail(this `TileId` tileId) | Calculates the TileLevelOfDetail for the TileId. | 
 | `IEnumerable<TileId>` | CalculateOverlappingTiles(`IList<LatLon>` ring, `TileLevelOfDetail` levelOfDetail) | Returns a list of tiles that overlap the specified ring. | 
+| `IReadOnlyList<TileId>` | GetChildenAtLevelOfDetail(this `TileId` tileId, `TileLevelOfDetail` levelOfDetail) | Gets a list of TileId's from a ancestor tile at the desired child level | 
 | `void` | GetChildren(this `TileId` tileId, `TileId[]` output) | Fills out the specified array with the immediate children of this tile. | 
 | `void` | GetChildrenTileIds(this `TilePosition` tilePosition, `TileId[]` output) | Fills out the specified array with the immediate children as TileIds. | 
 | `IEnumerable<TileId>` | GetCoveredTileIds(`MercatorBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TileIds that cover the specified MercatorBoundingBox at the given level of detail. The enumeration  starts in the upper left tile and ends at the lower right tile. | 
