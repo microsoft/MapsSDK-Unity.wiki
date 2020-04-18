@@ -21,9 +21,8 @@ However, instead of the tile representing colors, values represent elevations. I
 For rendering, the elevation data is used to offset the height axis of a grid mesh. This offset is performed in the vertex shader by sampling the elevation tile as a texture and applying a corresponding shift to the vertical axis of each vertex.
 
 #### ElevationTile requirements
-* 257x257 dimension. _This restriction may be removed in future versions._
 * Origin (0, 0) is in northwest corner (top-left) of the tile.
-* Elevation values are provided in meters relative to WGS84 ellipsoid (not geoid-based).
+* Elevation values are provided in meters.
 * Uses EPSG:3857 projection with individual tile data covering the extents as described [here](Customizing-data-sources).
 * (Recommended) Pixels along the tile edge should share the same values as corresponding pixels in neighboring tile edges. This will reduce seams between tiles.
 
