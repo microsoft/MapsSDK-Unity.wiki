@@ -500,6 +500,7 @@ Properties
 | `String` | Copyright | The copyrights and attribution text, which may change based on the current view of the MapRenderer.  This string must be displayed near the associated MapRenderer. | 
 | `Single` | DetailOffset | Increases or decreases the detail of the map. Lower values are less detailed. Higher values are more detailed. Default is 0. | 
 | `Double` | ElevationBaseline | The altitude in WGS84 meters in which the map's terrain surface has been negatively offset. | 
+| `Single` | ElevationScale | The scale to apply to the vertical dimension of the map. This can be used to exaggerate the terrain's elevation.  `Microsoft.Maps.Unity.MapPin` positions and other features that depend on true elevation values will take the scale into account. | 
 | `ElevationTileLayerList` | ElevationTileLayers | The collection of active `Microsoft.Maps.Unity.ElevationTileLayer`s. | 
 | `Single` | LocalMapHeight | The height of the map object in its local coordinate system before any transforms are applied. | 
 | `Vector2` | MapDimension | The width and length of the map object with global scale applied. | 
