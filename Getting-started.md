@@ -1,5 +1,5 @@
 ## 1. Install required software
-| [![Windows 10 Creators Update](Content/WindowsIcon.png)](https://www.microsoft.com/software-download/windows10) [Windows 10 FCU](https://www.microsoft.com/software-download/windows10)| [![Unity](Content/UnityIcon.png)](https://unity3d.com/get-unity/download) [Unity 3D 2018.4](https://unity3d.com/get-unity/download)| [![Visual Studio 2017+](Content/VisualStudioIcon.png)](http://dev.windows.com/downloads) [Visual Studio 2017+](http://dev.windows.com/downloads)
+| [![Windows 10 Creators Update](Content/WindowsIcon.png)](https://www.microsoft.com/software-download/windows10) [Windows 10 FCU](https://www.microsoft.com/software-download/windows10)| [![Unity](Content/UnityIcon.png)](https://unity3d.com/get-unity/download) [Unity 3D 2019.latest](https://unity3d.com/get-unity/download)| [![Visual Studio 2017+](Content/VisualStudioIcon.png)](http://dev.windows.com/downloads) [Visual Studio 2017+](http://dev.windows.com/downloads)
 | :--- | :--- | :--- |
 | To develop apps for mixed reality headsets, you need the Windows 10 Fall Creators Update or newer | Check the [[Unity Support Matrix]] for a list of supported Unity versions | Visual Studio is used for code editing, deploying and building UWP app packages | The Emulators allow you test your app without the device in a simulated environment |
 
@@ -44,11 +44,13 @@ Once a valid key is provided, the map will render at runtime and in the editor a
 ## Updating the SDK
 The sample project and the packages provided at the [Releases](https://github.com/Microsoft/MapsSDK-Unity/releases) page both use [NuGet for Unity](https://github.com/GlitchEnzo/NuGetForUnity) to import the SDK into a Unity project.
 
-As newer versions of the SDK are released, you will have to use the NuGet for Unity package management UI to update to the latest version. There is no automatic update. 
+As newer versions of the SDK are released, you will have to use the NuGet for Unity plugin to update. There is no automatic update. 
 
 To see if updates are available to the NuGet package...
-1. In the Unity Editor, go to `NuGet` -> `Manage NuGet Packages`
+1. In the Unity, go to `NuGet` -> `Manage NuGet Packages`
 2. Open the `Updates` tab.
 3. Any available updates to the Microsoft.Maps.Unity NuGet package will be shown here.
+
+**Important note for SDK versions after 0.7.0**: These versions of the SDK rely on native plugins. If a MapRednerer has been previously loaded in the editor, the NuGet update will fail since the native plugin files cannot be modified as they are in-use. If this happens, open a scene with out a MapRenderer in Unity and then close Unity and reopen. Since Unity will launch to the scene without a MapRenderer, no native plugins will be loaded, and the NuGet update will proceed without issue.
 
 See the [Changelog](https://github.com/Microsoft/MapsSDK-Unity/blob/master/CHANGELOG.md) for more details about features and bug fixes available in specific versions of the NuGet package.
