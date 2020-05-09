@@ -18,7 +18,7 @@
 
 ---
 
-**Reference - 0.7.0**
+**Reference - 0.7.1**
 * [Microsoft.Geospatial](Microsoft.Geospatial)
     * [AltitudeReference](Microsoft.Geospatial#altitudereference)
     * [Constants](Microsoft.Geospatial#constants)
