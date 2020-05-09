@@ -45,12 +45,11 @@ Methods
 | `void` | Swap(`Vector2D&` other) | Swap the values in this vector with another vector. | 
 | `String` | ToString() | Returns a string that represents the current object. | 
 
-
 Static Fields
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Vector2D` | Empty | Retrieves an empty 2-D vector. | 
+| `Vector2D` | Zero | Gets a static readonly vector populated with all zeros. | 
 
 
 Static Methods
@@ -76,6 +75,8 @@ Static Methods
 | `Vector2D` | Normalize(`Vector2D` vector) | Normalizes the current 2-D vector. | 
 | `Vector2D` | Parse(`String` source) | Initializes a new instance of the `Microsoft.Geospatial.VectorMath.Vector2D` struct from a comma-separated string. | 
 | `Vector2D` | Subtract(`Vector2D` left, `Vector2D` right) | Subtracts one vector from another. | 
+| `Vector2D` | TransformCoordinate(`#=zIEN4oMmw73$NKpb_Rx4gMGOBZflDmVugQA==` vector, `#=zgSTMDSCkxHjo3$I8nGY6QLpMEgmGS2SxGIMWZ1Y=` matrix) | Transforms a 2-D vector by a given matrix, projecting the result back into w = 1. | 
+| `Vector2D` | TransformCoordinate(`#=zIEN4oMmw73$NKpb_Rx4gMGOBZflDmVugQA==&` vector, `#=zgSTMDSCkxHjo3$I8nGY6QLpMEgmGS2SxGIMWZ1Y=&` matrix) | Transforms a 2-D vector by a given matrix, projecting the result back into w = 1. | 
 | `Boolean` | TryParse(`String` source, `Vector2D&` vector) | Initializes a new instance of the `Microsoft.Geospatial.VectorMath.Vector2D` struct from a comma-separated string. | 
 
 
