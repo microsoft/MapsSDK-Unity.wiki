@@ -18,7 +18,7 @@
 
 ---
 
-**Reference - 0.7.1**
+**Reference - 0.8.0**
 * [Microsoft.Geospatial](Microsoft.Geospatial)
     * [AltitudeReference](Microsoft.Geospatial#altitudereference)
     * [Constants](Microsoft.Geospatial#constants)
@@ -48,6 +48,7 @@
     * [Intersection](Microsoft.Maps.Unity#intersection)
     * [IntersectionType](Microsoft.Maps.Unity#intersectiontype)
     * [LatLonWrapper](Microsoft.Maps.Unity#latlonwrapper)
+    * [MapColliderType](Microsoft.Maps.Unity#mapcollidertype)
     * [MapConstants](Microsoft.Maps.Unity#mapconstants)
     * [MapContourLineLayer](Microsoft.Maps.Unity#mapcontourlinelayer)
     * [MapCopyrightAlignment](Microsoft.Maps.Unity#mapcopyrightalignment)
@@ -76,6 +77,7 @@
     * [ObservableMapPinList](Microsoft.Maps.Unity#observablemappinlist)
     * [Pinnable](Microsoft.Maps.Unity#pinnable)
     * [Style](Microsoft.Maps.Unity#style)
+    * [SystemLangaugeConverter](Microsoft.Maps.Unity#systemlangaugeconverter)
     * [TextureTile](Microsoft.Maps.Unity#texturetile)
     * [TextureTileLayer](Microsoft.Maps.Unity#texturetilelayer)
     * [TextureTileLayerList](Microsoft.Maps.Unity#texturetilelayerlist)

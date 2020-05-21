@@ -65,7 +65,7 @@ Properties
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Boolean` | AreLabelsEnabled | True if labels are included in the texture. | 
-| `Boolean` | AreRoadsEnabled | True if roads are included in the texture. | 
+| `Boolean` | AreRoadsEnabled | True if roads, borders, and other lines are included in the texture. | 
 | `MapImageryStyle` | ImageryStyle | The style to use for the imagery. | 
 | `MapImageryType` | ImageryType | The base imagery to use for the `Microsoft.Maps.Unity.TextureTileLayer`, aerial or symbolic. | 
 | `Boolean` | IsHillShadingEnabled | True if hill shading is enabled. Does not apply to `Microsoft.Maps.Unity.MapImageryType.Aerial`. | 
@@ -274,6 +274,24 @@ Methods
 | `String` | ToString() | String representation of the LatLonWrapper. | 
 
 
+## `MapColliderType`
+
+The type of collider that the map is using.
+```csharp
+public enum Microsoft.Maps.Unity.MapColliderType
+    : Enum, IComparable, IFormattable, IConvertible
+
+```
+
+Enum
+
+| Value | Name | Summary | 
+| --- | --- | --- | 
+| `0` | None | No collider. | 
+| `1` | BaseOnly | Collider covering the base of the map. | 
+| `2` | FullExtents | Collider covering the full extents of the map. | 
+
+
 ## `MapConstants`
 
 Utility map constant values.
@@ -330,7 +348,7 @@ Enum
 
 ## `MapCopyrightLayer`
 
-Handles rendering and positioning of copyright text associated with the MapRenderer.  This layer is automatically added when the MapRenderer component is added to a GameObject.
+Handles rendering and positioning of copyright text associated with the `Microsoft.Maps.Unity.MapRenderer`.  This layer is automatically added when the `Microsoft.Maps.Unity.MapRenderer` component is added to a `UnityEngine.GameObject`.
 ```csharp
 public class Microsoft.Maps.Unity.MapCopyrightLayer
     : MapLayer
@@ -427,6 +445,30 @@ Properties
 | `MapRenderer` | MapRenderer | The MapRenderer that this layer has been attached to. | 
 
 
+## `MapNavigation`
+
+This component provides a wrapper on top of a MapRenderer to help with common interactions like panning, zooming, and rotating.
+```csharp
+public class Microsoft.Maps.Unity.MapNavigation
+    : MonoBehaviour
+
+```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `void` | Pan(`Vector2` direction, `Boolean` orientWithMap) | Pans the map by the specified direction. | 
+| `void` | PanEast() | Pans the map east. | 
+| `void` | PanNorth() | Pans the map north. | 
+| `void` | PanSouth() | Pans the map south. | 
+| `void` | PanWest() | Pans the map west. | 
+| `void` | RotateMap(`Boolean` isClockwise) | Begins a rotation that animates the map by 45 degrees. | 
+| `void` | Zoom(`Single` zoomLevelSpeed, `Vector3` gazeOrigin, `Vector3` gazeDirection) | Adjusts the map's zoom level by the specified magnitude per second. Zooms the map towards the specified gaze ray. | 
+| `void` | Zoom(`Single` zoomLevelSpeed, `Ray` gazeRay) | Adjusts the map's zoom level by the specified magnitude per second. Zooms the map towards the specified gaze ray. | 
+| `void` | Zoom(`Single` zoomLevelSpeed) | Adjusts the map's zoom level by the specified magnitude per second. Zooms the map towards the specified gaze ray. | 
+
+
 ## `MapPin`
 
 A MapPin can be used to pin a `UnityEngine.GameObject` to a `Microsoft.Maps.Unity.MapRenderer` at a specified  `Microsoft.Geospatial.LatLon` and altitude.
@@ -475,7 +517,7 @@ Properties
 
 ## `MapRenderer`
 
-The MapRenderer component can be applied to a GameObject to manage streaming and rendering of map data.
+Manages streaming and rendering of map data.
 ```csharp
 public class Microsoft.Maps.Unity.MapRenderer
     : MonoBehaviour
@@ -502,7 +544,10 @@ Properties
 | `Double` | ElevationBaseline | The altitude in WGS84 meters in which the map's terrain surface has been negatively offset. | 
 | `Single` | ElevationScale | The scale to apply to the vertical dimension of the map. This can be used to exaggerate the terrain's elevation.  `Microsoft.Maps.Unity.MapPin` positions and other features that depend on true elevation values will take the scale into account. | 
 | `ElevationTileLayerList` | ElevationTileLayers | The collection of active `Microsoft.Maps.Unity.ElevationTileLayer`s. | 
+| `SystemLanguage` | Language | The language determines the text used to display names of map content like city names, country names, etc.  <br /><br />  Unless this property has been set, the language is auto detected from the `UnityEngine.Application.systemLanguage`.  Changing the language value after the `Microsoft.Maps.Unity.MapRenderer` has been enabled will have no affect. | 
 | `Single` | LocalMapHeight | The height of the map object in its local coordinate system before any transforms are applied. | 
+| `Collider` | MapCollider | The `UnityEngine.Collider` used for the map. The dimensions are synchronized to match the map's layout.  Null value if no `UnityEngine.Collider` is active. | 
+| `MapColliderType` | MapColliderType | The type of collider that the map is using. | 
 | `Vector2` | MapDimension | The width and length of the map object with global scale applied. | 
 | `Color` | MapEdgeColor | The color of the map edge. | 
 | `Single` | MapEdgeColorFadeDistance | Starting at the map edge, this value is the distance normalized from the map dimension over which the edge color is faded. | 
@@ -846,6 +891,22 @@ Properties
 | `FontStyle` | FontStyle | Gets the recommended style of the the label. | 
 | `FontWeight` | FontWeight | Gets the recommended weight of the label. | 
 | `Int32` | Rank | Gets the recommended ranking of the label which can be used to determine label size. | 
+
+
+## `SystemLangaugeConverter`
+
+Handles conversion of `UnityEngine.SystemLanguage` values to LCIDs and culture codes.
+```csharp
+public static class Microsoft.Maps.Unity.SystemLangaugeConverter
+
+```
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `String` | ToCultureCode(`SystemLanguage` systemLanguage, `String` region = ) | Returns the best match of a Bing Maps language code for the specified `UnityEngine.SystemLanguage`.  Then if specified, appends the region string to the language code. | 
+| `Int32` | ToLcid(`SystemLanguage` systemLanguage) | Converts the language to best matching LCID. | 
 
 
 ## `TextureTile`

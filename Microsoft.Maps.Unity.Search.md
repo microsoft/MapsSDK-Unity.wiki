@@ -113,6 +113,6 @@ Properties
 | `Boolean` | IncludeCountryCode | Specifies to include the two-letter ISO country code with the address information in the response.  By default, MapLocationAddress will not include this. | 
 | `Boolean` | IncludeNeighborhood | Specifies to include the neighborhood with the address information in the response, if available.  By default, MapLocationAddress will not include this. | 
 | `Int32` | MaxResults | Specifies the maximum number of locations to return in the response. | 
-| `String` | Region | A string that an ISO 3166-1 Alpha-2 region/country code. This will alter Geopolitical disputed results to align with the specified region.  https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2 | 
+| `String` | Region | A string that an ISO 3166-1 Alpha-2 region/country code. This will alter geopolitically disputed results to align with the specified region.  https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2 | 
 
 
