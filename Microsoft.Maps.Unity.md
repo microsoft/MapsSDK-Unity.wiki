@@ -414,7 +414,7 @@ Fields
 
 ## `MapLabelLayer`
 
-This MapLayer can be added to a MapRenderer GameObject to enable labeling of the map. Only one MapLabelLayer is allowed on a given  GameObject. Also, in order for the MapLabelLayer to function properly, a LabelPrefab must be set before the first Update().
+This `Microsoft.Maps.Unity.MapLayer` can be added to a `UnityEngine.GameObject` that has a `Microsoft.Maps.Unity.MapRenderer` to enable labeling.  Only one MapLabelLayer is allowed on a `UnityEngine.GameObject`. In order for the MapLabelLayer to function properly, a prefab  containing a `Microsoft.Maps.Unity.MapLabel` component must be set on this layer.
 ```csharp
 public class Microsoft.Maps.Unity.MapLabelLayer
     : MapLayer
