@@ -18,7 +18,7 @@ A Bing Maps developer key is required to enable the mapping functionality of the
 
 4. Click the **Create** button. The new key displays in the list of available keys. This key will be used later when setting up the Unity project.
 
-See the [[Understanding transactions]] page for more details about transaction accounting.
+For more information about how developer key usage is accounted, see [Understanding Bing Maps Transactions](https://docs.microsoft.com/en-us/bingmaps/getting-started/bing-maps-dev-center-help/understanding-bing-maps-transactions).
 
 ## 3. Setup a Unity project
 ### Option 1: Clone the sample project
