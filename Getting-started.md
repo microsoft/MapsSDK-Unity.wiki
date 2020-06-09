@@ -59,7 +59,7 @@ After configuring the Package Manager, the SDK can be installed and updated dire
 
 4. Find `Maps SDK for Unity` in the package list and click `Install`.
 
-    [](Content/GettingStarted-PackageManager.png)
+    ![](Content/GettingStarted-PackageManager.png)
 
 ## 4. Create a map
 After installing the SDK, to add a map to the scene...
