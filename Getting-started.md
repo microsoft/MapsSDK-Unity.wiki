@@ -18,12 +18,12 @@ A Bing Maps developer key is required to enable the mapping functionality of the
 
 4. Click the **Create** button. The new key displays in the list of available keys. This key will be used later when setting up the Unity project.
 
-See the [[Understanding transactions]] page for more details about transaction accounting.
+For more information about how developer key usage is accounted, see [Understanding Bing Maps Transactions](https://docs.microsoft.com/en-us/bingmaps/getting-started/bing-maps-dev-center-help/understanding-bing-maps-transactions).
 
 ## 3. Setup a Unity project
 ### Option 1: Clone the sample project
-This [repo](https://github.com/Microsoft/MapsSDK-Unity) contains the full sample project which can be cloned or downloaded and then opened in Unity.
-It includes the latest version of the SDK, a recent snapshot of MRTK, and a collection of sample scenes.
+This [repo](https://github.com/Microsoft/MapsSDK-Unity) contains a sample project which can be cloned or downloaded and then opened in Unity.
+The sample project includes the latest version of the SDK, a recent snapshot of MRTK, and a collection of sample scenes.
 
 This is a useful template for new projects because the setup and configuration is already complete.
 
@@ -53,13 +53,13 @@ After configuring the Package Manager, the SDK can be installed and updated dire
         "existing dependencies"
       }
   
-2. Open the Unity project and go to `Window -> Package Manager`.
+2. Open or create a Unity project and go to `Window -> Package Manager`.
 
-3. In the Package Manager window, ensure the `All Packages` option is selectied. Under `Advanced`, choose `Show Preview Packages`.
+3. Ensure the `All Packages` option is selected. Under `Advanced`, choose `Show Preview Packages`.
 
 4. Find `Maps SDK for Unity` in the package list and click `Install`.
 
-    ![Windows 10 Creators Update](Content/GettingStarted-PackageManager.png)
+    ![](Content/GettingStarted-PackageManager.png)
 
 ## 4. Create a map
 After installing the SDK, to add a map to the scene...
