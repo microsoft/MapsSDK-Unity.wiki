@@ -18,10 +18,10 @@ Enum
 
 ## `ClusterMapPin`
 
-Represents a cluster of MapPins at the specified level of detail.
+Represents a cluster of `Microsoft.Maps.Unity.MapPin`s at the specified level of detail.
 ```csharp
 public class Microsoft.Maps.Unity.ClusterMapPin
-    : Pinnable
+    : MapPin, IPinnable
 
 ```
 
@@ -30,7 +30,6 @@ Properties
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Int16` | LevelOfDetail | The level of detail represented by this cluster. | 
-| `LatLon` | Location | The location of the MapPin. | 
 | `Int32` | Size | The number of pins in this cluster. | 
 
 
@@ -69,13 +68,14 @@ Properties
 | `MapImageryStyle` | ImageryStyle | The style to use for the imagery. | 
 | `MapImageryType` | ImageryType | The base imagery to use for the `Microsoft.Maps.Unity.TextureTileLayer`, aerial or symbolic. | 
 | `Boolean` | IsHillShadingEnabled | True if hill shading is enabled. Does not apply to `Microsoft.Maps.Unity.MapImageryType.Aerial`. | 
+| `SystemLanguage` | Language | The language used for labels, if present. This value is synchronized with the `Microsoft.Maps.Unity.MapRendererBase.Language`. | 
 
 
 Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Task<Nullable<TextureTile>>` | GetTexture(`TileId` tileId, `CancellationToken` cancellationToken = null) | This method can only be used by `Microsoft.Maps.Unity.MapRenderer.TextureTileLayers` and will fail if called. | 
+| `Task<Nullable<TextureTile>>` | GetTexture(`TileId` tileId, `CancellationToken` cancellationToken = null) | This method can only be used by `Microsoft.Maps.Unity.MapRendererBase.TextureTileLayers` and will fail if called. | 
 | `String` | ToString() |  | 
 
 
@@ -110,7 +110,7 @@ Static Methods
 
 ## `ElevationTileLayer`
 
-The ElevationTileLayer provides elevation data spatially organized in Mercator tiles (EPSG:3857). The elevation data is used by the  `Microsoft.Maps.Unity.MapRenderer` to display 3D terrain.
+The ElevationTileLayer provides elevation data spatially organized in Mercator tiles (EPSG:3857). The elevation data is used by the  `Microsoft.Maps.Unity.MapRendererBase` to display 3D terrain.
 ```csharp
 public abstract class Microsoft.Maps.Unity.ElevationTileLayer
     : TileLayer
@@ -193,7 +193,7 @@ Methods
 
 ## `IMapSceneAnimationController`
 
-Animates a MapRenderer to the specified MapScene.
+Animates a MapRenderer to the specified `Microsoft.Maps.Unity.MapScene`.
 ```csharp
 public interface Microsoft.Maps.Unity.IMapSceneAnimationController
 
@@ -210,7 +210,7 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `void` | Initialize(`MapRenderer` mapRenderer, `MapScene` mapScene, `Single` animationTimeScale, `MapSceneAnimationKind` mapSceneAnimationKind) | Initializes the controller to animate the specified MapScene. | 
+| `void` | Initialize(`MapRendererBase` mapRenderer, `MapScene` mapScene, `Single` animationTimeScale, `MapSceneAnimationKind` mapSceneAnimationKind) | Initializes the controller to animate the specified `Microsoft.Maps.Unity.MapScene`. | 
 | `Boolean` | UpdateAnimation(`Single` currentZoomLevel, `LatLon` currentLocation, `Single&` zoomLevel, `LatLon&` location) | Updates the zoom level and location for this frame of the animation. | 
 
 
@@ -250,9 +250,37 @@ Enum
 | `2` | Inside | One primitive is contained completely within or inside the other. | 
 
 
+## `IPinnable`
+
+A type that can be positioned on a map by it's geographic coordinate.
+```csharp
+public interface Microsoft.Maps.Unity.IPinnable
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Double` | Altitude | The altitude of the `Microsoft.Maps.Unity.IPinnable` above a reference datum in meters. | 
+| `AltitudeReference` | AltitudeReference | The reference datum that the `Microsoft.Maps.Unity.IPinnable.Altitude` is relative to. | 
+| `Boolean` | HasBeenFullyPositioned | True once the `Microsoft.Maps.Unity.IPinnable` has been positioned relative to a given map and sampled elevation. | 
+| `MercatorCoordinate` | MercatorCoordinate | The position of the `Microsoft.Maps.Unity.IPinnable` in Mercator coordinates. | 
+| `Vector3` | PositionInMapLocalSpace | The position of this `Microsoft.Maps.Unity.IPinnable` in the local space of the associated map. | 
+
+
+## `LanguageChangedEvent`
+
+This event is raised when a `UnityEngine.SystemLanguage` value changes.
+```csharp
+public class Microsoft.Maps.Unity.LanguageChangedEvent
+    : UnityEvent<SystemLanguage>, ISerializationCallbackReceiver
+
+```
+
 ## `LatLonWrapper`
 
-Serializable wrapper class for a LatLon.
+Serializable wrapper class for a `Microsoft.Geospatial.LatLon`.
 ```csharp
 public struct Microsoft.Maps.Unity.LatLonWrapper
 
@@ -294,9 +322,9 @@ Enum
 
 ## `MapConstants`
 
-Utility map constant values.
+Map constant values.
 ```csharp
-public class Microsoft.Maps.Unity.MapConstants
+public static class Microsoft.Maps.Unity.MapConstants
 
 ```
 
@@ -348,10 +376,36 @@ Enum
 
 ## `MapCopyrightLayer`
 
-Handles rendering and positioning of copyright text associated with the `Microsoft.Maps.Unity.MapRenderer`.  This layer is automatically added when the `Microsoft.Maps.Unity.MapRenderer` component is added to a `UnityEngine.GameObject`.
+Handles rendering and positioning of copyright text associated with the `Microsoft.Maps.Unity.MapRendererBase`.  This layer is automatically added when the `Microsoft.Maps.Unity.MapRendererBase` component is added to a `UnityEngine.GameObject`.
 ```csharp
 public class Microsoft.Maps.Unity.MapCopyrightLayer
     : MapLayer
+
+```
+
+## `MapDataCache`
+
+This component provides an interface to configure the cache size that is used to store `Microsoft.Maps.Unity.MapRenderer` data.  Because the cache is global, multiple instances of this component are not needed.
+```csharp
+public class Microsoft.Maps.Unity.MapDataCache
+    : MapDataCacheBase
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Int64` | MaxCacheSizeInBytes | The maximum possible cache size. Even if the device could support a larger cache, the cache size will not exceed this value. | 
+| `Single` | PercentUtilization | Determines how large the cache is relative to the estimated application memory limit, e.g. if the maximum app memory for the  application is determined to be 1GB, then a utilization value of 0.5 (50%), will result in a cache size of 512MB. | 
+
+
+## `MapDataCacheBase`
+
+This component provides an interface to configure the cache size that is used to store data of `Microsoft.Maps.Unity.MapRendererBase`s.  Because the cache is global, multiple instances of this component are not needed.
+```csharp
+public abstract class Microsoft.Maps.Unity.MapDataCacheBase
+    : MonoBehaviour
 
 ```
 
@@ -400,7 +454,7 @@ Enum
 This component is used to transfer labeling information to a GameObject.
 ```csharp
 public class Microsoft.Maps.Unity.MapLabel
-    : Pinnable
+    : MonoBehaviour
 
 ```
 
@@ -408,16 +462,18 @@ Fields
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
+| `Boolean` | IsLayerSynchronized | If true, synchronizes this `UnityEngine.GameObject`'s and it's childrens' layers to the same value as the  associated `Microsoft.Maps.Unity.MapRendererBase`'s layer. | 
+| `AnimationCurve` | ScaleCurve | The scale of the `Microsoft.Maps.Unity.MapLabel` relative to the map's zoom level. | 
 | `Style` | Style | Gets or sets the recommended styling information for this label. | 
 | `String` | Text | Gets or sets the text of the label. | 
 
 
 ## `MapLabelLayer`
 
-This `Microsoft.Maps.Unity.MapLayer` can be added to a `UnityEngine.GameObject` that has a `Microsoft.Maps.Unity.MapRenderer` to enable labeling.  Only one MapLabelLayer is allowed on a `UnityEngine.GameObject`. In order for the MapLabelLayer to function properly, a prefab  containing a `Microsoft.Maps.Unity.MapLabel` component must be set on this layer.
+This layer can be added to a `Microsoft.Maps.Unity.MapRendererBase` to enable labeling. In order for this layer to function properly,  a prefab containing a `Microsoft.Maps.Unity.MapLabel` component must be set on this layer.
 ```csharp
 public class Microsoft.Maps.Unity.MapLabelLayer
-    : MapLayer
+    : MonoBehaviour
 
 ```
 
@@ -430,7 +486,7 @@ Properties
 
 ## `MapLayer`
 
-Base class for any type of MapLayer. A MapLayer instance can only be associated with a single MapRenderer.
+Base class for any type of layer associated with a `Microsoft.Maps.Unity.MapRenderer`.
 ```csharp
 public abstract class Microsoft.Maps.Unity.MapLayer
     : MonoBehaviour
@@ -441,40 +497,16 @@ Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `String` | LayerName | The name of the MapLayer. This may be useful for disambiguating multiple layers on the same GameObject. | 
-| `MapRenderer` | MapRenderer | The MapRenderer that this layer has been attached to. | 
-
-
-## `MapNavigation`
-
-This component provides a wrapper on top of a MapRenderer to help with common interactions like panning, zooming, and rotating.
-```csharp
-public class Microsoft.Maps.Unity.MapNavigation
-    : MonoBehaviour
-
-```
-
-Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `void` | Pan(`Vector2` direction, `Boolean` orientWithMap) | Pans the map by the specified direction. | 
-| `void` | PanEast() | Pans the map east. | 
-| `void` | PanNorth() | Pans the map north. | 
-| `void` | PanSouth() | Pans the map south. | 
-| `void` | PanWest() | Pans the map west. | 
-| `void` | RotateMap(`Boolean` isClockwise) | Begins a rotation that animates the map by 45 degrees. | 
-| `void` | Zoom(`Single` zoomLevelSpeed, `Vector3` gazeOrigin, `Vector3` gazeDirection) | Adjusts the map's zoom level by the specified magnitude per second. Zooms the map towards the specified gaze ray. | 
-| `void` | Zoom(`Single` zoomLevelSpeed, `Ray` gazeRay) | Adjusts the map's zoom level by the specified magnitude per second. Zooms the map towards the specified gaze ray. | 
-| `void` | Zoom(`Single` zoomLevelSpeed) | Adjusts the map's zoom level by the specified magnitude per second. Zooms the map towards the specified gaze ray. | 
+| `String` | LayerName | The name of the `Microsoft.Maps.Unity.MapLayer`. | 
+| `MapRenderer` | MapRenderer | The `Microsoft.Maps.Unity.MapLayer.MapRenderer` that this layer has been attached to. | 
 
 
 ## `MapPin`
 
-A MapPin can be used to pin a `UnityEngine.GameObject` to a `Microsoft.Maps.Unity.MapRenderer` at a specified  `Microsoft.Geospatial.LatLon` and altitude.
+A MapPin can be used to pin a `UnityEngine.GameObject` to a `Microsoft.Maps.Unity.MapRendererBase` at a specified  `Microsoft.Geospatial.LatLon` and altitude.
 ```csharp
 public class Microsoft.Maps.Unity.MapPin
-    : Pinnable
+    : MonoBehaviour, IPinnable
 
 ```
 
@@ -482,21 +514,35 @@ Fields
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Double` | Altitude | The altitude in meters above the specified `Microsoft.Maps.Unity.MapPin.AltitudeReference`. | 
-| `AltitudeReference` | AltitudeReference | The altitude reference to use for the location. By default, uses `Microsoft.Geospatial.AltitudeReference.Surface`. If unsure what  AltitudeReference to use, stick with the default. If data is known to be in a specific reference system,  e.g. `Microsoft.Geospatial.AltitudeReference.Ellipsoid`, then this value must be updated accordingly. | 
+| `Boolean` | IsLayerSynchronized | If true, synchronizes this `UnityEngine.GameObject`'s and it's childrens' layers to the same value as the  associated `Microsoft.Maps.Unity.MapRendererBase`'s layer. | 
 | `Action<MapPin, LatLon>` | LocationChanged | Action that is invoked when the `Microsoft.Maps.Unity.MapPin.Location` is changed. | 
+| `AnimationCurve` | ScaleCurve | The scale of the pin relative to the map's zoom level. | 
+| `Boolean` | UseRealWorldScale | If true, the `Microsoft.Maps.Unity.MapPin.ScaleCurve` is relative to the real-world scale at a given zoom level. As the map zooms out,  size falls off exponentially. If false, the ScaleCurve represents the direct scale of the MapPin at a given zoom level. | 
 
 
 Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
+| `Double` | Altitude |  | 
+| `AltitudeReference` | AltitudeReference |  | 
+| `Boolean` | HasBeenFullyPositioned |  | 
 | `LatLon` | Location | The location of the `Microsoft.Maps.Unity.MapPin`. | 
+| `MercatorCoordinate` | MercatorCoordinate |  | 
+| `Vector3` | PositionInMapLocalSpace |  | 
+
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `void` | SynchronizeLayers(`IReadOnlyList<MapPin>` mapPins, `MapRenderer` mapRenderer) | Synchronizes the `Microsoft.Maps.Unity.MapPin`'s layers (and any of it's children layers) with the `Microsoft.Maps.Unity.MapRenderer`'s layer.  Whether or not a `Microsoft.Maps.Unity.MapPin`'s layer is synchronized depends on the value of `Microsoft.Maps.Unity.MapPin.IsLayerSynchronized`. | 
+| `void` | UpdateScales(`List<T>` mapPins, `MapRenderer` mapRenderer) | Updates the `Microsoft.Maps.Unity.MapPin`s' scale based on `Microsoft.Maps.Unity.MapPin.ScaleCurve` and `Microsoft.Maps.Unity.MapPin.UseRealWorldScale`. | 
 
 
 ## `MapPinLayer`
 
-Maintains a collection of MapPins. Supports clustering. This layer is queried by the associated MapRenderer to get the  MapPins or clusters in the map's current view. All associated MapPins are parented to a child GameObject with  the same name as this MapPinLayer.
+Maintains a collection of `Microsoft.Maps.Unity.MapPin`s. Supports clustering. This layer is queried by the associated MapRenderer to get the  MapPins or clusters in the map's current view. All associated MapPins are parented to a child GameObject with  the same name as this MapPinLayer.
 ```csharp
 public class Microsoft.Maps.Unity.MapPinLayer
     : MapLayer
@@ -520,6 +566,38 @@ Properties
 Manages streaming and rendering of map data.
 ```csharp
 public class Microsoft.Maps.Unity.MapRenderer
+    : MapRendererBase
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Collider` | MapCollider | The `UnityEngine.Collider` used for the map. The dimensions are synchronized to match the map's layout.  Null value if no `UnityEngine.Collider` is active. | 
+| `MapColliderType` | MapColliderType | The type of collider that the map is using. | 
+
+
+Events
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `EventHandler` | AfterUpdate | Called after the `Microsoft.Maps.Unity.MapRenderer` has exected Update(). | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `WaitForMapSceneAnimation` | SetMapScene(`MapScene` mapScene, `MapSceneAnimationKind` mapSceneAnimationKind = Bow, `Single` animationTimeScale = 1) | Sets the `Microsoft.Maps.Unity.MapRenderer`'s view to reflect the new `Microsoft.Maps.Unity.MapScene`. | 
+| `WaitForMapSceneAnimation` | SetMapScene(`MapScene` mapScene, `IMapSceneAnimationController` mapSceneAnimationController, `MapSceneAnimationKind` mapSceneAnimationKind = Bow, `Single` animationTimeScale = 1) | Sets the `Microsoft.Maps.Unity.MapRenderer`'s view to reflect the new `Microsoft.Maps.Unity.MapScene`. | 
+
+
+## `MapRendererBase`
+
+Base class to manage streaming and rendering of map data.
+```csharp
+public abstract class Microsoft.Maps.Unity.MapRendererBase
     : MonoBehaviour
 
 ```
@@ -536,30 +614,37 @@ Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `String` | BingMapsKey | The key used to enable Bing maps services. Must be set to a valid key before the MapRenderer is usable. | 
-| `GeoBoundingBox` | Bounds | The LatLon bounds of the current map view. | 
+| `GeoBoundingBox` | Bounds | The bounds of the current map view in `Microsoft.Geospatial.LatLon` coordinates. | 
 | `LatLon` | Center | Center of the map. | 
-| `String` | Copyright | The copyrights and attribution text, which may change based on the current view of the MapRenderer.  This string must be displayed near the associated MapRenderer. | 
+| `String` | Copyright | The copyrights and attribution text, which may change based on the current map view.  This string must be displayed near the associated `Microsoft.Maps.Unity.MapRendererBase`. | 
 | `Single` | DetailOffset | Increases or decreases the detail of the map. Lower values are less detailed. Higher values are more detailed. Default is 0. | 
 | `Double` | ElevationBaseline | The altitude in WGS84 meters in which the map's terrain surface has been negatively offset. | 
-| `Single` | ElevationScale | The scale to apply to the vertical dimension of the map. This can be used to exaggerate the terrain's elevation.  `Microsoft.Maps.Unity.MapPin` positions and other features that depend on true elevation values will take the scale into account. | 
+| `Single` | ElevationScale | The scale to apply to the vertical dimension of the map. This can be used to exaggerate the terrain's elevation.  Pinned object positions and other primitives that depend on true elevation values should take this scale into account. | 
 | `ElevationTileLayerList` | ElevationTileLayers | The collection of active `Microsoft.Maps.Unity.ElevationTileLayer`s. | 
-| `SystemLanguage` | Language | The language determines the text used to display names of map content like city names, country names, etc.  <br /><br />  Unless this property has been set, the language is auto detected from the `UnityEngine.Application.systemLanguage`.  Changing the language value after the `Microsoft.Maps.Unity.MapRenderer` has been enabled will have no affect. | 
-| `Single` | LocalMapHeight | The height of the map object in its local coordinate system before any transforms are applied. | 
-| `Collider` | MapCollider | The `UnityEngine.Collider` used for the map. The dimensions are synchronized to match the map's layout.  Null value if no `UnityEngine.Collider` is active. | 
-| `MapColliderType` | MapColliderType | The type of collider that the map is using. | 
+| `SystemLanguage` | Language | The language determines the text used to display names of map content like city names, country/region names, etc.  <br /><br />  Unless this property has been set, the language is auto detected from the `UnityEngine.Application.systemLanguage`.  Changing the language value after the `Microsoft.Maps.Unity.MapRendererBase` has been enabled will have no affect. | 
+| `LanguageChangedEvent` | LanguageChanged | This event is invoked when the `Microsoft.Maps.Unity.MapRendererBase.Language` has changed. | 
+| `Single` | LocalMapBaseHeight | The height of the map object in its local coordinate system before any transforms are applied. | 
+| `Single` | LocalMapHeight | The height of the map's bounds. Changes based on map content. | 
+| `Single` | MapBaseHeight | The height of the map with global scale applied, i.e. `Microsoft.Maps.Unity.MapRendererBase.LocalMapBaseHeight` * transform.lossyScale.y. | 
 | `Vector2` | MapDimension | The width and length of the map object with global scale applied. | 
 | `Color` | MapEdgeColor | The color of the map edge. | 
 | `Single` | MapEdgeColorFadeDistance | Starting at the map edge, this value is the distance normalized from the map dimension over which the edge color is faded. | 
-| `Single` | MapHeight | The height of the map with global scale applied, i.e. LocalMapHeight * transform.lossyScale.y. | 
+| `MapSession` | MapSession | The `Microsoft.Maps.Unity.MapSession` used for managing credentials with Bing Maps services.  A `Microsoft.Maps.Unity.MapSession` with a valid key must be present to use Bing Maps data. | 
 | `MapShape` | MapShape | The shape of the map we are rendering on. | 
 | `MapTerrainType` | MapTerrainType | The type of terrain used for rendering the map. | 
-| `Int64` | MaxCacheSizeInBytes | The maximum possible cache size used by `Microsoft.Maps.Unity.MapRenderer`s.  Modifications to this value have no effect once the `Microsoft.Maps.Unity.MapRenderer` has been enabled. | 
 | `Single` | MaximumZoomLevel | The maximum zoom level to enforce on the map. 1.0 is the smallest possible zoom level value, and 20.0 is the largest. | 
+| `MercatorBoundingBox` | MercatorBoundingBox | The bounding box of the map in Mercator space. | 
+| `MercatorBoundingCircle` | MercatorBoundingCircle | The bounding circle of the map in Mercator space.  Only applicable when `Microsoft.Maps.Unity.MapRendererBase.MapShape` is `Microsoft.Maps.Unity.MapShape.Cylinder`. | 
 | `Single` | MinimumZoomLevel | The minimum zoom level to enforce on the map. 1.0 is the smallest possible zoom level value, and 20.0 is the largest. | 
-| `Boolean` | ShowMapDataInEditor | If true, during edit mode shows map data. Data usage in the editor will apply to the specified Bing maps key. | 
-| `TextureTileLayerList` | TextureTileLayers | The collection of active `Microsoft.Maps.Unity.TextureTileLayer`s.  Only the first `Microsoft.Maps.Unity.MapRenderer.MaxTextureTileLayerCount` entries will be used. | 
+| `TextureTileLayerList` | TextureTileLayers | The collection of active `Microsoft.Maps.Unity.TextureTileLayer`s.  Only the first `Microsoft.Maps.Unity.MapRendererBase.MaxTextureTileLayerCount` entries will be used. | 
 | `Single` | ZoomLevel | Zoom level. Lower values are more zoomed out. Higher values are more zoomed in. | 
+
+
+Events
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `EventHandler` | AfterOnDisable | Called after `Microsoft.Maps.Unity.MapRendererBase` has executed OnDisable(). | 
 
 
 Methods
@@ -572,14 +657,16 @@ Methods
 | `Boolean` | Raycast(`Ray` ray, `MapRendererRaycastHit&` hitInfo, `Single` maxDistance) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirection, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `Boolean` | Raycast(`Vector3` origin, `Vector3` rayDirection, `MapRendererRaycastHit&` hitInfo, `Single` maxDistance) | Casts a ray against the map and returns detailed information about the hitpoint. | 
-| `WaitForMapSceneAnimation` | SetMapScene(`MapScene` mapScene, `IMapSceneAnimationController` mapSceneAnimationController, `MapSceneAnimationKind` mapSceneAnimationKind = Bow, `Single` animationTimeScale = 1) | Sets the MapRenderer's view to reflect the new MapScene using the specified IMapSceneAnimationController. | 
+| `void` | TrackAndPositionPinnables(`IReadOnlyList<IPinnable>` pinnables) | Updates the positions of the specified `Microsoft.Maps.Unity.IPinnable`s.  <br /><br />  This can potentially begin an asynchronous operation for a given `Microsoft.Maps.Unity.IPinnable` to determine the elevation offset due  to the map's current terrain surface. Whether or not this is required depends on the `Microsoft.Maps.Unity.IPinnable.AltitudeReference`  value. An asynchronous operation only take place when the `Microsoft.Maps.Unity.IPinnable` uses `Microsoft.Geospatial.AltitudeReference.Surface`  or `Microsoft.Geospatial.AltitudeReference.Terrain`. Otherwise, no asynchronous computations are required.  <br /><br />  When a `Microsoft.Maps.Unity.IPinnable` is no longer in view or has been removed, call `Microsoft.Maps.Unity.MapRendererBase.UntrackPinnable(Microsoft.Maps.Unity.IPinnable)` to  cancel any potential outstanding asynchronous operations. This is not required but is recommended. | 
+| `void` | UntrackPinnable(`IPinnable` pinnable) | Cancels the positioning and asynchronous elevation sampling for the `Microsoft.Maps.Unity.IPinnable`. | 
 
 
 Static Fields
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Int32` | MaxTextureTileLayerCount | Gets the maximum number of `Microsoft.Maps.Unity.TextureTileLayer` instances that can be put into `Microsoft.Maps.Unity.MapRenderer.TextureTileLayers`.  This is dictated by the slots set up in the shader. | 
+| `Int32` | CurrentVersion | Versions:<br /><b>1</b> - Added support for `Microsoft.Maps.Unity.TextureTileLayer`.<br /><b>2</b> - Added support for `Microsoft.Maps.Unity.ElevationTileLayer`.<br /><b>3</b> - Added option to control type of `UnityEngine.Collider` associated with the map.<br /> | 
+| `Int32` | MaxTextureTileLayerCount | Gets the maximum number of `Microsoft.Maps.Unity.TextureTileLayer` instances that can be put into `Microsoft.Maps.Unity.MapRendererBase.TextureTileLayers`.  This is dictated by the slots set up in the shader. | 
 
 
 ## `MapRendererRaycastHit`
@@ -600,21 +687,6 @@ Fields
 | `Vector3` | Point | The impact point in world space where the ray hit the MapRenderer. | 
 
 
-## `MapRendererSetMapSceneExtensions`
-
-Extension method that allows for setting MapScene using the default MapSceneAnimationController.
-```csharp
-public static class Microsoft.Maps.Unity.MapRendererSetMapSceneExtensions
-
-```
-
-Static Methods
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `WaitForMapSceneAnimation` | SetMapScene(this `MapRenderer` mapRenderer, `MapScene` mapScene, `MapSceneAnimationKind` mapSceneAnimationKind = Bow, `Single` animationTimeScale = 1) | Sets the MapRenderer's view to reflect the new MapScene using the default IMapSceneAnimationController. | 
-
-
 ## `MapRendererTransformExtensions`
 
 Helpers to transform between Unity's world and local spaces to the geographic coordinate system of the `Microsoft.Maps.Unity.MapRenderer`.
@@ -628,24 +700,23 @@ Static Fields
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Double` | EquatorialCircumferenceInWgs84Meters | The WGS84 ellipsoid circumference measured in meters. | 
-| `Double` | TwoPi | Constat for 2 * Math.PI. | 
 
 
 Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Vector3` | TransformLatLonAltToWorldPoint(this `MapRenderer` mapRenderer, `LatLonAlt` location) | Transforms an XYZ point in world space to a `Microsoft.Geospatial.LatLonAlt`. | 
-| `Vector2D` | TransformLocalDirectionToMercator(this `MapRenderer` mapRenderer, `Vector3` directionInLocalSpace) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a direction in Mercator space. | 
-| `Vector2D` | TransformLocalDirectionToMercator(`Vector3` directionInLocalSpace, `Double` zoomLevel) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a direction in Mercator space. | 
-| `Vector2D` | TransformLocalPointToMercator(this `MapRenderer` mapRenderer, `Vector3` pointInLocalSpace) | Transforms an XYZ point in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a Mercator position. | 
-| `Vector2D` | TransformLocalPointToMercatorWithAltitude(this `MapRenderer` mapRenderer, `Vector3` pointInLocalSpace, `Double&` altitudeInMeters, `Double&` mercatorScale) | Transforms an XYZ point in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a Mercator position. Includes the altitude  measured as meters from the WGS84 ellipsoid. | 
-| `Vector2D` | TransformWorldDirectionToMercator(this `MapRenderer` mapRenderer, `Vector3` directionInWorldSpace) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a direction in Mercator space. | 
-| `Vector2D` | TransformWorldDirectionToMercator(this `MapRenderer` mapRenderer, `Vector3` directionInWorldSpace, `Double` zoomLevel) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a direction in Mercator space. | 
+| `Vector3` | TransformLatLonAltToWorldPoint(this `MapRenderer` mapRenderer, `LatLonAlt` location) | Transforms a `Microsoft.Geospatial.LatLonAlt` to an XYZ point in world space. | 
+| `MercatorCoordinate` | TransformLocalDirectionToMercator(this `MapRenderer` mapRenderer, `Vector3` directionInLocalSpace) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a direction in Mercator space. | 
+| `MercatorCoordinate` | TransformLocalDirectionToMercator(`Vector3` directionInLocalSpace, `Double` zoomLevel) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a direction in Mercator space. | 
+| `MercatorCoordinate` | TransformLocalPointToMercator(this `MapRenderer` mapRenderer, `Vector3` pointInLocalSpace) | Transforms an XYZ point in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a `Microsoft.Geospatial.MercatorCoordinate`. | 
+| `MercatorCoordinate` | TransformLocalPointToMercatorWithAltitude(this `MapRenderer` mapRenderer, `Vector3` pointInLocalSpace, `Double&` altitudeInMeters, `Double&` mercatorScale) | Transforms an XYZ point in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a `Microsoft.Geospatial.MercatorCoordinate`.  Includes the altitude measured as meters from the WGS84 ellipsoid. | 
+| `MercatorCoordinate` | TransformWorldDirectionToMercator(this `MapRenderer` mapRenderer, `Vector3` directionInWorldSpace) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRendererBase`'s local space to a direction in Mercator space. | 
+| `MercatorCoordinate` | TransformWorldDirectionToMercator(this `MapRenderer` mapRenderer, `Vector3` directionInWorldSpace, `Double` zoomLevel) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRendererBase`'s local space to a direction in Mercator space. | 
 | `LatLon` | TransformWorldPointToLatLon(this `MapRenderer` mapRenderer, `Vector3` pointInWorldSpace) | Transforms an XYZ point in world space to a `Microsoft.Geospatial.LatLon`. | 
 | `LatLonAlt` | TransformWorldPointToLatLonAlt(this `MapRenderer` mapRenderer, `Vector3` pointInWorldSpace) | Transforms an XYZ point in world space to a `Microsoft.Geospatial.LatLonAlt`. | 
-| `Vector2D` | TransformWorldPointToMercator(this `MapRenderer` mapRenderer, `Vector3` pointInWorldSpace) | Transforms an XYZ point in world space to a Mercator position. | 
-| `Vector2D` | TransformWorldPointToMercatorWithAltitude(this `MapRenderer` mapRenderer, `Vector3` pointInWorldSpace, `Double&` altitudeInMeters, `Double&` mercatorScale) | Transforms an XYZ point in world space to a Mercator position. | 
+| `MercatorCoordinate` | TransformWorldPointToMercator(this `MapRenderer` mapRenderer, `Vector3` pointInWorldSpace) | Transforms an XYZ point in world space to a `Microsoft.Geospatial.MercatorCoordinate`. | 
+| `MercatorCoordinate` | TransformWorldPointToMercatorWithAltitude(this `MapRenderer` mapRenderer, `Vector3` pointInWorldSpace, `Double&` altitudeInMeters, `Double&` mercatorScale) | Transforms an XYZ point in world space to a `Microsoft.Geospatial.MercatorCoordinate`. | 
 
 
 ## `MapScaleRatioExtensions`
@@ -676,12 +747,12 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `void` | GetLocationAndZoomLevel(`LatLon&` location, `Double&` zoomLevel) | Returns the location and zoom level for the MapScene. | 
+| `void` | GetLocationAndZoomLevel(`LatLon&` location, `Double&` zoomLevel) | Returns the location and zoom level for the `Microsoft.Maps.Unity.MapScene`. | 
 
 
 ## `MapSceneAnimationController`
 
-Animates a MapRenderer to the specified MapScene. Derives the animation duration and preforms a preceptually smooth animation,  based on the work of van Wijk and Nuij, "Smooth and Efficient Zooming and Panning". https://www.win.tue.nl/~vanwijk/zoompan.pdf
+Animates a `Microsoft.Maps.Unity.MapRenderer` to the specified `Microsoft.Maps.Unity.MapScene`. Derives the animation duration and preforms a  preceptually smooth animation, based on the work of van Wijk and Nuij, "Smooth and Efficient Zooming and Panning".  https://www.win.tue.nl/~vanwijk/zoompan.pdf
 ```csharp
 public class Microsoft.Maps.Unity.MapSceneAnimationController
     : IMapSceneAnimationController
@@ -699,7 +770,7 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `void` | Initialize(`MapRenderer` mapRenderer, `MapScene` mapScene, `Single` animationTimeScale, `MapSceneAnimationKind` mapSceneAnimationKind) |  | 
+| `void` | Initialize(`MapRendererBase` mapRenderer, `MapScene` mapScene, `Single` animationTimeScale, `MapSceneAnimationKind` mapSceneAnimationKind) |  | 
 | `Boolean` | UpdateAnimation(`Single` currentZoomLevel, `LatLon` currentLocation, `Single&` zoomLevel, `LatLon&` location) |  | 
 
 
@@ -723,7 +794,7 @@ Enum
 
 ## `MapSceneOfLabelAndZoomLevel`
 
-MapScene positioned on a MapLabel and a zoom level.
+A `Microsoft.Maps.Unity.MapScene` that can be used to animate to a specified `Microsoft.Maps.Unity.MapSceneOfLabelAndZoomLevel.MapLabel` and zoom level.
 ```csharp
 public class Microsoft.Maps.Unity.MapSceneOfLabelAndZoomLevel
     : MapScene
@@ -734,8 +805,8 @@ Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `MapLabel` | MapLabel | The MapLabel. | 
-| `Single` | ZoomLevel | The final zoom level. | 
+| `MapLabel` | MapLabel | The `Microsoft.Maps.Unity.MapLabel` that is animated to. | 
+| `Single` | ZoomLevel | The zoom level that is animated to. | 
 
 
 Methods
@@ -747,7 +818,7 @@ Methods
 
 ## `MapSceneOfLocationAndZoomLevel`
 
-The most basic MapScene that can be used to change the map's location and zoom level.
+A basic `Microsoft.Maps.Unity.MapScene` that can be used to change the map's location and zoom level.
 ```csharp
 public class Microsoft.Maps.Unity.MapSceneOfLocationAndZoomLevel
     : MapScene
@@ -769,9 +840,33 @@ Methods
 | `void` | GetLocationAndZoomLevel(`LatLon&` location, `Double&` zoomLevel) |  | 
 
 
+## `MapSession`
+
+Provides credentials for components like `Microsoft.Maps.Unity.MapRendererBase` and services like MapLocationFinder, etc.  Typically only one session needs to be created for a given scene.
+```csharp
+public class Microsoft.Maps.Unity.MapSession
+    : MonoBehaviour
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `String` | DeveloperKey | The key used for Bing Maps services. Sign up for a key at the <see href="https://www.bingmapsportal.com">Bing Maps Portal</see> | 
+| `Boolean` | ShowMapDataInEditor | If true, during edit mode shows map data. Data usage in the editor will apply to the session's developer key. | 
+
+
+Static Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `MapSession` | Current | The current `Microsoft.Maps.Unity.MapSession` that is active. Null if no session is active. | 
+
+
 ## `MapShape`
 
-The shape of the `Microsoft.Maps.Unity.MapRenderer`.
+The shape of the `Microsoft.Maps.Unity.MapRendererBase`.
 ```csharp
 public enum Microsoft.Maps.Unity.MapShape
     : Enum, IComparable, IFormattable, IConvertible
@@ -857,24 +952,6 @@ public class Microsoft.Maps.Unity.ObservableMapPinList
 
 ```
 
-## `Pinnable`
-
-Encapsulates a Unity component that can be positioned on a map.  This should not be derived from directly. Use MapPin instead.
-```csharp
-public abstract class Microsoft.Maps.Unity.Pinnable
-    : MonoBehaviour
-
-```
-
-Fields
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Boolean` | IsLayerSynchronized | If true, synchronizes this `UnityEngine.GameObject`'s and it's childrens' layers to the same value as the  associated `Microsoft.Maps.Unity.MapRenderer`'s layer. | 
-| `AnimationCurve` | ScaleCurve | The scale of the Pinnable relative to ZoomLevel. | 
-| `Boolean` | UseRealWorldScale | If true, the ScaleCurve is relative to the real-world scale at a given zoom level. As the map zooms out, size falls off  exponentially. If false, the ScaleCurve represents the direct scale of the MapPin at a given zoom level. | 
-
-
 ## `Style`
 
 Encapsulate recommended styling information about a label.
@@ -941,7 +1018,7 @@ Static Methods
 
 ## `TextureTileLayer`
 
-The TextureTileLayer provides texture data spatially organized in Mercator tiles (EPSG:3857). The textures are used by the  `Microsoft.Maps.Unity.MapRenderer` to display the map and can be composited with other TextureTileLayers.
+The TextureTileLayer provides texture data spatially organized in Mercator tiles (EPSG:3857). The textures are used by the  `Microsoft.Maps.Unity.MapRendererBase` for display and can be composited with other `Microsoft.Maps.Unity.TextureTileLayer`s.
 ```csharp
 public abstract class Microsoft.Maps.Unity.TextureTileLayer
     : TileLayer
@@ -966,7 +1043,7 @@ public class Microsoft.Maps.Unity.TextureTileLayerList
 
 ## `TileLayer`
 
-Common base class for `Microsoft.Maps.Unity.TileLayer`s. These are specially handled components that must be associated  with a `Microsoft.Maps.Unity.MapRenderer`.
+Common base class for `Microsoft.Maps.Unity.TileLayer`s. These are specially handled components that must be associated  with a `Microsoft.Maps.Unity.MapRendererBase`.
 ```csharp
 public abstract class Microsoft.Maps.Unity.TileLayer
     : MonoBehaviour
@@ -982,7 +1059,7 @@ Methods
 
 ## `TileLayerList<T>`
 
-A read-only list of `Microsoft.Maps.Unity.TileLayer`s associated with the `Microsoft.Maps.Unity.MapRenderer`. This list maintains a specific  ordering of `Microsoft.Maps.Unity.TileLayer`s which reflects their priority. Because `Microsoft.Maps.Unity.TileLayer`s are  `UnityEngine.MonoBehaviour`s, their lifetime is managed through Unity (not this list).
+A read-only list of `Microsoft.Maps.Unity.TileLayer`s associated with the `Microsoft.Maps.Unity.MapRendererBase`. This list maintains a specific  ordering of `Microsoft.Maps.Unity.TileLayer`s which reflects their priority. Because `Microsoft.Maps.Unity.TileLayer`s are  `UnityEngine.MonoBehaviour`s, their lifetime is managed through Unity (not this list).
 ```csharp
 public class Microsoft.Maps.Unity.TileLayerList<T>
     : IReadOnlyList<T>, IReadOnlyCollection<T>, IEnumerable<T>, IEnumerable
@@ -1010,7 +1087,7 @@ Methods
 
 Runs Tasks on Unity's main thread.
 ```csharp
-public class Microsoft.Maps.Unity.UnityTaskFactory
+public static class Microsoft.Maps.Unity.UnityTaskFactory
 
 ```
 
@@ -1027,8 +1104,11 @@ Static Methods
 | --- | --- | --- | 
 | `void` | AssertNotOnMainThread() | Asserts that the current thread is not the Unity main thread. | 
 | `void` | AssertOnMainThread() | Asserts that the current thread is the Unity main thread. | 
+| `Boolean` | IsOnMainThread() | Returns true if the current thread is the Unity main thread. | 
+| `Task` | StartNew(`Action` action, `CancellationToken` cancellationToken = null) | Starts a new task. The task will be executed on Unity's main thread. | 
 | `Task` | StartNew(`Func<Task>` func, `CancellationToken` cancellationToken = null) | Starts a new task. The task will be executed on Unity's main thread. | 
 | `Task<T>` | StartNew(`Func<Task<T>>` func, `CancellationToken` cancellationToken = null) | Starts a new task. The task will be executed on Unity's main thread. | 
+| `void` | ThrowIfNotOnMainThread() | Throw an exception if the current thread is not the Unity main thread. | 
 
 
 ## `UnityWebRequestAwaiter`

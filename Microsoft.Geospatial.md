@@ -16,24 +16,6 @@ Enum
 | `2` | Surface | The altitude reference is based on the distance above the tallest surface structures, such as buildings, trees, roads,  etc., above terrain or ground level. | 
 
 
-## `Constants`
-
-Common values used by various Geospatial classes.
-```csharp
-public static class Microsoft.Geospatial.Constants
-
-```
-
-Static Fields
-
-| Type | Name | Summary | 
-| --- | --- | --- | 
-| `Double` | DegreesPerRadian | The number of degrees in a radian (180 / PI).  This is not an exact value.  This value can be used for conversion from radians to degrees.  For example: degreeAngle = radianAngle * DegreesPerRadian | 
-| `Double` | MaximumMercatorLatitudeInRadians | Maximum Latitude. Anything above this will be pinned. | 
-| `Double` | MinimumMercatorLatitudeInRadians | Minimum Latitude. Anything below this will be pinned. | 
-| `Double` | RadiansPerDegree | The number of radians in a degree (PI / 180).  This is not an exact value.  This value can be used for conversion from degrees to radians.  For example: radianAngle = degreeAngle * RadiansPerDegree | 
-
-
 ## `GeoBoundingBox`
 
 Defines a rectangular area in Latitude and Longitude coordinates.
@@ -64,7 +46,7 @@ Methods
 | `Boolean` | Intersects(`GeoBoundingBox` other) | Returns true if the specified location is in this GeoBoundingBox or intersects the edge of this GeoBoundingBox. | 
 | `Boolean` | Overlaps(`IList<LatLon>` ring) | Tests whether this bounding box overlaps the provided polygon. | 
 | `Boolean` | Overlaps(`LatLon` p1, `LatLon` p2) | Tests whether this bounding box overlaps the provided polygon. | 
-| `MercatorBoundingBox` | ToMercatorBoundingBox() | Returns the MercatorBoundingBox for this BoundingBox. | 
+| `MercatorBoundingBox` | ToMercatorBoundingBox() | Returns the `Microsoft.Geospatial.MercatorBoundingBox` for this `Microsoft.Geospatial.GeoBoundingBox`. | 
 | `String` | ToString() |  | 
 
 
@@ -116,7 +98,7 @@ Methods
 | `Boolean` | IsOnTheEdgeOfTheWorld() | Check if a vertex lies on the edge of the world, from -180 to 180 longitude, and from -90 to 90 latitude | 
 | `Boolean` | Overlaps(`IList<LatLon>` ring) | Determines if the point is inside or outside the ring. Uses the crossing count algorithm  to count the number of times a horizontal ray from the point  crosses the ring. It is assumed that though the ring is closed, it does not duplicate  the first vertex. | 
 | `void` | Read(`BinaryReader` reader) | Hydrate the contents from binary storage. Expected order of data is Longitude, Latitude. | 
-| `Vector2D` | ToMercatorPosition() | Returns the Mercator position x,y where x and y are in the range [-0.5,0.5]. | 
+| `MercatorCoordinate` | ToMercatorCoordinate() | Returns the `Microsoft.Geospatial.MercatorCoordinate` from this `Microsoft.Geospatial.LatLon`. | 
 | `String` | ToString() |  | 
 | `void` | Write(`BinaryWriter` writer) | Commit their contents to binary storage. | 
 
@@ -131,6 +113,7 @@ Static Fields
 | `Double` | MinimumLatitude | The minimum valid latitude. | 
 | `Double` | MinimumLongitude | The minimum valid longitude. | 
 | `LatLon` | MinValue | A Coordinate2D with minimum values for X and Y. | 
+| `LatLon` | Origin | The origin coordinate, (0, 0). | 
 | `Int64` | SizeInBytes | Size of this struct. | 
 
 
@@ -138,13 +121,9 @@ Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Double` | DegreesToRadians(`Double` degrees) | Converts degrees to radians. | 
-| `LatLon` | FromMercatorPosition(`Vector2D` mercatorPosition) | Initializes new instance of the `Microsoft.Geospatial.LatLon` struct by transforming a mercator position (where x andy are in the range -0.5 to 0.5). | 
 | `LatLon` | FromRadians(`Double` latitudeInRadians, `Double` longitudeInRadians) | Initializes a new instance of the `Microsoft.Geospatial.LatLon` struct from radians. | 
-| `Double` | MercatorToWgs84Latitude(`Double` mercatorUnitLatitude) | Converts from Mercator unit latitude value (-0.5...0.5) to WGS 84 latitudes in radians (-PI/2...PI/2). | 
-| `Double` | RadiansToDegrees(`Double` radians) | Converts radians to degrees. | 
 | `Double` | Wgs84LatitudeToMercator(`Double` wgs84LatitudeInRadians) | Converts from WGS 84 latitudes in radians (-PI/2...PI/2) to Mercator unit latitude value (-0.5...0.5). | 
-| `Double` | WrapLongitude(`Double` longitude) | Wraps a longitudinal value to the -180 to 180 range. | 
+| `Double` | WrapLongitude(`Double` longitude) | Wraps a longitudinal value in degrees to the -180 to 180 range. | 
 
 
 ## `LatLonAlt`
@@ -178,7 +157,7 @@ Methods
 
 ## `MercatorBoundingBox`
 
-Defines a rectangular area in Mercator coordinates.  <br /><br />  In Mercator coordiantes, X coordinates are longitudinal values and Y coordinates are latitudinal values.  <br /><br />  The direction that the MercatorBoundingBox wraps longitudinally is determined by the X cordinate of the left and right points. If  the BottomLeft X coordinate is greater than the TopRight X coordinate, the MercatorBoundingBox wraps across the anti-meridian.
+Defines a rectangular area in Mercator space.  <br /><br />  In Mercator space, X coordinates are longitudinal values and Y coordinates are latitudinal values.  <br /><br />  The direction that the MercatorBoundingBox wraps longitudinally is determined by the X cordinate of the left and right points.  If the BottomLeft X coordinate is greater than the TopRight X coordinate, the MercatorBoundingBox wraps across the anti-meridian.
 ```csharp
 public struct Microsoft.Geospatial.MercatorBoundingBox
     : IEquatable<MercatorBoundingBox>
@@ -189,24 +168,124 @@ Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Vector2D` | BottomLeft | The bottom left coordinate for the MercatorBoundingBox | 
-| `Vector2D` | Center | The center of the MercatorBoundingBox in Mercator coordinates. | 
-| `Vector2D` | TopRight | The top right coordinate for the MercatorBoundingBox. | 
+| `MercatorCoordinate` | BottomLeft | The bottom left coordinate of the bounding box. | 
+| `MercatorCoordinate` | Center | The center of the box. | 
+| `MercatorCoordinate` | TopRight | The top right coordinate of the bounding box. | 
 
 
 Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Boolean` | Equals(`Object` obj) |  | 
+| `Boolean` | Contains(`MercatorBoundingBox` other) | Returns true if the specified `Microsoft.Geospatial.MercatorBoundingBox` is completely contained within this box. | 
 | `Boolean` | Equals(`MercatorBoundingBox` other) |  | 
-| `Boolean` | Equals(`MercatorBoundingBox&` other) |  | 
+| `Boolean` | Equals(`Object` obj) |  | 
 | `Int32` | GetHashCode() |  | 
-| `Boolean` | Intersects(`LatLon` other) | Returns true if this MercatorBoundingBox intersects the specified LatLon. | 
-| `Boolean` | Intersects(`Vector2D` other) | Returns true if this MercatorBoundingBox intersects the specified LatLon. | 
-| `Boolean` | Intersects(`MercatorBoundingBox` other) | Returns true if this MercatorBoundingBox intersects the specified LatLon. | 
+| `Boolean` | Intersects(`LatLon` latLon) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the `Microsoft.Geospatial.MercatorBoundingBox`. | 
+| `Boolean` | Intersects(`MercatorCoordinate` other) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the `Microsoft.Geospatial.MercatorBoundingBox`. | 
+| `Boolean` | Intersects(`MercatorBoundingBox` other) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the `Microsoft.Geospatial.MercatorBoundingBox`. | 
 | `GeoBoundingBox` | ToGeoBoundingBox() | Converts this MercatorBoundingBox to a lat-lon Box. | 
 | `String` | ToString() |  | 
+
+
+## `MercatorBoundingCircle`
+
+Defines a circle in Mercator space.
+```csharp
+public struct Microsoft.Geospatial.MercatorBoundingCircle
+    : IEquatable<MercatorBoundingCircle>
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `MercatorCoordinate` | Center | The center of the circle in Mercator space. | 
+| `Double` | Radius | The radius of the circle in Mercator space. | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | Contains(`MercatorBoundingBox` mercatorBoundingBox) | Returns true if the `Microsoft.Geospatial.MercatorBoundingBox` is completely contained within this `Microsoft.Geospatial.MercatorBoundingCircle`. | 
+| `Boolean` | Equals(`MercatorBoundingCircle` other) |  | 
+| `Boolean` | Equals(`Object` obj) |  | 
+| `Int32` | GetHashCode() |  | 
+| `Boolean` | Intersects(`LatLon` latLon) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the circle. Handles anti-meridian wrapping. | 
+| `Boolean` | Intersects(`MercatorCoordinate` mercatorCoordinate) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the circle. Handles anti-meridian wrapping. | 
+| `Boolean` | Intersects(`MercatorBoundingBox` mercatorBoundingBox) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the circle. Handles anti-meridian wrapping. | 
+| `String` | ToString() |  | 
+
+
+## `MercatorCoordinate`
+
+Represents a coordinate in the Mercator system (EPSG:3857). The latitude and longitude values range from -0.5 to +0.5.
+```csharp
+public struct Microsoft.Geospatial.MercatorCoordinate
+    : IEquatable<MercatorCoordinate>
+
+```
+
+Properties
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Double` | X | The longitude in Mercator space where -0.5 represents -180 degrees, 0 is the prime meridian, and +0.5 represents to 180 degrees. | 
+| `Double` | Y | The latitude in Mercator space. Valid range from -0.5 to 0.5, corresponding to `Microsoft.Geospatial.MercatorCoordinate.MinimumLatitudeInDegrees` and  `Microsoft.Geospatial.MercatorCoordinate.MaximumLatitudeInDegrees`. | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Boolean` | Equals(`MercatorCoordinate` other) |  | 
+| `Boolean` | Equals(`Object` obj) |  | 
+| `Int32` | GetHashCode() |  | 
+| `LatLon` | ToLatLon() | Creates a `Microsoft.Geospatial.LatLon` from this `Microsoft.Geospatial.MercatorCoordinate` | 
+| `String` | ToString() |  | 
+| `MercatorCoordinate` | Wrap() | Wraps the longitudinal value of the Mercator coordinate if it extends outside the range of [-0.5, 0.5]. | 
+
+
+Static Fields
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Double` | MaximumLatitudeInDegrees | Minimum valid latitude of the Mercator projection in degrees. | 
+| `Double` | MaximumLatitudeInRadians | Maximum valid latitude of the Mercator projection in radians. | 
+| `Double` | MinimumLatitudeInDegrees | Minimum valid latitude of the Mercator projection in degrees. | 
+| `Double` | MinimumLatitudeInRadians | Minimum valid latitude of the Mercator projection in radians. | 
+| `MercatorCoordinate` | Origin | The origin coordinate, (0, 0). | 
+
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Double` | Distance(`MercatorCoordinate` first, `MercatorCoordinate` second) | The squared distance in Mercator space between the specified coordinates. Does not take into account longitude wrapping. | 
+| `Double` | DistanceSq(`MercatorCoordinate` first, `MercatorCoordinate` second) | The distance in Mercator space between the specified coordinates. Does not take into account longitude wrapping. | 
+| `Double` | MercatorToWgs84LatitudeInRadians(`Double` mercatorLatitude) | Converts from Mercator unit latitude value (-0.5...0.5) to WGS 84 latitudes in radians (-PI/2...PI/2). | 
+| `Double` | WrapLongitude(`Double` x) | Wraps a longitudinal value in Mercator space to the -0.5 to 0.5 range. | 
+
+
+## `MercatorScale`
+
+Various helper methods used to compute the scaling factor of the Mercator projection, i.e. the amount of distortion.  This varies based on the latitude of the coordinate. The scale of the distortion increases away from the equator and  is exterme towards the poles. At `Microsoft.Geospatial.MercatorCoordinate.MaximumLatitudeInDegrees`, the distortion is around 11x.
+```csharp
+public static class Microsoft.Geospatial.MercatorScale
+
+```
+
+Static Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Double` | AtLatitudeInDegrees(`Double` latitudeInDegrees) | Calculates the Mercator scaling factor at the specified latitude in degrees. | 
+| `Double` | AtLatitudeInRadians(`Double` latitudeInRadians) | Calculates the Mercator scaling factor at the specified latitude in radians. | 
+| `Double` | AtLatLon(`LatLon` latLon) | Calculates the Mercator scaling factor at the specified `Microsoft.Geospatial.LatLon`. | 
+| `Double` | AtMercatorCoordinate(`MercatorCoordinate` mercatorCoordinate) | Calculates the Mercator scaling factor at the specified `Microsoft.Geospatial.MercatorCoordinate`. | 
+| `Double` | AtMercatorLatitude(`Double` y) | Calculates the Mercator scaling factor at the specified latitude in Mercator space. | 
 
 
 ## `TileId`
@@ -322,11 +401,12 @@ Static Methods
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `void` | CalculateBounds(this `TileId` tileId, `Double&` westLongitudeInDegrees, `Double&` eastLongitudeInDegrees, `Double&` southLatitudeInDegrees, `Double&` northLatitudeInDegrees) | Calculates the bounding box for this tile id. | 
-| `LatLon` | CalculateCenter(this `TileId` tileId) | Calculates the center, in lat/lon space, of this tile id. | 
+| `LatLon` | CalculateCenter(this `TileId` tileId) | Calculates the center of the `Microsoft.Geospatial.TileId`. | 
 | `GeoBoundingBox` | CalculateGeoBoundingBox(this `TileId` tileId) | Calculates the bounding box for this tile id. | 
 | `LatLon` | CalculateLatLongAtPixel(this `TileId` tileId, `Int32` xPixel, `Int32` yPixel, `Int32` pixelWidth, `Int32` pixelHeight) | Calculates the Latitude and Longitude at a given coordinate in pixel space.  Pixel origin 0,0 is at the bottom left, proceeding up and to the right. | 
 | `TileLevelOfDetail` | CalculateLevelOfDetail(this `TileId` tileId) | Calculates the TileLevelOfDetail for the TileId. | 
 | `IEnumerable<TileId>` | CalculateOverlappingTiles(`IList<LatLon>` ring, `TileLevelOfDetail` levelOfDetail) | Returns a list of tiles that overlap the specified ring. | 
+| `TileId` | GetChild(this `TileId` tileId, `TileQuadrant` quadrant) | Gets a specific child of this TileId | 
 | `IReadOnlyList<TileId>` | GetChildenAtLevelOfDetail(this `TileId` tileId, `TileLevelOfDetail` levelOfDetail) | Gets a list of TileId's from a ancestor tile at the desired child level | 
 | `void` | GetChildren(this `TileId` tileId, `TileId[]` output) | Fills out the specified array with the immediate children of this tile. | 
 | `void` | GetChildrenTileIds(this `TilePosition` tilePosition, `TileId[]` output) | Fills out the specified array with the immediate children as TileIds. | 
@@ -337,6 +417,7 @@ Static Methods
 | `List<TileId>` | GetNeighbors(this `TileId` tileId) | For a given tileId, returns a list containing the tile id and all (up to 8) neighbors for that tile | 
 | `TileId` | GetParent(this `TileId` tileId, `IEnumerable<TileLevelOfDetail>` levelsOfDetailToCheck) | Calculate the id of the tile that is one level of detail up from  this tile.  This method will return `Microsoft.Geospatial.TileId.Null` if  this tile has no parents. | 
 | `String` | GetQuadKey(this `TilePosition` tilePosition) | Creates the quad key string for the TilePosition. | 
+| `TileQuadrant` | GetQuadrant(this `TileId` tileId) | The corner of its parent that this tile is in. | 
 | `void` | GetRelativeOffsetScale(this `TileId` childTileId, `TileId` parentTile, `Single&` offsetScaleX, `Single&` offsetScaleY, `Single&` childScale) | Gets the normalized extent of this tile within the given parent tile. | 
 | `Byte` | GetSubdomain(this `TileId` tile) | Gets the subdomain of the tile, a value between 0 and 3. This id is relative to the parent tile. 0 is the first child, etc. | 
 | `Boolean` | IsParentOf(this `TilePosition` tilePosition, `TilePosition` otherTilePosition) | Returns true if the TilePosition is a parent of the specified TilePosition. | 
@@ -379,5 +460,24 @@ Methods
 | `Boolean` | Equals(`TilePosition` other) | Overrides `System.Object.Equals(System.Object)`. | 
 | `Int32` | GetHashCode() | Overrides `System.Object.GetHashCode`. | 
 | `String` | ToString() |  | 
+
+
+## `TileQuadrant`
+
+Directions enumeration, for use primarily in choosing a child `Microsoft.Geospatial.TileId`.
+```csharp
+public enum Microsoft.Geospatial.TileQuadrant
+    : Enum, IComparable, IFormattable, IConvertible
+
+```
+
+Enum
+
+| Value | Name | Summary | 
+| --- | --- | --- | 
+| `0` | Northwest | The upper left quad, coded "0". | 
+| `1` | Northeast | The upper right quad, coded "1". | 
+| `2` | Southwest | The lower left quad, coded "2". | 
+| `3` | Southeast | The lower right quad, coded "3". | 
 
 
