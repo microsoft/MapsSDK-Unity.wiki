@@ -106,7 +106,7 @@ Version 0.9.0 introduced various breaking changes due to moving components from 
 
 An editor extension has been provided to automate the process of upgrading the GUIDs.
 
-![](Content\GettingStarted-UpgradeComponentGUIDs.png)
+![](Content/GettingStarted-UpgradeComponentGUIDs.png)
 
 In the editor, go to `Assets -> Maps SDK for Unity -> Upgrade Component GUIDs`
 
