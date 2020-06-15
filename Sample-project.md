@@ -7,13 +7,9 @@ Once the sample has been downloaded or imported into Unity, make sure to sign up
 If you wish to build the example project with Unity using UWP platform, you must install Windows 10 SDK version 18362+. It can be downloaded [here](https://developer.microsoft.com/en-US/windows/downloads/windows-10-sdk).
 
 ## Unity configuration
-The sample project uses Unity 2018.3.
-
-Scripting runtime version is set to .NET 4.X.
-
-The project is compatible with Standalone and UWP platforms and uses the IL2CPP scripting backend, although it is also compatible with .NET/Mono scripting backends as well.
-
-The stereo rendering mode is set to Single Pass Instanced.
+* The sample project uses Unity **2019.4**.
+* The API compatibility level is set to **.NET Standard 2.0**.
+* The stereo rendering mode is set to **Single Pass Instanced** on supported platforms.
 
 ## Example scenes
 
