@@ -449,6 +449,31 @@ Enum
 | `1` | Aerial | Aerial imagery. | 
 
 
+## `MapInteractionController`
+
+This component provides a wrapper on top of a `Microsoft.Maps.Unity.MapRenderer` to help with interactions like pan, zoom, and rotate.
+```csharp
+public class Microsoft.Maps.Unity.MapInteractionController
+    : MonoBehaviour
+
+```
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `void` | Pan(`Vector2` direction, `Boolean` orientWithMap) | Pans the map in the specified direction. | 
+| `void` | Pan(`Ray` ray, `MercatorCoordinate&` targetMercatorCoordinate, `Double` targetAltitudeInMeters) | Pans the map in the specified direction. | 
+| `void` | PanAndZoom(`Ray` ray, `MercatorCoordinate&` targetMercatorCoordinate, `Double` targetAltitudeInMeters, `Single` zoomLevelSpeed) | Given a ray, target coordinate, and zoom level delta, adjust the map's center and zoom level so that at the new zoom level, the  target coordinate aligns with the ray. | 
+| `void` | PanEast() | Pans the map east. | 
+| `void` | PanNorth() | Pans the map north. | 
+| `void` | PanSouth() | Pans the map south. | 
+| `void` | PanWest() | Pans the map west. | 
+| `void` | RotateMap(`Boolean` isClockwise) | Begins a rotation that animates the map by 45 degrees. | 
+| `void` | Zoom(`Single` zoomLevelSpeed) | Adjusts the map's zoom level by the specified magnitude per second. | 
+| `void` | Zoom(`Single` zoomLevelSpeed, `Ray` ray) | Adjusts the map's zoom level by the specified magnitude per second. | 
+
+
 ## `MapLabel`
 
 This component is used to transfer labeling information to a GameObject.
@@ -503,7 +528,7 @@ Properties
 
 ## `MapPin`
 
-A MapPin can be used to pin a `UnityEngine.GameObject` to a `Microsoft.Maps.Unity.MapRendererBase` at a specified  `Microsoft.Geospatial.LatLon` and altitude.
+A MapPin can be used to pin a `UnityEngine.GameObject` to a `Microsoft.Maps.Unity.MapRendererBase` at a specified  `Microsoft.Geospatial.LatLon` and altitude in meters.
 ```csharp
 public class Microsoft.Maps.Unity.MapPin
     : MonoBehaviour, IPinnable
@@ -515,7 +540,7 @@ Fields
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Boolean` | IsLayerSynchronized | If true, synchronizes this `UnityEngine.GameObject`'s and it's childrens' layers to the same value as the  associated `Microsoft.Maps.Unity.MapRendererBase`'s layer. | 
-| `Action<MapPin, LatLon>` | LocationChanged | Action that is invoked when the `Microsoft.Maps.Unity.MapPin.Location` is changed. | 
+| `Action<MapPin, LatLon>` | LocationChanged | `System.Action` that is invoked when the `Microsoft.Maps.Unity.MapPin.Location` value has changed.  The `Microsoft.Geospatial.LatLon` specified in the arguments is the previous location. | 
 | `AnimationCurve` | ScaleCurve | The scale of the pin relative to the map's zoom level. | 
 | `Boolean` | UseRealWorldScale | If true, the `Microsoft.Maps.Unity.MapPin.ScaleCurve` is relative to the real-world scale at a given zoom level. As the map zooms out,  size falls off exponentially. If false, the ScaleCurve represents the direct scale of the MapPin at a given zoom level. | 
 
@@ -706,11 +731,14 @@ Static Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
+| `Vector3` | TransformLatLonAltToLocalPoint(this `MapRenderer` mapRenderer, `LatLonAlt` location) | Transforms a `Microsoft.Geospatial.LatLonAlt` to an XYZ point in local space. | 
 | `Vector3` | TransformLatLonAltToWorldPoint(this `MapRenderer` mapRenderer, `LatLonAlt` location) | Transforms a `Microsoft.Geospatial.LatLonAlt` to an XYZ point in world space. | 
 | `MercatorCoordinate` | TransformLocalDirectionToMercator(this `MapRenderer` mapRenderer, `Vector3` directionInLocalSpace) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a direction in Mercator space. | 
 | `MercatorCoordinate` | TransformLocalDirectionToMercator(`Vector3` directionInLocalSpace, `Double` zoomLevel) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a direction in Mercator space. | 
 | `MercatorCoordinate` | TransformLocalPointToMercator(this `MapRenderer` mapRenderer, `Vector3` pointInLocalSpace) | Transforms an XYZ point in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a `Microsoft.Geospatial.MercatorCoordinate`. | 
 | `MercatorCoordinate` | TransformLocalPointToMercatorWithAltitude(this `MapRenderer` mapRenderer, `Vector3` pointInLocalSpace, `Double&` altitudeInMeters, `Double&` mercatorScale) | Transforms an XYZ point in the `Microsoft.Maps.Unity.MapRenderer`'s local space to a `Microsoft.Geospatial.MercatorCoordinate`.  Includes the altitude measured as meters from the WGS84 ellipsoid. | 
+| `Vector3` | TransformMercatorWithAltitudeToLocalPoint(this `MapRenderer` mapRenderer, `MercatorCoordinate&` mercatorCoordinate, `Double` altitudeInMeters) | Transforms a `Microsoft.Geospatial.MercatorCoordinate` to an XYZ point in local space. | 
+| `Vector3` | TransformMercatorWithAltitudeToWorldPoint(this `MapRenderer` mapRenderer, `MercatorCoordinate&` mercatorCoordinate, `Double` altitudeInMeters) | Transforms a `Microsoft.Geospatial.MercatorCoordinate` to an XYZ point in world space. | 
 | `MercatorCoordinate` | TransformWorldDirectionToMercator(this `MapRenderer` mapRenderer, `Vector3` directionInWorldSpace) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRendererBase`'s local space to a direction in Mercator space. | 
 | `MercatorCoordinate` | TransformWorldDirectionToMercator(this `MapRenderer` mapRenderer, `Vector3` directionInWorldSpace, `Double` zoomLevel) | Transforms an XYZ direction in the `Microsoft.Maps.Unity.MapRendererBase`'s local space to a direction in Mercator space. | 
 | `LatLon` | TransformWorldPointToLatLon(this `MapRenderer` mapRenderer, `Vector3` pointInWorldSpace) | Transforms an XYZ point in world space to a `Microsoft.Geospatial.LatLon`. | 
@@ -855,6 +883,13 @@ Properties
 | --- | --- | --- | 
 | `String` | DeveloperKey | The key used for Bing Maps services. Sign up for a key at the <see href="https://www.bingmapsportal.com">Bing Maps Portal</see> | 
 | `Boolean` | ShowMapDataInEditor | If true, during edit mode shows map data. Data usage in the editor will apply to the session's developer key. | 
+
+
+Methods
+
+| Type | Name | Summary | 
+| --- | --- | --- | 
+| `Task<String>` | GetDetectedRegion() | Returns the detected region of the device, a two-letter country/region code, which can be used for localization. | 
 
 
 Static Properties

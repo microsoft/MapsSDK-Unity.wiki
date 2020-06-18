@@ -18,7 +18,7 @@
 
 ---
 
-**Reference - 0.9.0**
+**Reference - 0.9.1**
 * [Microsoft.Geospatial](Microsoft.Geospatial)
     * [AltitudeReference](Microsoft.Geospatial#altitudereference)
     * [GeoBoundingBox](Microsoft.Geospatial#geoboundingbox)
@@ -62,6 +62,7 @@
     * [MapDataCacheBase](Microsoft.Maps.Unity#mapdatacachebase)
     * [MapImageryStyle](Microsoft.Maps.Unity#mapimagerystyle)
     * [MapImageryType](Microsoft.Maps.Unity#mapimagerytype)
+    * [MapInteractionController](Microsoft.Maps.Unity#mapinteractioncontroller)
     * [MapLabel](Microsoft.Maps.Unity#maplabel)
     * [MapLabelLayer](Microsoft.Maps.Unity#maplabellayer)
     * [MapLayer](Microsoft.Maps.Unity#maplayer)
