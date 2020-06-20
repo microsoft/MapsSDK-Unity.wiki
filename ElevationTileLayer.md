@@ -13,7 +13,6 @@ As shown in the image above, a custom data set can provide higher detail.
 Similar to a TextureTile, an ElevationTile covers the extents of a specified Web Mercator tile.
 However, instead of the tile representing colors, values represent elevations. In this sense, the elevation tile is simply a heightmap.
 
-
 | <img src="Content/HeightmapPixels.png"/> | <img src="Content/HeightmapPixelsWithTriangleOverlay.png"/> |
 | :---: | :---: |
 | An ElevationTile visualized as a grid of elevation values. | Each elevation value can be mapped to a vertex in a mesh. |
@@ -21,6 +20,7 @@ However, instead of the tile representing colors, values represent elevations. I
 For rendering, the elevation data is used to offset the height axis of a grid mesh. This offset is performed in the vertex shader by sampling the elevation tile as a texture and applying a corresponding shift to the vertical axis of each vertex.
 
 #### ElevationTile requirements
+
 * Origin (0, 0) is in northwest corner (top-left) of the tile.
 * Elevation values are provided in meters.
 * Uses EPSG:3857 projection with individual tile data covering the extents as described [here](Customizing-data-sources).
@@ -29,13 +29,16 @@ For rendering, the elevation data is used to offset the height axis of a grid me
 #### Constructing ElevationTiles
 
 ElevationTiles can be created in one of two ways.
+
 * `ElevationTile.FromDataInMeters`: Provide elevation values in meters as 32-bit floats.
 * `ElevationTile.FromNormalizedData`: Provide elevation values which have been normalized into 16-bit ushorts. A min and max elevation for the tile must also be provided.
 
 ## Implementing an ElevationTileLayer
+
 While the DefaultElevationTileLayer provides global elevation coverage with varying amounts of detail, there may be areas where higher detail data is available from a different source like LIDAR scans, drone capture, etc.
 
 A custom ElevationTileLayer implementation can be used to provide this sort of data to the map, and it can be served from a variety of sources:
+
 * Remote servers
 * Local disk
 * Textures generated procedurally
@@ -50,9 +53,9 @@ public class FooElevationTileLayer : ElevationTileLayer
         // This method will be called first, before GetElevationTile, to determine if the specified TileId is present.
 
         // If working with many tiles, it is recommended to create a lookup table in order to quickly determine which
-        // tiles are present. If no lookup data structure is available, the ElevationTile data could be requested here 
-        // instead, and put in a pool that can be consumed when GetElevationTile is called. Regardless of the approach, 
-        // the map will cache the result of this method, so HasElevaitonTile is called just once per tile in a layer. 
+        // tiles are present. If no lookup data structure is available, the ElevationTile data could be requested here
+        // instead, and put in a pool that can be consumed when GetElevationTile is called. Regardless of the approach,
+        // the map will cache the result of this method, so HasElevationTile is called just once per tile in a layer.
     }
 
     public override async Task<ElevationTile> GetElevationTile(TileId tileId, CancellationToken cancellationToken = default)
@@ -67,6 +70,7 @@ public class FooElevationTileLayer : ElevationTileLayer
 ```
 
 ## A note on performance
+
 * `HasElevationTile` and `GetElevationTile` are called asynchronously-- not on the Unity thread. Web requests or file IO can be performed in these methods without directly impacting framerate.
 If it is required to interop with Unity APIs, the [`UnityTaskFactory`](Microsoft.Maps.Unity#UnityTaskFactory) can be used to run tasks on Unity's main thread.
 Avoid long running work on the main thread.
@@ -78,7 +82,7 @@ In general, aim to minimize size of data and decrease time needed to transcode t
 
 ## Using multiple ElevationTileLayers
 
-Like TextureTileLayers, ElevationTileLayers are presented as a reorderable list in the MapRenderer's editor UI and are stacked in priority order. 
+Like TextureTileLayers, ElevationTileLayers are presented as a reorderable list in the MapRenderer's editor UI and are stacked in priority order.
 
 <img src="Content/ElevationTileLayerList.png" />
 

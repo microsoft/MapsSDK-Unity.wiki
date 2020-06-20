@@ -9,6 +9,7 @@ The [`MapContourLineLayer`](Microsoft.Maps.Unity#mapcontourlinelayer) enables re
 | _Deschutes River valley_ | _North Absaroka Wilderness_
 
 To setup:
+
 * Add a [`MapContourLineLayer`](Microsoft.Maps.Unity#mapcontourlinelayer) component to the MapRenderer's GameObject.
 * Adjust interval, color and width as needed.
 

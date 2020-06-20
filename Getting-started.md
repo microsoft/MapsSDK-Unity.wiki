@@ -1,15 +1,17 @@
 ## 1. Install required software
+
 | [![Windows 10 Creators Update](Content/WindowsIcon.png)](https://www.microsoft.com/software-download/windows10) [Windows 10 FCU](https://www.microsoft.com/software-download/windows10)| [![Unity](Content/UnityIcon.png)](https://unity3d.com/get-unity/download) [Unity 2019.3+](https://unity3d.com/get-unity/download)| [![Visual Studio 2017+](Content/VisualStudioIcon.png)](http://dev.windows.com/downloads) [Visual Studio 2017+](http://dev.windows.com/downloads)
 | :--- | :--- | :--- |
 | To develop apps for mixed reality headsets, you need the Windows 10 Fall Creators Update or newer | Check the [[Unity Support Matrix]] for a list of supported Unity versions | Visual Studio is used for code editing, deploying and building UWP app packages | The Emulators allow you test your app without the device in a simulated environment |
 
 ## 2. Create a Bing Maps key
+
 A Bing Maps developer key is required to enable the mapping functionality of the SDK.
 
-1. Sign-in to the [Bing Maps Dev Center](https://www.bingmapsportal.com/). 
+1. Sign-in to the [Bing Maps Dev Center](https://www.bingmapsportal.com/).
     * For new accounts, follow the instructions at [Creating a Bing Maps Account](https://docs.microsoft.com/en-us/bingmaps/getting-started/bing-maps-dev-center-help/creating-a-bing-maps-account). 
 
-2. Select **My keys** under **My Account**, and select the option to create a new key. 
+2. Select **My keys** under **My Account**, and select the option to create a new key.
 
 3. Provide the following required information to create a key:
     * **Application name**: The name of the application.
@@ -21,7 +23,9 @@ A Bing Maps developer key is required to enable the mapping functionality of the
 For more information about how developer key usage is accounted, see [Understanding Bing Maps Transactions](https://docs.microsoft.com/en-us/bingmaps/getting-started/bing-maps-dev-center-help/understanding-bing-maps-transactions).
 
 ## 3. Setup a Unity project
+
 ### Option 1: Clone the sample project
+
 This [repo](https://github.com/Microsoft/MapsSDK-Unity) contains a sample project which can be cloned or downloaded and then opened in Unity.
 The sample project includes the latest version of the SDK, a recent snapshot of MRTK, and a collection of sample scenes.
 
@@ -30,6 +34,7 @@ This is a useful template for new projects because the setup and configuration i
 See the [Sample Project](https://github.com/Microsoft/MapsSDK-Unity/wiki/Sample-project) documentation for more details.
 
 ### Option 2: Start from scratch
+
 In some cases, like using the SDK with an existing project, it is preferred to install the SDK directly.
 
 After configuring the Package Manager, the SDK can be installed and updated directly from within Unity.
@@ -52,6 +57,7 @@ After configuring the Package Manager, the SDK can be installed and updated dire
       "dependencies": {
         "existing dependencies"
       }
+    ```
   
 2. Open or create a Unity project and go to `Window -> Package Manager`.
 
@@ -62,7 +68,9 @@ After configuring the Package Manager, the SDK can be installed and updated dire
     ![](Content/GettingStarted-PackageManager.png)
 
 ## 4. Create a map
-After installing the SDK, to add a map to the scene...
+
+After installing the SDK, to add a map to the scene:
+
 1. Create a new GameObject.
 2. Add a MapRenderer component to the GameObject: `Add component` -> `Scripts` -> `Microsoft.Maps.Unity` -> `MapRenderer`
 3. In the MapRenderer component, provide the developer key.
@@ -72,6 +80,7 @@ For the sample scenes, a Bing Maps developer key will also need to be provided i
 Once a valid key is provided, the map will render at runtime and in the editor as well. See [[Configuring the MapRenderer]] for more details.
 
 ## Updating the SDK
+
 Using the Package Manager from within Unity, when new versions of the SDK are published, they will be shown in Package Manager.
 
 To be notified when new versions are available, watch for updates to the the [Changelog](https://github.com/Microsoft/MapsSDK-Unity/blob/master/CHANGELOG.md).
@@ -95,7 +104,7 @@ To migrate from the NuGet package to the NPM package:
     * Uninstall `Microsoft.Maps.Unity`
 2) If no other NuGet packages are being used in the project, the NuGet plugin can be removed by deleting the following:
     * `Assets\Nuget` directory
-    * `Assetes\Nuget.config`
+    * `Assets\Nuget.config`
     * `Assets\Packages` directory
     * `Assets\Packages.config`
 3) Next, [follow the steps here](Getting-started#option-2-start-from-scratch) to install the latest version of the SDK via the Package Manager.

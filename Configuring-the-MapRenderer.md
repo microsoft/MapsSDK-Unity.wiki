@@ -14,7 +14,7 @@ The view of the map can be configured in the Location foldout.
 
 <img src="Content/MapRenderer-Location.png" width="500">
 
-The `Center` is the geolocation where the map is currently focused, represented as a latitude and longitude in degrees. 
+The `Center` is the geolocation where the map is currently focused, represented as a latitude and longitude in degrees.
 
 The `ZoomLevel` is the area of the map that is visible. Lower zoom levels correspond to zooming out, higher zoom levels correspond to zooming in.
 

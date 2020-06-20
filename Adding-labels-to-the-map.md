@@ -9,4 +9,3 @@ After the MapLabel prefab has been created, a MapLabelLayer component must be ad
 ![Map Label Layer](Content/MapLabelLayer.png)
 
 Only one MapLabelLayer component can be added to a MapRenderer GameObject.
-

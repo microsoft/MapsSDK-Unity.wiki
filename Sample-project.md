@@ -1,59 +1,87 @@
 ## Setup
+
 The sample project is included in the [repo](https://github.com/Microsoft/MapsSDK-Unity), which can be cloned or downloaded, then opened in Unity. Alternatively, a Unity package that contains the sample scenes is available at the [Release](https://github.com/Microsoft/MapsSDK-Unity/releases) page.
 
 Once the sample has been downloaded or imported into Unity, make sure to sign up for a Bing maps developer key to enable the mapping functionality.
 
 #### UWP specific setup
+
 If you wish to build the example project with Unity using UWP platform, you must install Windows 10 SDK version 18362+. It can be downloaded [here](https://developer.microsoft.com/en-US/windows/downloads/windows-10-sdk).
 
 ## Unity configuration
+
 * The sample project uses Unity **2019.4**.
 * The API compatibility level is set to **.NET Standard 2.0**.
 * The stereo rendering mode is set to **Single Pass Instanced** on supported platforms.
 
 ## Example scenes
 
-#### MapPinExample.unity
+### CityTourExample.unity
 
-This scene demonstrates how to use the `MapPin` system to pin `GameObjects` to the map. The `MapContourLineLayer` is used to emphasize elevation.
+<img src="Content/ExampleScenes-CityTourExample.png" width=500>
 
-The MRTK input system is configured for panning, zooming, and rotating the map. For Windows Mixed Reality touch controllers, these actions are mapped to the right-hand controller.
+This scene continually animates the map to various landmarks around Seattle to demonstrate how the map can dynamically stream 3D data.
 
-#### CityTourExample.unity
+The `MapScene` related APIs are used to chain the animations together.
 
-This scene continually animates the map to various locations around Seattle to demonstrate how the map can dynamically stream 3D data. 
+### CustomElevationExample.unity
 
-The `MapScene`-related APIs are used to chain the animations together.
+<img src="Content/ExampleScenes-CustomElevationExample.png" width=500>
 
-#### WeatherCubeExample.unity
+This scene
 
-A scene intended for use with HoloLens/HoloLens 2. 
+### HudExample.unity
 
-Displays the Space Needle with pre-canned weather information.
-
-MRTK's `BoundingBox` script is used to scale and rotate the map.
-
-#### MapServiceExample.unity
-
-Demonstrates how to use the `MapLocationFinder` to reverse geocode locations and display the results on a `MapRenderer`.
-
-This scene uses MRTK's input system to interact with the `MapRenderer` via motion controllers or hand controls. As locations are selected on the MapRenderer via these sorts of input, the selected location is reverse geocoded and the resulting address is displayed via a `MapPin`.
-
-#### HudExample.unity
+<img src="Content/ExampleScenes-HudExample.png" width=500>
 
 Displays a "2D"/flat map using `TextureTileLayer`s to overlay weather radar imagery and using `MapScene` animations to change the location of the map.
 
 The map is oriented to face the camera, i.e. stands up, so this is more similar to a 2D UI component that may be used in a heads-up display rather than as a 3D object in the scene.
 
+### MapPinExample.unity
+
+<img src="Content/ExampleScenes-MapPinExample.png" width=500>
+
+This scene demonstrates how to use the `MapPin` system to pin `GameObjects` to the map. The `MapContourLineLayer` is used to emphasize elevation.
+
+The MRTK input system is configured for panning, zooming, and rotating the map. For Windows Mixed Reality touch controllers, these actions are mapped to the right-hand controller.
+
+### MapServiceExample.unity
+
+<img src="Content/ExampleScenes-MapServiceExample.png" width=500>
+
+Demonstrates how to use the `MapLocationFinder` to reverse geocode locations and display the results on a `MapRenderer`.
+
+This scene uses MRTK's input system to interact with the `MapRenderer` via motion controllers or hand controls. As locations are selected on the MapRenderer via these sorts of input, the selected location is reverse geocoded and the resulting address is displayed via a `MapPin`.
+
+### UnityARMapExample.unity
+
+<img src="Content/ExampleScenes-UnityARMapExample.png" width=500>
+
+Provides a basic AR table top scenario on mobile devices. Through the touch display the user can rotate and scale the map, go to various locations and change the shape of the map.
+
+This scene is meant to be built to mobile devices (Android and iOS), follow the instructions within the scene for a successful build.
+
+> Further information on working with mobile devices can be found on MRTK's guide [here](https://microsoft.github.io/MixedRealityToolkit-Unity/version/releases/2.2.0/Documentation/CrossPlatform/UsingARFoundation.html)
+
+### WeatherCubeExample.unity
+
+<img src="Content/ExampleScenes-WeatherCubeExample.png" width=500>
+
+A scene intended for use with HoloLens/HoloLens 2.
+
+Displays the Space Needle with pre-canned weather information.
+
+MRTK's `BoundingBox` script is used to scale and rotate the map.
+
 ## Mixed Reality Toolkit
-The project includes a drop of the Mixed Reality Toolkit to handle various tasks like controller tracking, rendering, and input management. 
+
+The project includes a drop of the Mixed Reality Toolkit to handle various tasks like controller tracking, rendering, and input management.
 
 Custom profiles are provided that can route touch-controller input to map interactions like panning and zooming.
 
 ## TextMeshPro
-TextMeshPro is used for `MapLabels` and various UI text. 
+
+TextMeshPro is used for `MapLabels` and various UI text.
 
 TextMeshPro text rendering is very high quality. In mixed reality scenarios, where readability of text is sometimes challenging, TextMeshPro works quite well.
-
-
-

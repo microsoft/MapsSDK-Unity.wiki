@@ -6,9 +6,9 @@ Use the [Unity Hub](https://unity3d.com/get-unity/download) to install the lates
 
 ### Support matrix
 | Unity Version  | Standalone      | UWP             |
-| --------------- | --------------- | --------------- | 
+| --------------- | --------------- | --------------- |
 | 2017.X | Unsupported | Unsupported |
-| **2018.4** | ✅ | ✅ | 
+| **2018.4** | ✅ | ✅ |
 | 2019.X  | ✅ | ✅ |
 
 **Deprecated support for .NET Scripting backend on UWP.** This was removed in 2019.3. IL2CPP is still supported.
