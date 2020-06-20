@@ -18,7 +18,7 @@ If you wish to build the example project with Unity using UWP platform, you must
 
 ### CityTourExample.unity
 
-<img src="Content/ExampleScenes-CityTourExample.png" width=500>
+<img src="Content/ExampleScenes-CityTourExample.png" width=650>
 
 This scene continually animates the map to various landmarks around Seattle to demonstrate how the map can dynamically stream 3D data.
 
@@ -26,13 +26,15 @@ The `MapScene` related APIs are used to chain the animations together.
 
 ### CustomElevationExample.unity
 
-<img src="Content/ExampleScenes-CustomElevationExample.png" width=500>
+<img src="Content/ExampleScenes-CustomElevationExample.png" width=650>
 
-This scene
+This scene uses a custom elevation layer that overlays a set of tiles on the map.
+
+The custom elevation tiles have more resolution and detail than the original, and coupled with a modified surface shader to enable lighting on the terrain, creates a custom display of map terrain.
 
 ### HudExample.unity
 
-<img src="Content/ExampleScenes-HudExample.png" width=500>
+<img src="Content/ExampleScenes-HudExample.png" width=650>
 
 Displays a "2D"/flat map using `TextureTileLayer`s to overlay weather radar imagery and using `MapScene` animations to change the location of the map.
 
@@ -40,7 +42,7 @@ The map is oriented to face the camera, i.e. stands up, so this is more similar 
 
 ### MapPinExample.unity
 
-<img src="Content/ExampleScenes-MapPinExample.png" width=500>
+<img src="Content/ExampleScenes-MapPinExample.png" width=650>
 
 This scene demonstrates how to use the `MapPin` system to pin `GameObjects` to the map. The `MapContourLineLayer` is used to emphasize elevation.
 
@@ -48,7 +50,7 @@ The MRTK input system is configured for panning, zooming, and rotating the map. 
 
 ### MapServiceExample.unity
 
-<img src="Content/ExampleScenes-MapServiceExample.png" width=500>
+<img src="Content/ExampleScenes-MapServiceExample.png" width=650>
 
 Demonstrates how to use the `MapLocationFinder` to reverse geocode locations and display the results on a `MapRenderer`.
 
@@ -56,7 +58,7 @@ This scene uses MRTK's input system to interact with the `MapRenderer` via motio
 
 ### UnityARMapExample.unity
 
-<img src="Content/ExampleScenes-UnityARMapExample.png" width=500>
+<img src="Content/ExampleScenes-UnityARMapExample.png" width=650>
 
 Provides a basic AR table top scenario on mobile devices. Through the touch display the user can rotate and scale the map, go to various locations and change the shape of the map.
 
@@ -66,7 +68,7 @@ This scene is meant to be built to mobile devices (Android and iOS), follow the 
 
 ### WeatherCubeExample.unity
 
-<img src="Content/ExampleScenes-WeatherCubeExample.png" width=500>
+<img src="Content/ExampleScenes-WeatherCubeExample.png" width=650>
 
 A scene intended for use with HoloLens/HoloLens 2.
 
