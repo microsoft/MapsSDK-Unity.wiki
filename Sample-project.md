@@ -28,9 +28,9 @@ The `MapScene` related APIs are used to chain the animations together.
 
 <img src="Content/ExampleScenes-CustomElevationExample.png" width=650>
 
-This scene uses a custom elevation layer that overlays a set of tiles on the map.
+This scene uses a custom `ElevationTileLayer` to display a higher resolution set of tiles for a specific area.
 
-The custom elevation tiles have more resolution and detail than the original, and coupled with a modified surface shader to enable lighting on the terrain, creates a custom display of map terrain.
+This scene also demonstrates how to use a custom shader for the terrain, which in this case integrates the rendering with Unity's standard shader.
 
 ### HudExample.unity
 
