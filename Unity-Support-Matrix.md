@@ -5,7 +5,7 @@ Problems using the Maps SDK which relate to specific configurations and versions
 Use the [Unity Hub](https://unity3d.com/get-unity/download) to install the latest Unity editor versions for a specific release.
 
 ### Support matrix
-| Unity Version  | Standalone      | UWP             | Android             | iOS             |
+| Unity Version  | Standalone Windows     | UWP             | Android             | iOS             |
 | --------------- | --------------- | --------------- | --------------- | --------------- |
 | 2017.X | Unsupported | Unsupported | Unsupported | Unsupported |
 | 2018.4 | ✅ | ✅ | ✅ | ✅ |
