@@ -4,10 +4,6 @@ The sample project is included in the [repo](https://github.com/Microsoft/MapsSD
 
 To fully exercise the samples, [sign up for a Bing maps developer key](https://github.com/microsoft/MapsSDK-Unity/wiki/Getting-started#2-create-a-bing-maps-key) to enable the mapping functionality.
 
-#### UWP specific setup
-
-If you wish to build the example project with Unity using UWP platform, you must install Windows 10 SDK version 18362+. It can be downloaded [here](https://developer.microsoft.com/en-US/windows/downloads/windows-10-sdk).
-
 ## Unity configuration
 
 * The sample project uses Unity **2019.4**.
