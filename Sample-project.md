@@ -1,8 +1,8 @@
 ## Setup
 
-The sample project is included in the [repo](https://github.com/Microsoft/MapsSDK-Unity), which can be cloned or downloaded, then opened in Unity. Alternatively, a Unity package that contains the sample scenes is available at the [Release](https://github.com/Microsoft/MapsSDK-Unity/releases) page.
+The sample project is included in the [repo](https://github.com/Microsoft/MapsSDK-Unity), which can be cloned or downloaded, then opened in Unity.
 
-Once the sample has been downloaded or imported into Unity, make sure to sign up for a Bing maps developer key to enable the mapping functionality.
+To fully exercise the samples, [sign up for a Bing maps developer key](https://github.com/microsoft/MapsSDK-Unity/wiki/Getting-started#2-create-a-bing-maps-key) to enable the mapping functionality.
 
 #### UWP specific setup
 
