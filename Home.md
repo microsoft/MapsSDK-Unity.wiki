@@ -10,3 +10,8 @@ ___
 
 | <img src="Content/BoulderBalloon.gif"> | <img src="Content/WeatherCube.gif"> | <img src="Content/MtFujiZoom.gif">
 | :--- | :--- | :--- |
+
+## Getting Started
+
+| [![Getting Started](Content/Plates/GettingStarted.png)](https://github.com/Microsoft/MapsSDK-Unity/wiki/Getting-Started)| [![Feature Overview](Content/Plates/FeatureOverview.png)]() | [![Example Scenes](Content/Plates/ExampleScenes.png)]() | [![API Reference](Content/Plates/APIReference.png)](https://github.com/Microsoft/MapsSDK-Unity/wiki/API-Overview) |
+|:-- |:-- |:-- | :-- |
