@@ -87,6 +87,7 @@
   - [MapTerrainType](Microsoft.Maps.Unity#mapterraintype)
   - [ObservableList<T>](Microsoft.Maps.Unity#observablelistt)
   - [ObservableMapPinList](Microsoft.Maps.Unity#observablemappinlist)
+  - [ServiceOptions](Microsoft.Maps.Unity#serviceoptions)
   - [Style](Microsoft.Maps.Unity#style)
   - [SystemLangaugeConverter](Microsoft.Maps.Unity#systemlangaugeconverter)
   - [TextureTile](Microsoft.Maps.Unity#texturetile)
