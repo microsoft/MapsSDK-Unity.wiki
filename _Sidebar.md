@@ -1,24 +1,28 @@
-**[[Home]]**
+### [[Home]]
 
-**[[Getting started]]**
+### [[Getting started]]
 
-**[[Sample project]]**
+### [[Sample project]]
 
-**Overview**
-* [Configuring the map](Configuring-the-MapRenderer)
-* [Attaching GameObjects](Attaching-GameObjects-to-the-map)
-* [Adding labels](Adding-labels-to-the-map)
-* [Animating the map](Animating-with-MapScenes)
-* [Raycasting the map](Raycasting-the-map)
-* [Customizing copyrights](Customizing-copyrights-display)
-* [Customizing map data](Customizing-data-sources)
-    * [Textures](TextureTileLayer)
-    * [Elevations](ElevationTileLayer)
-* [Displaying contour lines](Displaying-contour-lines)
+### Overview
 
----
+- [Configuring the map](Configuring-the-MapRenderer)
+- [Attaching GameObjects](Attaching-GameObjects-to-the-map)
+- [Adding labels](Adding-labels-to-the-map)
+- [Animating the map](Animating-with-MapScenes)
+- [Raycasting the map](Raycasting-the-map)
+- [Customizing copyrights](Customizing-copyrights-display)
+- [Customizing map data](Customizing-data-sources)
+- [Textures](TextureTileLayer)
+- [Elevations](ElevationTileLayer)
+- [Displaying contour lines](Displaying-contour-lines)
 
-**Reference - 0.9.1**
+ ---
+
+## API Reference - `0.9.1`
+
+### [API Overview](API-Overview)
+
 * [Microsoft.Geospatial](Microsoft.Geospatial)
     * [AltitudeReference](Microsoft.Geospatial#altitudereference)
     * [GeoBoundingBox](Microsoft.Geospatial#geoboundingbox)
