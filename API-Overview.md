@@ -1,15 +1,16 @@
 ## [Microsoft.Geospatial](Microsoft.Geospatial)
 
-Contains functions for map tiles and mathematical operations in the Mercator space.
+A collection of geospatial utilities and types that represent common coordinates and bounding regions on a map with the ability to convert between the different coordinate representations.
 
 ## [Microsoft.Geospatial.VectorMath](Microsoft.Geospatial.VectorMath)
 
-Geospatial library for high precision Vector operations. Contains frequently used constants for the Geospatial library.
+Contains frequently used constants for vector math operations.
 
 ## [Microsoft.Maps.Unity](Microsoft.Maps.Unity)
 
-The core maps namespace, contains all the essential functions to display the map on the screen.
+The core namespace of the SDK which handles streaming and displaying a map data via the MapRenderer. Also handles credential management, localization, pinning GameObjects to a map, rendering labels and more.
 
 ## [Microsoft.Maps.Unity.Search](Microsoft.Maps.Unity.Search)
 
-Contains a set of functions that helps with searching for a location in the map.
+A collection of APIs that leverage the Bing Maps REST services for operations like forward and reverse geocoding.
+
