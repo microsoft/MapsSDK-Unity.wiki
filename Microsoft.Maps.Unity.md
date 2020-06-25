@@ -882,6 +882,7 @@ Properties
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `String` | DeveloperKey | The key used for Bing Maps services. Sign up for a key at the <see href="https://www.bingmapsportal.com">Bing Maps Portal</see> | 
+| `String` | RegionOverride | Overrides the automatically detected region with an ISO 3166-1 alpha-2 country region code, e.g. "US". The region value  is used to ensure that disputed borders and location names align with the views of the specified user region.  <br /><br />  Due to the sensitivity of this feature, it is recommended to only use the override when testing and to let the map  automatically detect the value in your production application. | 
 | `Boolean` | ShowMapDataInEditor | If true, during edit mode shows map data. Data usage in the editor will apply to the session's developer key. | 
 
 
@@ -889,7 +890,7 @@ Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
-| `Task<String>` | GetDetectedRegion() | Returns the detected region of the device, a two-letter country/region code, which can be used for localization. | 
+| `Task<String>` | GetRegion() | Retrieves a string that contains an ISO 3166-1 alpha-2 country region code. The region value is used to ensure that  disputed borders and location names align with the views of the specified user region. By default, this value is  automatically detected but can be overriden via `Microsoft.Maps.Unity.MapSession.RegionOverride`. | 
 
 
 Static Properties

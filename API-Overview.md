@@ -1,16 +1,16 @@
-## [`Microsoft.Geospatial`]("https://github.com/microsoft/MapsSDK-Unity/wiki/Microsoft.Geospatial")
+## [Microsoft.Geospatial](Microsoft.Geospatial)
 
-Geospatial library ... for mapping, ... and... related tasks.
 
-## [`Microsoft.Geospatial.VectorMath`]("https://github.com/microsoft/MapsSDK-Unity/wiki/Microsoft.Geospatial.VectorMath")
 
-Geospatial vector library for high precision calculations. 
+## [Microsoft.Geospatial.VectorMath](Microsoft.Geospatial.VectorMath)
 
-## [`Microsoft.Maps.Unity`](https://github.com/microsoft/MapsSDK-Unity/wiki/Microsoft.Maps.Unity)
+Geospatial library for high precision Vector operations.
 
-Top level
+## [Microsoft.Maps.Unity](Microsoft.Maps.Unity)
 
-## [`Microsoft.Maps.Unity.Search`](https://github.com/microsoft/MapsSDK-Unity/wiki/Microsoft.Maps.Unity.Search)
 
-Brief Description
-> (maybe take from our nuget package description)
+
+## [Microsoft.Maps.Unity.Search](Microsoft.Maps.Unity.Search)
+
+
+

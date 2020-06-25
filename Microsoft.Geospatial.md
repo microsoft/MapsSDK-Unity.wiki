@@ -406,6 +406,9 @@ Static Methods
 | `LatLon` | CalculateLatLongAtPixel(this `TileId` tileId, `Int32` xPixel, `Int32` yPixel, `Int32` pixelWidth, `Int32` pixelHeight) | Calculates the Latitude and Longitude at a given coordinate in pixel space.  Pixel origin 0,0 is at the bottom left, proceeding up and to the right. | 
 | `TileLevelOfDetail` | CalculateLevelOfDetail(this `TileId` tileId) | Calculates the TileLevelOfDetail for the TileId. | 
 | `IEnumerable<TileId>` | CalculateOverlappingTiles(`IList<LatLon>` ring, `TileLevelOfDetail` levelOfDetail) | Returns a list of tiles that overlap the specified ring. | 
+| `void` | CalculateSidePlanes(this `TileId` tileId, `#=zzMux2N9gGD$DcQV5EHzYxJFtMHdrIpeEZJQr6N4=&` west, `#=zzMux2N9gGD$DcQV5EHzYxJFtMHdrIpeEZJQr6N4=&` east, `#=zzMux2N9gGD$DcQV5EHzYxJFtMHdrIpeEZJQr6N4=&` south, `#=zzMux2N9gGD$DcQV5EHzYxJFtMHdrIpeEZJQr6N4=&` north) | Gets the planes that run along the four sides of this tile id. | 
+| `#=zh1zJP5oklpRbBSEBdbrs65B3TcPV` | CalculateTileBorders(this `TileId` tileId, `LatLon` point) | Given a point, calculates if the point falls on a tile border or not.  If the point is on a corner, then the point will fall into two sides. | 
+| `#=zh1zJP5oklpRbBSEBdbrs65B3TcPV` | CalculateTileBorders(this `GeoBoundingBox` tileBoundingBox, `LatLon` point) | Given a point, calculates if the point falls on a tile border or not.  If the point is on a corner, then the point will fall into two sides. | 
 | `TileId` | GetChild(this `TileId` tileId, `TileQuadrant` quadrant) | Gets a specific child of this TileId | 
 | `IReadOnlyList<TileId>` | GetChildenAtLevelOfDetail(this `TileId` tileId, `TileLevelOfDetail` levelOfDetail) | Gets a list of TileId's from a ancestor tile at the desired child level | 
 | `void` | GetChildren(this `TileId` tileId, `TileId[]` output) | Fills out the specified array with the immediate children of this tile. | 
