@@ -1,10 +1,10 @@
-### [[Home]]
+#### [[Home]]
 
-### [[Getting started]]
+#### [[Getting started]]
 
-### [[Sample project]]
+#### [[Sample project]]
 
-### Overview
+#### Overview
 
 - [Configuring the map](Configuring-the-MapRenderer)
 - [Attaching GameObjects](Attaching-GameObjects-to-the-map)
@@ -19,7 +19,7 @@
 
  ---
 
-### [API Reference - `0.9.1`](API-Overview)
+#### [API Overview - `0.9.1`](API-Overview) 
 
 - [Microsoft.Geospatial](Microsoft.Geospatial)
   - [AltitudeReference](Microsoft.Geospatial#altitudereference)
