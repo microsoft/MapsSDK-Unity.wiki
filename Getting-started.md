@@ -9,7 +9,7 @@
 A Bing Maps developer key is required to enable the mapping functionality of the SDK.
 
 1. Sign-in to the [Bing Maps Dev Center](https://www.bingmapsportal.com/).
-    * For new accounts, follow the instructions at [Creating a Bing Maps Account](https://docs.microsoft.com/en-us/bingmaps/getting-started/bing-maps-dev-center-help/creating-a-bing-maps-account). 
+    * For new accounts, follow the instructions at [Creating a Bing Maps Account](https://docs.microsoft.com/en-us/bingmaps/getting-started/bing-maps-dev-center-help/creating-a-bing-maps-account).
 
 2. Select **My keys** under **My Account**, and select the option to create a new key.
 
@@ -98,16 +98,16 @@ To migrate from an older version of the SDK to 0.9.0 or newer, follow the steps 
 
 To migrate from the NuGet package to the NPM package:
 
-1) Remove the Microsoft.Maps.Unity NuGet package.
+1. Remove the Microsoft.Maps.Unity NuGet package.
     * `Nuget -> Manage Nuget Packages`
     * Go to `Installed` tab
     * Uninstall `Microsoft.Maps.Unity`
-2) If no other NuGet packages are being used in the project, the NuGet plugin can be removed by deleting the following:
+2. If no other NuGet packages are being used in the project, the NuGet plugin can be removed by deleting the following:
     * `Assets\Nuget` directory
     * `Assets\Nuget.config`
     * `Assets\Packages` directory
     * `Assets\Packages.config`
-3) Next, [follow the steps here](Getting-started#option-2-start-from-scratch) to install the latest version of the SDK via the Package Manager.
+3. Next, [follow the steps here](Getting-started#option-2-start-from-scratch) to install the latest version of the SDK via the Package Manager.
 
 ### 2. Fixing script errors due to GUID changes
 
