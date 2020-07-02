@@ -4,7 +4,7 @@
 
 #### [[Sample project]]
 
-#### Feature Guides
+#### [Feature Guides](Feature-Guides)
 
 - [Configuring the map](Configuring-the-MapRenderer)
 - [Attaching GameObjects](Attaching-GameObjects-to-the-map)
