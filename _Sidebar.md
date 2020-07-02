@@ -4,7 +4,7 @@
 
 #### [[Sample project]]
 
-#### Overview
+#### Feature Guides
 
 - [Configuring the map](Configuring-the-MapRenderer)
 - [Attaching GameObjects](Attaching-GameObjects-to-the-map)
@@ -13,13 +13,13 @@
 - [Raycasting the map](Raycasting-the-map)
 - [Customizing copyrights](Customizing-copyrights-display)
 - [Customizing map data](Customizing-data-sources)
-- [Textures](TextureTileLayer)
-- [Elevations](ElevationTileLayer)
+  - [Textures](TextureTileLayer)
+  - [Elevations](ElevationTileLayer)
 - [Displaying contour lines](Displaying-contour-lines)
 
  ---
 
-#### [API Overview - `0.9.1`](API-Overview) 
+#### [API Overview - `0.9.1`](API-Overview)
 
 - [Microsoft.Geospatial](Microsoft.Geospatial)
   - [AltitudeReference](Microsoft.Geospatial#altitudereference)
