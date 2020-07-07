@@ -5,8 +5,6 @@
 
 This wiki contains documentation, an overview of the sample scene, and instructions for [[Getting Started]].
 
----
-
 | <img src="Content/BoulderBalloon.gif"> | <img src="Content/WeatherCube.gif"> | <img src="Content/MtFujiZoom.gif">
 | :--- | :--- | :--- |
 
