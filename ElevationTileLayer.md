@@ -45,7 +45,7 @@ A custom ElevationTileLayer implementation can be used to provide this sort of d
 
 Exactly how the data is requested and processed into ElevationTiles is up to the implementation, which must provide `HasElevationTile` and `GetElevationTile` methods.
 
-```C#
+```csharp
 public class FooElevationTileLayer : ElevationTileLayer
 {
     public override async Task<bool> HasElevationTile(TileId tileId, CancellationToken cancellationToken = default)
