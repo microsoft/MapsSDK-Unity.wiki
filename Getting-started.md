@@ -61,11 +61,15 @@ After configuring the Package Manager, the SDK can be installed and updated dire
   
 2. Open or create a Unity project and go to `Window -> Package Manager`.
 
-3. Ensure the `All Packages` option is selected. Under `Advanced`, choose `Show Preview Packages`.
+3. First, ensure `All Packages` option is selected. Next, open the `Advanced` menu and choose `Show Preview Packages`. Finally click the `Refresh` button at the bottom of the package list.
 
-4. Find `Maps SDK for Unity` in the package list and click `Install`.
+    After refreshing, the `Maps SDK for Unity` option should now be available in the list of packages. 
 
     ![](Content/GettingStarted-PackageManager.png)
+
+
+
+4. `Install` the Maps SDK package to complete the setup.
 
 ## 4. Create a map
 
