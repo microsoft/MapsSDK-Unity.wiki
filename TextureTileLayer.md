@@ -27,7 +27,7 @@ In general, texture data can be provided from a variety of sources:
 
 The layer implementation must provide a `GetTexture` method.
 
-```C#
+```csharp
 public class FooTextureTileLayer : TextureTileLayer
 {
     public override async Task<TextureTile> GetTexture(TileId tileId, CancellationToken cancellationToken = default)

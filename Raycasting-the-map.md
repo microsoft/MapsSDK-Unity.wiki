@@ -21,7 +21,7 @@ Generate a ray first. Unity provides [helper functions](https://docs.unity3d.com
 
 Once a ray has been acquired, use that along with optional parameters like max distance, to perform the raycast on a specified MapRenderer.
 
-```c#
+```csharp
 var ray = camera.ScreenPointToRay(Input.mousePosition);
 if (mapRenderer.Raycast(ray, out MapRendererRaycastHit hitInfo))
 {
