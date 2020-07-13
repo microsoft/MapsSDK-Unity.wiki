@@ -2,7 +2,23 @@ The MapRenderer's SetMapScene API automatically handles animation of the map vie
 
 <img src="Content/MtFujiZoom.gif">
 
-The SetMapScene API returns a yieldable object that can be used within a co-routine to wait until the animation has completed. Note, it is **not** required to call the animation from a co-routine. If the yield-ing is not required, the object returned from SetMapScene can be ignored.
+The SetMapScene API returns a yieldable object that can be used within a co-routine to wait until the animation has completed.
+
+```csharp
+    private IEnumerator AnimateThroughScenes()
+    {
+            foreach (var scene in MapScenes)
+            {
+                yield return _map.SetMapScene(scene);
+            }
+    }
+```
+
+A similar approach is used in the [CityTour scene](Sample-project#CityTourExample.unity) of the sample project.
+
+Note, it is **not** required to call the animation from a co-routine. If the yield-ing to wait for the animation to complete is not useful, the object returned from SetMapScene can be ignored.
+
+If during an animation the center or zoom level properties change for other reasons, e.g. the map is being manipulated via other input sources, then the animation will automatically cancel.
 
 ## MapScene types
 | Name | Description |
