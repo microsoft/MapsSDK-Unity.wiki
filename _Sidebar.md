@@ -19,7 +19,7 @@
 
 ---
 
-#### [API Reference - `0.9.1`](API-Overview)
+#### [API Reference - `0.9.1`](API-Reference)
 
 - [Microsoft.Geospatial](Microsoft.Geospatial)
   - [AltitudeReference](Microsoft.Geospatial#altitudereference)
