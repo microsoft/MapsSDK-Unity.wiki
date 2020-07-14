@@ -17,10 +17,10 @@ See [Microsoft® Bing™ Map Platform APIs Terms of Use](https://www.microsoft.c
 
 ## Feature Guides
 
-| <a href="Configuring-the-MapRenderer"><img src="Content/FeatureGuides/WeatherCube.gif"></a> [Configuring the map](Configuring-the-MapRenderer) | <a href="Attaching-GameObjects-to-the-map"><img src="Content/FeatureGuides/MtFujiZoom.gif"></a> [Attaching GameObjects](Attaching-GameObjects-to-the-map) | <a href="Adding-labels-to-the-map"><img src="Content/FeatureGuides/MapLabels-NewYorkCity-English.png" width="280"></a> [Adding labels](Adding-labels-to-the-map) |
+| <a href="Configuring-the-MapRenderer"><img src="Content/FeatureGuides/WeatherCube.gif" width="280"></a> [Configuring the map](Configuring-the-MapRenderer) | <a href="Attaching-GameObjects-to-the-map"><img src="Content/FeatureGuides/MtFujiZoom.gif" width="280"></a> [Attaching GameObjects](Attaching-GameObjects-to-the-map) | <a href="Adding-labels-to-the-map"><img src="Content/FeatureGuides/MapLabels-NewYorkCity-English.png" width="280"></a> [Adding labels](Adding-labels-to-the-map) |
 | :--- | :--- | :--- |
-| <a href="Animating-with-MapScenes"><img src="Content/FeatureGuides/BarcelonaPlacesAnimation.gif"></a>  [**Animating the map**](Animating-with-MapScenes) | <a href="Raycasting-the-map"><img src="Content/FeatureGuides/RaycastPan.gif"></a> [**Raycasting the map**](Raycasting-the-map) | <a href="Customizing-copyrights-display"><img src="Content/FeatureGuides/CustomizeCopyright.png" width="280"></a> [**Displaying copyrights**](Customizing-copyrights-display) |
-| <a href="Customizing-data-sources"><img src="Content/HttpTextureTileLayer-Weather.png" width="280"/></a> [**Customizing map data**](Customizing-data-sources) | <a href="Displaying-contour-lines"><img src="Content/FeatureGuides/BoulderBalloon.gif"></a> [**Displaying contour lines**](Displaying-contour-lines) | |
+| <a href="Animating-with-MapScenes"><img src="Content/FeatureGuides/BarcelonaPlacesAnimation.gif" width="280"></a>  [**Animating the map**](Animating-with-MapScenes) | <a href="Raycasting-the-map"><img src="Content/FeatureGuides/RaycastPan.gif" width="280"></a> [**Raycasting the map**](Raycasting-the-map) | <a href="Customizing-copyrights-display"><img src="Content/FeatureGuides/CustomizeCopyright.png" width="280"></a> [**Displaying copyrights**](Customizing-copyrights-display) |
+| <a href="Customizing-data-sources"><img src="Content/HttpTextureTileLayer-Weather.png" width="280"/></a> [**Customizing map data**](Customizing-data-sources) | <a href="Displaying-contour-lines"><img src="Content/FeatureGuides/BoulderBalloon.gif" width="280"></a> [**Displaying contour lines**](Displaying-contour-lines) | |
 
 ## Made with Maps SDK
 
