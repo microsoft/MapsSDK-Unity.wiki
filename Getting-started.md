@@ -35,9 +35,9 @@ See the [Sample Project](https://github.com/Microsoft/MapsSDK-Unity/wiki/Sample-
 
 ### Option 2: Start from scratch
 
-In some cases, like using the SDK with an existing project, it is preferred to install the SDK directly.
+In some cases, like integrating the SDK into an existing Unity project, it is preferred to install the SDK directly rather than starting from the pre-configured sample project.
 
-After configuring the Package Manager, the SDK can be installed and updated directly from within Unity.
+The steps below describe how to configure the Unity Package Manager in order to install the SDK.
 
 1. Open the file `Packages/manifest.json` located in the Unity project folder.
 
