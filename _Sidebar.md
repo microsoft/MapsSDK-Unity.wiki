@@ -4,14 +4,14 @@
 
 #### [[Sample project]]
 
-#### Feature Guides
+#### [Feature Guides](Home#Feature-Guides)
 
 - [Configuring the map](Configuring-the-MapRenderer)
 - [Attaching GameObjects](Attaching-GameObjects-to-the-map)
 - [Adding labels](Adding-labels-to-the-map)
 - [Animating the map](Animating-with-MapScenes)
 - [Raycasting the map](Raycasting-the-map)
-- [Customizing copyrights](Customizing-copyrights-display)
+- [Displaying copyrights](Customizing-copyrights-display)
 - [Customizing map data](Customizing-data-sources)
   - [Textures](TextureTileLayer)
   - [Elevations](ElevationTileLayer)

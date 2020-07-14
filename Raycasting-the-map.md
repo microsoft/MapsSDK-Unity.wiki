@@ -13,7 +13,7 @@ The raycast API enables various features and scenarios. A basic example would be
 
 Examples of more complex scenarios are those that enable map manipulations like dragging and panning the map with a mouse, or the pointer of a mixed reality controller:
 
-<img src="Content/RaycastPan.gif">
+<img src="Content/FeatureGuides/RaycastPan.gif">
 
 ### Usage
 

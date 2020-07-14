@@ -1,6 +1,6 @@
 The MapPin component can be added to GameObjects which you want to attach to the MapRenderer at a specific lat-lon. When attached, the MapRenderer will take over positioning of the MapPin's Transform component.
 
-<img src="Content/MtFujiZoom.gif">
+![Map Pins](Content/FeatureGuides/MtFujiZoom.gif)
 
 There are two approaches that can be used to attach a MapPin to a MapRenderer. Both approaches are used in the sample project.
 
@@ -17,11 +17,19 @@ This approach is better suited for large data sets where clustering may be requi
 
 - Add a `MapPinLayer` component to the MapRenderer's GameObject. If clustering is enabled, check this setting on the layer and attach a prefab that has a ClusterMapPin component.
 
-    ![](Content/MapPinLayerWithClustering.png)     
+    ![Map Pin Layer](Content/MapPinLayerWithClustering.png)
 
 - In a script, get a reference to the `MapPinLayer` and add `MapPin` instances to the the layer's `MapPins` collection.
- 
-    ![](Content/AddingMapPinsToLayer.png)
+
+   ```csharp
+  // Generate a MapPin for each of the locations and add it to the layer.
+  foreach (var mapPinLocation in _mapPinLocations)
+  {
+      var mapPin = Instantiate(_mapPinPrefab);
+      mapPin.Location = mapPinLocation;
+      _mapPinLayer.MapPins.Add(mapPin);
+  }
+  ```
 
 ### Clustering
 
