@@ -20,13 +20,13 @@ See [Microsoft® Bing™ Map Platform APIs Terms of Use](https://www.microsoft.c
 | <a href="Animating-with-MapScenes"><img src="Content/FeatureGuides/BarcelonaPlacesAnimation.gif" width="280"></a>  [**Animating the map**](Animating-with-MapScenes) | <a href="Raycasting-the-map"><img src="Content/FeatureGuides/RaycastPan.gif" width="280"></a> [**Raycasting the map**](Raycasting-the-map) | <a href="Customizing-copyrights-display"><img src="Content/FeatureGuides/CustomizeCopyright.png" width="280"></a> [**Displaying copyrights**](Customizing-copyrights-display) |
 | <a href="Customizing-data-sources"><img src="Content/HttpTextureTileLayer-Weather.png" width="280"/></a> [**Customizing map data**](Customizing-data-sources) | <a href="Displaying-contour-lines"><img src="Content/FeatureGuides/BoulderBalloon.gif" width="280"></a> [**Displaying contour lines**](Displaying-contour-lines) | |
 
-## Made with the SDK
+## Outings
 
-### Outings
+The Outings app, available on Windows Mixed Reality headsets and HoloLens, showcases the SDK.
 
 | [[Content/Outings/Outings1.jpg]] | [[Content/Outings/Outings2.jpg]]| [[Content/Outings/Outings3.jpg]] |
 |:-- |:-- |:-- |
 
-From within your Windows Mixed Reality headset or HoloLens, the Outings application allows you to search for high quality travel stories about beautiful places. Whatever you’re interested in searching for - outdoor adventures, historical sites, city life, kid-friendly activities, beautiful vistas, or the hidden gems - Outings will find the perfect spot for you.
+The Outings application allows you to search for high quality travel stories about beautiful places. Whatever you’re interested in searching for - outdoor adventures, historical sites, city life, kid-friendly activities, beautiful vistas, or the hidden gems - Outings will find the perfect spot for you.
 
 Check out the Outings app on the Windows Store [here](https://www.microsoft.com/en-us/p/outings/9pc50k3qbh0x)!
