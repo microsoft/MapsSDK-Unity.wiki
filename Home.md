@@ -22,7 +22,7 @@ See [Microsoft® Bing™ Map Platform APIs Terms of Use](https://www.microsoft.c
 
 ## Outings
 
-The Outings app, available on Windows Mixed Reality headsets and HoloLens, showcases the SDK.
+The Outings app, available for Windows Mixed Reality headsets and HoloLens, showcases the SDK.
 
 | [[Content/Outings/Outings1.jpg]] | [[Content/Outings/Outings2.jpg]]| [[Content/Outings/Outings3.jpg]] |
 |:-- |:-- |:-- |
