@@ -28,7 +28,7 @@ Here are some apps that are made with Maps SDK.
 
 ### Outings
 
-| [[Content/Outings/Outings1.jpg]] | [[Content/Outings/Outings2.jpg)]]| [[Content/Outings/Outings3.jpg]] |
+| [[Content/Outings/Outings1.jpg]] | [[Content/Outings/Outings2.jpg]]| [[Content/Outings/Outings3.jpg]] |
 |:-- |:-- |:-- |
 
 From within your Windows Mixed Reality headset or HoloLens, the Outings application allows you to search for high quality travel stories about beautiful places. Whatever you’re interested in searching for - outdoor adventures, historical sites, city life, kid-friendly activities, beautiful vistas, or the hidden gems - Outings will find the perfect spot for you.
