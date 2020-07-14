@@ -78,9 +78,7 @@ After installing the SDK, to add a map to the scene:
 
 1. Create a new GameObject.
 2. Add a MapRenderer component to the GameObject: `Add component` -> `Scripts` -> `Microsoft.Maps.Unity` -> `MapRenderer`
-3. In the MapSession component, provide the developer key. This component is automatically added.
-
-For the sample scenes, a Bing Maps developer key will also need to be provided in the corresponding MapSession components.
+3. In the MapSession component, provide the developer key. (Note, this component is automatically added after creating the MapRenderer.)
 
 Once a valid key is provided, the map will render at runtime and in the editor as well. See [[Configuring the MapRenderer]] for more details.
 
