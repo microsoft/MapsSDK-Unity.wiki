@@ -17,7 +17,7 @@
   - [Elevations](ElevationTileLayer)
 - [Displaying contour lines](Displaying-contour-lines)
 
-<hr style="border: 0; background-color: #fff; border-top: 1px dashed #00000000;"/>
+---
 
 #### [API Overview - `0.9.1`](API-Overview)
 
