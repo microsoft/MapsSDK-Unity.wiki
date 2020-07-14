@@ -39,7 +39,9 @@ In some cases, like integrating the SDK into an existing Unity project, it is pr
 
 The steps below describe how to configure the Unity Package Manager in order to install the SDK.
 
-1. Open the file `Packages/manifest.json` located in the Unity project folder.
+1. First, create a Unity project or open an existing project.
+
+2. Navigate to the project's folder and open `Packages/manifest.json`.
 
    Append the `scopedRegistries` section below:
 
@@ -58,10 +60,8 @@ The steps below describe how to configure the Unity Package Manager in order to 
         "existing dependencies"
       }
     ```
-  
-2. Open an existing Unity project or create a new project.
 
-3. After the project options, go to go to `Window -> Package Manager` and configure as follows...
+3. In the Unity editor, go to `Window -> Package Manager` and configure as follows...
     * Ensure `All Packages` option is selected.
     * Open the `Advanced` menu and enable `Show Preview Packages`.
     * Finally, click the `Refresh` button at the bottom of the package list.
