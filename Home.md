@@ -3,8 +3,6 @@
 | [![Getting Started](Content/Plates/GettingStarted.png)](Getting-Started) | [![Feature Guides](Content/Plates/FeatureGuides.png)](#Feature-Guides) | [![Sample Project](Content/Plates/SampleProject.png)](Sample-project) | [![API Reference](Content/Plates/APIReference.png)](API-Reference) |
 |:-- |:-- |:-- | :-- |
 
----
-
 **Maps SDK, a Microsoft Garage project** provides the ability to visualize a 3D map within Unity-based projects. The SDK handles streaming and rendering of 3D terrain data with world-wide coverage.
 
 Select cities and regions are rendered at a very high level of detail.
