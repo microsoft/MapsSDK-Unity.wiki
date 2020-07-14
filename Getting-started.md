@@ -85,7 +85,7 @@ Once a valid key is provided, the map will render at runtime and in the editor a
 
 ## Updating the SDK
 
-Using the Package Manager from within Unity, when new versions of the SDK are published, they will be shown in Package Manager.
+When new versions of the SDK are published, they will be shown in Package Manager.
 
 To be notified when new versions are available, watch for updates to the the [Changelog](https://github.com/Microsoft/MapsSDK-Unity/blob/master/CHANGELOG.md).
 
