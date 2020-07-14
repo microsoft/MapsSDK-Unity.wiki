@@ -1,9 +1,9 @@
 <img src="Content/Banner.png">
 
-## Overview
-
 | [![Getting Started](Content/Plates/GettingStarted.png)](Getting-Started) | [![Feature Guides](Content/Plates/FeatureGuides.png)](#Feature-Guides) | [![Sample Project](Content/Plates/SampleProject.png)](Sample-project) | [![API Reference](Content/Plates/APIReference.png)](API-Reference) |
 |:-- |:-- |:-- | :-- |
+
+---
 
 **Maps SDK, a Microsoft Garage project** provides the ability to visualize a 3D map within Unity-based projects. The SDK handles streaming and rendering of 3D terrain data with world-wide coverage.
 
@@ -22,9 +22,7 @@ See [Microsoft® Bing™ Map Platform APIs Terms of Use](https://www.microsoft.c
 | <a href="Animating-with-MapScenes"><img src="Content/FeatureGuides/BarcelonaPlacesAnimation.gif" width="280"></a>  [**Animating the map**](Animating-with-MapScenes) | <a href="Raycasting-the-map"><img src="Content/FeatureGuides/RaycastPan.gif" width="280"></a> [**Raycasting the map**](Raycasting-the-map) | <a href="Customizing-copyrights-display"><img src="Content/FeatureGuides/CustomizeCopyright.png" width="280"></a> [**Displaying copyrights**](Customizing-copyrights-display) |
 | <a href="Customizing-data-sources"><img src="Content/HttpTextureTileLayer-Weather.png" width="280"/></a> [**Customizing map data**](Customizing-data-sources) | <a href="Displaying-contour-lines"><img src="Content/FeatureGuides/BoulderBalloon.gif" width="280"></a> [**Displaying contour lines**](Displaying-contour-lines) | |
 
-## Made with Maps SDK
-
-Here are some apps that are made with Maps SDK.
+## Made with the SDK
 
 ### Outings
 
