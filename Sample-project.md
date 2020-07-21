@@ -2,7 +2,7 @@
 
 The sample project is included in the [repo](https://github.com/Microsoft/MapsSDK-Unity), which can be cloned or downloaded, then opened in Unity.
 
-To fully exercise the samples, [sign up for a Bing maps developer key](https://github.com/microsoft/MapsSDK-Unity/wiki/Getting-started#2-create-a-bing-maps-key) to enable the mapping functionality.
+[Sign up for a Bing maps developer key](https://github.com/microsoft/MapsSDK-Unity/wiki/Getting-started#2-create-a-bing-maps-key) to enable the mapping functionality in the sample scenes.
 
 ## Unity configuration
 
