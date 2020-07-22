@@ -22,11 +22,11 @@ See [Microsoft® Bing™ Map Platform APIs Terms of Use](https://www.microsoft.c
 
 ## Outings
 
-The Outings app, available for Windows Mixed Reality headsets and HoloLens, showcases the SDK.
+Outings is an application built on top of the SDK and is available for Windows Mixed Reality headsets and HoloLens.
 
 | [[Content/Outings/Outings1.jpg]] | [[Content/Outings/Outings2.jpg]]| [[Content/Outings/Outings3.jpg]] |
 |:-- |:-- |:-- |
 
-The Outings application allows you to search for high quality travel stories about beautiful places. Whatever you’re interested in searching for - outdoor adventures, historical sites, city life, kid-friendly activities, beautiful vistas, or the hidden gems - Outings will find the perfect spot for you.
+Outings allows you to search for high quality travel stories about beautiful places. Whatever you’re interested in searching for - outdoor adventures, historical sites, city life, kid-friendly activities, beautiful vistas, or the hidden gems - Outings will find the perfect spot for you.
 
 Check out the Outings app on the Windows Store [here](https://www.microsoft.com/en-us/p/outings/9pc50k3qbh0x)!
