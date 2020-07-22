@@ -29,4 +29,4 @@ Outings is an application built on top of the SDK and is available for Windows M
 
 Outings allows you to search for high quality travel stories about beautiful places. Whatever you’re interested in searching for - outdoor adventures, historical sites, city life, kid-friendly activities, beautiful vistas, or the hidden gems - Outings will find the perfect spot for you.
 
-Check out the Outings app on the Windows Store [here](https://www.microsoft.com/en-us/p/outings/9pc50k3qbh0x)!
+Check out the Outings app on [the Windows Store](https://www.microsoft.com/en-us/p/outings/9pc50k3qbh0x)!
