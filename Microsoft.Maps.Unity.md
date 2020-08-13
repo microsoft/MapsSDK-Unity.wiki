@@ -56,7 +56,7 @@ Methods
 ## `DefaultTextureTileLayer`
 
 
-Encapsulates a `Microsoft.Maps.Unity.TextureTileLayer` that displays Bing Maps imagery.
+A `Microsoft.Maps.Unity.TextureTileLayer` that displays Bing Maps imagery.
 
 ```csharp
 public class Microsoft.Maps.Unity.DefaultTextureTileLayer
@@ -74,6 +74,24 @@ Properties
 | `MapImageryType` | ImageryType | The base imagery to use for the `Microsoft.Maps.Unity.TextureTileLayer`, aerial or symbolic. | 
 | `Boolean` | IsHillShadingEnabled | True if hill shading is enabled. Does not apply to `Microsoft.Maps.Unity.MapImageryType.Aerial`. | 
 | `SystemLanguage` | Language | The language used for labels, if present. This value is synchronized with the `Microsoft.Maps.Unity.MapSession.Language`. | 
+
+Methods
+
+| Type | Name | Summary |
+| --- | --- | --- |
+| `Task<Nullable<TextureTile>>` | GetTexture(`TileId` tileId, `CancellationToken` cancellationToken = null) | This method can only be used by `Microsoft.Maps.Unity.MapRendererBase.TextureTileLayers` and will fail if called. | 
+| `String` | ToString() |  | 
+
+## `DefaultTrafficTextureTileLayer`
+
+
+A `Microsoft.Maps.Unity.TextureTileLayer` that displays Bing Maps traffic tiles.
+
+```csharp
+public class Microsoft.Maps.Unity.DefaultTrafficTextureTileLayer
+    : TextureTileLayer
+
+```
 
 Methods
 
@@ -191,6 +209,7 @@ Properties
 
 | Type | Name | Summary |
 | --- | --- | --- |
+| `IList<String>` | Subdomains | A list of subdomains that can be formatted into the URL. | 
 | `String` | UrlFormatString | The UriFormat property accepts the following case-insensitive replacement strings:  {x}, {y}, {zoomLevel}, and {quadKey}. For more info about these replacement strings,  see Bing Maps Tile System. https://docs.microsoft.com/en-us/bingmaps/articles/bing-maps-tile-system | 
 
 Methods
@@ -298,6 +317,7 @@ Serializable wrapper class for a `Microsoft.Geospatial.LatLon`.
 
 ```csharp
 public struct Microsoft.Maps.Unity.LatLonWrapper
+    : IEquatable<LatLonWrapper>
 
 ```
 
@@ -312,8 +332,11 @@ Methods
 
 | Type | Name | Summary |
 | --- | --- | --- |
+| `Boolean` | Equals(`Object` obj) |  | 
+| `Boolean` | Equals(`LatLonWrapper` other) |  | 
+| `Int32` | GetHashCode() |  | 
 | `LatLon` | ToLatLon() | Converts to a LatLon. Wraps longitude so that values always are between -180 and +180. | 
-| `String` | ToString() | String representation of the LatLonWrapper. | 
+| `String` | ToString() |  | 
 
 ## `MapColliderType`
 
@@ -644,6 +667,7 @@ Methods
 | --- | --- | --- |
 | `WaitForMapSceneAnimation` | SetMapScene(`MapScene` mapScene, `MapSceneAnimationKind` mapSceneAnimationKind = Bow, `Single` animationTimeScale = 1) | Sets the `Microsoft.Maps.Unity.MapRenderer`'s view to reflect the new `Microsoft.Maps.Unity.MapScene`. | 
 | `WaitForMapSceneAnimation` | SetMapScene(`MapScene` mapScene, `IMapSceneAnimationController` mapSceneAnimationController, `MapSceneAnimationKind` mapSceneAnimationKind = Bow, `Single` animationTimeScale = 1) | Sets the `Microsoft.Maps.Unity.MapRenderer`'s view to reflect the new `Microsoft.Maps.Unity.MapScene`. | 
+| `WaitForMapLoaded` | WaitForLoad(`Single` maxWaitDurationInSeconds = 30) | Returns a yieldable object that can be used to wait until the map has completed loading. | 
 
 ## `MapRendererBase`
 
@@ -674,6 +698,7 @@ Properties
 | `Double` | ElevationBaseline | The altitude in WGS84 meters in which the map's terrain surface has been negatively offset. | 
 | `Single` | ElevationScale | The scale to apply to the vertical dimension of the map. This can be used to exaggerate the terrain's elevation.  Pinned object positions and other primitives that depend on true elevation values should take this scale into account. | 
 | `ElevationTileLayerList` | ElevationTileLayers | The collection of active `Microsoft.Maps.Unity.ElevationTileLayer`s. | 
+| `Boolean` | IsLoaded | True if the `Microsoft.Maps.Unity.MapRendererBase` has loaded all data for the current view. | 
 | `Single` | LocalMapBaseHeight | The height of the map object in its local coordinate system before any transforms are applied. | 
 | `Single` | LocalMapHeight | The height of the map's bounds. Changes based on map content. | 
 | `Single` | MapBaseHeight | The height of the map with global scale applied, i.e. `Microsoft.Maps.Unity.MapRendererBase.LocalMapBaseHeight` * transform.lossyScale.y. | 
@@ -724,10 +749,11 @@ Structure used to get information back form a raycast of a MapRenderer.
 
 ```csharp
 public struct Microsoft.Maps.Unity.MapRendererRaycastHit
+    : IEquatable<MapRendererRaycastHit>
 
 ```
 
-Fields
+Properties
 
 | Type | Name | Summary |
 | --- | --- | --- |
@@ -735,6 +761,14 @@ Fields
 | `LatLonAlt` | Location | The geographic location where the ray hit the MapRenderer. | 
 | `Vector3` | Normal | The normal vector of the triangle that was hit. | 
 | `Vector3` | Point | The impact point in world space where the ray hit the MapRenderer. | 
+
+Methods
+
+| Type | Name | Summary |
+| --- | --- | --- |
+| `Boolean` | Equals(`Object` obj) |  | 
+| `Boolean` | Equals(`MapRendererRaycastHit` other) |  | 
+| `Int32` | GetHashCode() |  | 
 
 ## `MapRendererTransformExtensions`
 
@@ -1248,6 +1282,23 @@ Static Methods
 | Type | Name | Summary |
 | --- | --- | --- |
 | `UnityWebRequestAwaiter` | GetAwaiter(this `UnityWebRequestAsyncOperation` webRequestAsyncOperation) | Provides the ability to use await keyword with `UnityEngine.Networking.UnityWebRequestAsyncOperation`. | 
+
+## `WaitForMapLoaded`
+
+
+Yields until `Microsoft.Maps.Unity.MapRendererBase.IsLoaded` returns true.
+
+```csharp
+public class Microsoft.Maps.Unity.WaitForMapLoaded
+    : CustomYieldInstruction, IEnumerator
+
+```
+
+Properties
+
+| Type | Name | Summary |
+| --- | --- | --- |
+| `Boolean` | keepWaiting |  | 
 
 ## `WaitForMapSceneAnimation`
 

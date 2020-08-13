@@ -17,9 +17,9 @@
   - [Elevations](ElevationTileLayer)
 - [Displaying contour lines](Displaying-contour-lines)
 
----
+ ---
 
-#### [API Reference - `0.9.1`](API-Reference)
+#### [API Reference - `0.9.2`](API-Reference)
 
 - [Microsoft.Geospatial](Microsoft.Geospatial)
   - [AltitudeReference](Microsoft.Geospatial#altitudereference)
@@ -43,6 +43,7 @@
   - [ClusterMapPin](Microsoft.Maps.Unity#clustermappin)
   - [DefaultElevationTileLayer](Microsoft.Maps.Unity#defaultelevationtilelayer)
   - [DefaultTextureTileLayer](Microsoft.Maps.Unity#defaulttexturetilelayer)
+  - [DefaultTrafficTextureTileLayer](Microsoft.Maps.Unity#defaulttraffictexturetilelayer)
   - [ElevationTile](Microsoft.Maps.Unity#elevationtile)
   - [ElevationTileLayer](Microsoft.Maps.Unity#elevationtilelayer)
   - [ElevationTileLayerList](Microsoft.Maps.Unity#elevationtilelayerlist)
@@ -96,6 +97,7 @@
   - [UnityTaskFactory](Microsoft.Maps.Unity#unitytaskfactory)
   - [UnityWebRequestAwaiter](Microsoft.Maps.Unity#unitywebrequestawaiter)
   - [UnityWebRequestAwaiterExtensionMethods](Microsoft.Maps.Unity#unitywebrequestawaiterextensionmethods)
+  - [WaitForMapLoaded](Microsoft.Maps.Unity#waitformaploaded)
   - [WaitForMapSceneAnimation](Microsoft.Maps.Unity#waitformapsceneanimation)
 - [Microsoft.Maps.Unity.Search](Microsoft.Maps.Unity.Search)
   - [MapLocation](Microsoft.Maps.Unity.Search#maplocation)
