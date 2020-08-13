@@ -9,7 +9,7 @@ Select cities and regions are rendered at a very high level of detail.
 
 Maps SDK, a Microsoft Garage project has been optimized for mixed reality applications and devices including the HoloLens, HoloLens 2, Windows Immersive headsets, HTC Vive, and Oculus Rift.
 
-The SDK also provides APIs for services like geocoding as well as utility classes for working with geospatial data.
+The SDK also provides APIs for services like geocoding and utility classes for working with geospatial data.
 
 See [Microsoft® Bing™ Map Platform APIs Terms of Use](https://www.microsoft.com/maps/product/terms.html) for information about the terms of use for the SDK.
 
