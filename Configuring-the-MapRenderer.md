@@ -82,11 +82,9 @@ If the scenario does not require the higher resolution data, disabling it can im
 
 ### Custom materials and shaders
 
-It is possible to replace the material used for either the terrain or the clipping volume wall.
+The material and shader used for rendering the terrain or the clipping volume wall can be replaced to achieve more advanced and customized effects.
 
-When doing this, it is recommended to make a copy of the base shaders, which are imported as part of the NuGet package under _lib\unity\map\Resources_. Use the copies made of these shaders as the starting point for new materials.
-
-For reference, shaders are checked into the repo [here](https://github.com/Microsoft/MapsSDK-Unity/tree/master/SupportingScripts/Shaders).
+For creating a custom shader, the default shaders can be used as a starting point. These shaders are part of the package under _Runtime\Shaders_. The shaders are also checked in [here](https://github.com/Microsoft/MapsSDK-Unity/tree/master/SupportingScripts/Shaders).
 
 Importantly, the `ENABLE_ELEVATION_TEXTURE` keyword used by the shaders will need to be maintained. Certain draw calls for the terrain require an elevation texture while others do not.
 
