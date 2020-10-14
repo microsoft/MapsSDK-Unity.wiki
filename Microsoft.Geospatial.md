@@ -51,6 +51,33 @@ Methods
 | `MercatorBoundingBox` | ToMercatorBoundingBox() | Returns the `Microsoft.Geospatial.MercatorBoundingBox` for this `Microsoft.Geospatial.GeoBoundingBox`. | 
 | `String` | ToString() |  | 
 
+## `GeoBoundingBoxBuilder`
+
+
+Encapsulates logic for building a `Microsoft.Geospatial.GeoBoundingBoxBuilder` instance.
+
+```csharp
+public class Microsoft.Geospatial.GeoBoundingBoxBuilder
+
+```
+
+Properties
+
+| Type | Name | Summary |
+| --- | --- | --- |
+| `Boolean` | IsEmpty | Gets whether or not the box has grown to include anything. | 
+
+Methods
+
+| Type | Name | Summary |
+| --- | --- | --- |
+| `void` | Grow(`LatLon` point) | Creates the box or increases it to encompass the specified point. | 
+| `void` | Grow(`Double` longitude, `Double` latitude) | Creates the box or increases it to encompass the specified point. | 
+| `void` | Grow(`Single` longitude, `Single` latitude) | Creates the box or increases it to encompass the specified point. | 
+| `void` | Grow(`IEnumerable<LatLon>` points) | Creates the box or increases it to encompass the specified point. | 
+| `void` | Grow(`GeoBoundingBox` box) | Creates the box or increases it to encompass the specified point. | 
+| `GeoBoundingBox` | ToGeoBoundingBox() | Gets an immutable box from the builder. | 
+
 ## `IBinarySerializable`
 
 
@@ -311,7 +338,7 @@ Methods
 | `Boolean` | Equals(`Object` obj) | See `System.Object.Equals(System.Object)`. | 
 | `Boolean` | Equals(`TileId` other) | See `System.Object.Equals(System.Object)`. | 
 | `TileId` | GetEast() | Calculates the `Microsoft.Geospatial.TileId` to the East of this one,  wrapping around the earth. | 
-| `Int32` | GetHashCode() | See `System.Object.GetHashCode`. | 
+| `Int32` | GetHashCode() |  | 
 | `TileId` | GetNorth() | Calculates the `Microsoft.Geospatial.TileId` to the North of this one. | 
 | `TileId` | GetParent() | Calculate the id of the tile that is one level of detail up from  this tile.  This method will return `Microsoft.Geospatial.TileId.Null` if the  this tile has no parents. | 
 | `TileId` | GetSouth() | Calculates the `Microsoft.Geospatial.TileId` to the South of this one. | 
@@ -319,8 +346,8 @@ Methods
 | `Boolean` | IsParentOf(`TileId` tileId) | Returns whether or not the specified tile id is an immediate or  distant child of this tile id. | 
 | `Boolean` | IsParentOf(`IEnumerable<TileId>` tileIds) | Returns whether or not the specified tile id is an immediate or  distant child of this tile id. | 
 | `void` | Read(`BinaryReader` reader) |  | 
-| `String` | ToKey() | Gets the tile id as a string tile key. | 
-| `String` | ToString() | See `System.Object.ToString`. | 
+| `String` | ToKey() | Gets the tile id as a string grid quadkey.  This can be passed into `Microsoft.Geospatial.TileId.Parse(System.String)` and `Microsoft.Geospatial.TileId.TryParse(System.String,Microsoft.Geospatial.TileId@)`. | 
+| `String` | ToString() |  | 
 | `Boolean` | TryGetChildren(`TileId[]&` children) | Calculate the four child tile ids of this tile id. | 
 | `Boolean` | TryGetParent(`TileId&` parent) | Try to calculate the id of the tile that is one level of detail up  from this tile. | 
 | `void` | Write(`BinaryWriter` writer) |  | 
@@ -335,7 +362,8 @@ Static Methods
 
 | Type | Name | Summary |
 | --- | --- | --- |
-| `TileId` | FromKey(`String` key) | Initializes a new instance of the `Microsoft.Geospatial.TileId` struct from  a string tile key. | 
+| `TileId` | Parse(`String` key) | Initializes a new instance of the `Microsoft.Geospatial.TileId` struct from a string tile key. | 
+| `Boolean` | TryParse(`String` key, `TileId&` tileId) | Initializes a new instance of the `Microsoft.Geospatial.TileId` struct from a string tile key. | 
 
 ## `TileLevelOfDetail`
 
@@ -344,7 +372,7 @@ Encapsulates the value of a tile level-of-detail.
 
 ```csharp
 public struct Microsoft.Geospatial.TileLevelOfDetail
-    : IBinarySerializable, IComparable<TileLevelOfDetail>
+    : IBinarySerializable, IComparable<TileLevelOfDetail>, IEquatable<TileLevelOfDetail>
 
 ```
 
@@ -359,8 +387,9 @@ Methods
 | Type | Name | Summary |
 | --- | --- | --- |
 | `Int32` | CompareTo(`TileLevelOfDetail` other) |  | 
-| `Boolean` | Equals(`Object` obj) | Overrides `System.Object.Equals(System.Object)`. | 
-| `Int32` | GetHashCode() | Overrides `System.Object.GetHashCode`. | 
+| `Boolean` | Equals(`TileLevelOfDetail` other) | Tests whether this value equals the other. | 
+| `Boolean` | Equals(`Object` obj) | Tests whether this value equals the other. | 
+| `Int32` | GetHashCode() |  | 
 | `void` | Read(`BinaryReader` reader) | Populates this object with a value read in from the provided `System.IO.BinaryReader`. | 
 | `String` | ToString() |  | 
 | `void` | Write(`BinaryWriter` writer) | Writes this level of detail to the provided `System.IO.BinaryWriter`. | 

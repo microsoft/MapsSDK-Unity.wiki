@@ -19,11 +19,12 @@
 
  ---
 
-#### [API Reference - `0.9.2`](API-Reference)
+#### [API Reference - `0.10.0`](API-Reference)
 
 - [Microsoft.Geospatial](Microsoft.Geospatial)
   - [AltitudeReference](Microsoft.Geospatial#altitudereference)
   - [GeoBoundingBox](Microsoft.Geospatial#geoboundingbox)
+  - [GeoBoundingBoxBuilder](Microsoft.Geospatial#geoboundingboxbuilder)
   - [IBinarySerializable](Microsoft.Geospatial#ibinaryserializable)
   - [LatLon](Microsoft.Geospatial#latlon)
   - [LatLonAlt](Microsoft.Geospatial#latlonalt)
@@ -55,6 +56,7 @@
   - [IntersectionType](Microsoft.Maps.Unity#intersectiontype)
   - [IPinnable](Microsoft.Maps.Unity#ipinnable)
   - [LanguageChangedEvent](Microsoft.Maps.Unity#languagechangedevent)
+  - [LatLonAltUnityEvent](Microsoft.Maps.Unity#latlonaltunityevent)
   - [LatLonWrapper](Microsoft.Maps.Unity#latlonwrapper)
   - [MapColliderType](Microsoft.Maps.Unity#mapcollidertype)
   - [MapConstants](Microsoft.Maps.Unity#mapconstants)
@@ -66,9 +68,11 @@
   - [MapImageryStyle](Microsoft.Maps.Unity#mapimagerystyle)
   - [MapImageryType](Microsoft.Maps.Unity#mapimagerytype)
   - [MapInteractionController](Microsoft.Maps.Unity#mapinteractioncontroller)
+  - [MapInteractionHandler](Microsoft.Maps.Unity#mapinteractionhandler)
   - [MapLabel](Microsoft.Maps.Unity#maplabel)
   - [MapLabelLayer](Microsoft.Maps.Unity#maplabellayer)
   - [MapLayer](Microsoft.Maps.Unity#maplayer)
+  - [MapMouseInteractionHandler](Microsoft.Maps.Unity#mapmouseinteractionhandler)
   - [MapPin](Microsoft.Maps.Unity#mappin)
   - [MapPinLayer](Microsoft.Maps.Unity#mappinlayer)
   - [MapRenderer](Microsoft.Maps.Unity#maprenderer)
@@ -84,6 +88,7 @@
   - [MapSession](Microsoft.Maps.Unity#mapsession)
   - [MapShape](Microsoft.Maps.Unity#mapshape)
   - [MapTerrainType](Microsoft.Maps.Unity#mapterraintype)
+  - [MapTouchInteractionHandler](Microsoft.Maps.Unity#maptouchinteractionhandler)
   - [ObservableList<T>](Microsoft.Maps.Unity#observablelistt)
   - [ObservableMapPinList](Microsoft.Maps.Unity#observablemappinlist)
   - [ServiceOptions](Microsoft.Maps.Unity#serviceoptions)

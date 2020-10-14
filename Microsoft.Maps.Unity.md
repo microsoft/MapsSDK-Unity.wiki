@@ -310,6 +310,17 @@ public class Microsoft.Maps.Unity.LanguageChangedEvent
 
 ```
 
+## `LatLonAltUnityEvent`
+
+
+An event that provides a `Microsoft.Geospatial.LatLonAlt`.
+
+```csharp
+public class Microsoft.Maps.Unity.LatLonAltUnityEvent
+    : UnityEvent<LatLonAlt>, ISerializationCallbackReceiver
+
+```
+
 ## `LatLonWrapper`
 
 
@@ -321,12 +332,12 @@ public struct Microsoft.Maps.Unity.LatLonWrapper
 
 ```
 
-Fields
+Properties
 
 | Type | Name | Summary |
 | --- | --- | --- |
-| `Double` | Latitude | Gets the latitude in degrees. | 
-| `Double` | Longitude | Gets the longitude in degrees. | 
+| `Double` | Latitude | The latitude in degrees. | 
+| `Double` | Longitude | The longitude in degrees. | 
 
 Methods
 
@@ -499,7 +510,7 @@ Enum
 ## `MapInteractionController`
 
 
-This component provides a wrapper on top of a `Microsoft.Maps.Unity.MapRenderer` to help with interactions like pan, zoom, and rotate.
+This component provides a wrapper on top of a `Microsoft.Maps.Unity.MapRenderer` to help with interactions like pan, zoom, and rotate.  Provides callbacks for events to track when interactions have began and ended or when specific events occur, like double tap,  tap, or tap and hold. A `Microsoft.Maps.Unity.MapInteractionHandler` implementaiton can invoke these events.
 
 ```csharp
 public class Microsoft.Maps.Unity.MapInteractionController
@@ -507,10 +518,20 @@ public class Microsoft.Maps.Unity.MapInteractionController
 
 ```
 
+Properties
+
+| Type | Name | Summary |
+| --- | --- | --- |
+| `LatLonAltUnityEvent` | OnDoubleTap | An event fired when a double tap occurs. Provides the location where the interaction takes place. | 
+| `UnityEvent` | OnInteractionEnded | An event fired when an interaction ends that manipulated the map, e.g. panning the map. | 
+| `UnityEvent` | OnInteractionStarted | An event fired when an interaction begins that manipulates the map, e.g. panning the map. | 
+| `LatLonAltUnityEvent` | OnTapAndHold | An event fired when a tap and hold occurs. Provides the location where the interaction takes place. | 
+
 Methods
 
 | Type | Name | Summary |
 | --- | --- | --- |
+| `void` | DoubleTapZoom(`LatLonAlt` targetLatLonAlt, `Single` zoomLevelOffset) | Performs a double tap zoom and invokes the `Microsoft.Maps.Unity.MapInteractionController.OnDoubleTap` event. | 
 | `void` | Pan(`Vector2` direction, `Boolean` orientWithMap) | Pans the map in the specified direction. | 
 | `void` | Pan(`Ray` ray, `MercatorCoordinate&` targetMercatorCoordinate, `Double` targetAltitudeInMeters) | Pans the map in the specified direction. | 
 | `void` | PanAndZoom(`Ray` ray, `MercatorCoordinate&` targetMercatorCoordinate, `Double` targetAltitudeInMeters, `Single` zoomLevelSpeed) | Given a ray, target coordinate, and zoom level delta, adjust the map's center and zoom level so that at the new zoom level, the  target coordinate aligns with the ray. | 
@@ -521,6 +542,32 @@ Methods
 | `void` | RotateMap(`Boolean` isClockwise) | Begins a rotation that animates the map by 45 degrees. | 
 | `void` | Zoom(`Single` zoomLevelSpeed) | Adjusts the map's zoom level by the specified magnitude per second. | 
 | `void` | Zoom(`Single` zoomLevelSpeed, `Ray` ray) | Adjusts the map's zoom level by the specified magnitude per second. | 
+
+## `MapInteractionHandler`
+
+
+The base class used for managing interactions with the `Microsoft.Maps.Unity.MapInteractionHandler.MapRenderer`. Implementions can handle a specific  type of input, e.g. mouse-based input or touch-based input.
+
+```csharp
+public abstract class Microsoft.Maps.Unity.MapInteractionHandler
+    : MonoBehaviour
+
+```
+
+Properties
+
+| Type | Name | Summary |
+| --- | --- | --- |
+| `Camera` | Camera | The `Microsoft.Maps.Unity.MapInteractionHandler.Camera` associated with the interactions. Defaults to `UnityEngine.Camera.main`. | 
+| `Single` | DpiScale | The DPI scale used to normalize interaction magnitudes. | 
+| `MapInteractionController` | MapInteractionController | The `Microsoft.Maps.Unity.MapInteractionHandler.MapInteractionController` used to perform the operations for translating and zooming the map. | 
+| `MapRenderer` | MapRenderer | The associated `Microsoft.Maps.Unity.MapInteractionHandler.MapRenderer` that interactions are applied to. | 
+
+Static Fields
+
+| Type | Name | Summary |
+| --- | --- | --- |
+| `Single` | TapAndHoldThresholdInSeconds | The duration in seconds after which a tap and hold event should be fired. | 
 
 ## `MapLabel`
 
@@ -533,14 +580,14 @@ public class Microsoft.Maps.Unity.MapLabel
 
 ```
 
-Fields
+Properties
 
 | Type | Name | Summary |
 | --- | --- | --- |
 | `Boolean` | IsLayerSynchronized | If true, synchronizes this `UnityEngine.GameObject`'s and it's childrens' layers to the same value as the  associated `Microsoft.Maps.Unity.MapRendererBase`'s layer. | 
 | `AnimationCurve` | ScaleCurve | The scale of the `Microsoft.Maps.Unity.MapLabel` relative to the map's zoom level. | 
-| `Style` | Style | Gets or sets the recommended styling information for this label. | 
-| `String` | Text | Gets or sets the text of the label. | 
+| `Style` | Style | The recommended styling information for this label. | 
+| `String` | Text | The text of the label. | 
 
 ## `MapLabelLayer`
 
@@ -576,6 +623,17 @@ Properties
 | --- | --- | --- |
 | `String` | LayerName | The name of the `Microsoft.Maps.Unity.MapLayer`. | 
 | `MapRenderer` | MapRenderer | The `Microsoft.Maps.Unity.MapLayer.MapRenderer` that this layer has been attached to. | 
+
+## `MapMouseInteractionHandler`
+
+
+Handles mouse and scroll wheel based interactions for pan, zoom, double tap zoom, and tap-and-hold.
+
+```csharp
+public class Microsoft.Maps.Unity.MapMouseInteractionHandler
+    : MapInteractionHandler
+
+```
 
 ## `MapPin`
 
@@ -644,7 +702,7 @@ Manages streaming and rendering of map data.
 
 ```csharp
 public class Microsoft.Maps.Unity.MapRenderer
-    : MapRendererBase
+    : MapRendererBase, IDisposable
 
 ```
 
@@ -676,31 +734,30 @@ Base class to manage streaming and rendering of map data.
 
 ```csharp
 public abstract class Microsoft.Maps.Unity.MapRendererBase
-    : MonoBehaviour
+    : MonoBehaviour, IDisposable
 
 ```
-
-Fields
-
-| Type | Name | Summary |
-| --- | --- | --- |
-| `Vector2` | LocalMapDimension | The width and length of the map object in its local coordinate system before any transforms are applied. | 
-| `Single` | LocalMapRadius | The radius of the map object in its local coordinate system before any transforms are applied. | 
 
 Properties
 
 | Type | Name | Summary |
 | --- | --- | --- |
 | `GeoBoundingBox` | Bounds | The bounds of the current map view in `Microsoft.Geospatial.LatLon` coordinates. | 
+| `Boolean` | CastShadows | True if the map should cast shadows. | 
 | `LatLon` | Center | Center of the map. | 
+| `Material` | ClippingVolumeMaterial | This is the base `UnityEngine.Material` used to render the side walls of the mao. Variants of this  `UnityEngine.Material` are generated with different sets of keywords to properly handle rendering different terrain types.  External modifications made to the specified `UnityEngine.Material`'s properties, e.g. changing a color value, will  be copied each frame to these variants.  <br /><br />  If null is set, the default terrain `UnityEngine.Material` will be used. | 
 | `String` | Copyright | The copyrights and attribution text, which may change based on the current map view.  This string must be displayed near the associated `Microsoft.Maps.Unity.MapRendererBase`. | 
 | `Single` | DetailOffset | Increases or decreases the detail of the map. Lower values are less detailed. Higher values are more detailed. Default is 0. | 
 | `Double` | ElevationBaseline | The altitude in WGS84 meters in which the map's terrain surface has been negatively offset. | 
 | `Single` | ElevationScale | The scale to apply to the vertical dimension of the map. This can be used to exaggerate the terrain's elevation.  Pinned object positions and other primitives that depend on true elevation values should take this scale into account. | 
 | `ElevationTileLayerList` | ElevationTileLayers | The collection of active `Microsoft.Maps.Unity.ElevationTileLayer`s. | 
+| `Boolean` | EnableMrtkMaterialIntegration | True if the terrain material should enable MRTK-related features like hover light. | 
+| `Boolean` | IsClippingVolumeWallEnabled | True if the clipping volume wall should be rendered. | 
 | `Boolean` | IsLoaded | True if the `Microsoft.Maps.Unity.MapRendererBase` has loaded all data for the current view. | 
 | `Single` | LocalMapBaseHeight | The height of the map object in its local coordinate system before any transforms are applied. | 
+| `Vector2` | LocalMapDimension | The width and length of the map object in its local coordinate system before any transforms are applied. | 
 | `Single` | LocalMapHeight | The height of the map's bounds. Changes based on map content. | 
+| `Single` | LocalMapRadius | The radius of the map object in its local coordinate system before any transforms are applied. | 
 | `Single` | MapBaseHeight | The height of the map with global scale applied, i.e. `Microsoft.Maps.Unity.MapRendererBase.LocalMapBaseHeight` * transform.lossyScale.y. | 
 | `Vector2` | MapDimension | The width and length of the map object with global scale applied. | 
 | `Color` | MapEdgeColor | The color of the map edge. | 
@@ -712,6 +769,8 @@ Properties
 | `MercatorBoundingBox` | MercatorBoundingBox | The bounding box of the map in Mercator space. | 
 | `MercatorBoundingCircle` | MercatorBoundingCircle | The bounding circle of the map in Mercator space.  Only applicable when `Microsoft.Maps.Unity.MapRendererBase.MapShape` is `Microsoft.Maps.Unity.MapShape.Cylinder`. | 
 | `Single` | MinimumZoomLevel | The minimum zoom level to enforce on the map. 1.0 is the smallest possible zoom level value, and 20.0 is the largest. | 
+| `Boolean` | ReceiveShadows | True if the map should receive shadows. | 
+| `Material` | TerrainMaterial | This is the base `UnityEngine.Material` used to render the terrain. Variants of this `UnityEngine.Material`  are generated with different sets of keywords to properly handle rendering different terrain types. External  modifications made to the specified `UnityEngine.Material`'s properties, e.g. changing a color value, will  be copied each frame to these variants.  <br /><br />  If null is set, the default terrain `UnityEngine.Material` will be used. | 
 | `TextureTileLayerList` | TextureTileLayers | The collection of active `Microsoft.Maps.Unity.TextureTileLayer`s.  Only the first `Microsoft.Maps.Unity.MapRendererBase.MaxTextureTileLayerCount` entries will be used. | 
 | `Single` | ZoomLevel | Zoom level. Lower values are more zoomed out. Higher values are more zoomed in. | 
 
@@ -727,6 +786,7 @@ Methods
 | Type | Name | Summary |
 | --- | --- | --- |
 | `void` | DisableMaterialKeyword(`String` keyword) | Disables the specified keyword on the active terrain and clipping volume materials. | 
+| `void` | Dispose() |  | 
 | `void` | EnableMaterialKeyword(`String` keyword) | Enables the specified keyword on the active terrain and clipping volume materials. | 
 | `Boolean` | Raycast(`Ray` ray, `MapRendererRaycastHit&` hitInfo) | Casts a ray against the map and returns detailed information about the hitpoint. | 
 | `Boolean` | Raycast(`Ray` ray, `MapRendererRaycastHit&` hitInfo, `Single` maxDistance) | Casts a ray against the map and returns detailed information about the hitpoint. | 
@@ -998,6 +1058,17 @@ Enum
 | `0` | Default | The map terrain consists of either elevation data or high resolution 3D models. | 
 | `1` | Elevated | The map terrain consists only of elevation data. No high resolution 3D models are used. | 
 | `2` | Flat | Both elevation and high resolution 3D models are disabled. The map will be flat. | 
+
+## `MapTouchInteractionHandler`
+
+
+Handles touch-screen based interactions like pan, pinch to zoom, double tap zoom, and tap-and-hold.
+
+```csharp
+public class Microsoft.Maps.Unity.MapTouchInteractionHandler
+    : MapInteractionHandler
+
+```
 
 ## `ObservableList<T>`
 
