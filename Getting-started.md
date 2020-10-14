@@ -35,15 +35,11 @@ See the [Sample Project](https://github.com/Microsoft/MapsSDK-Unity/wiki/Sample-
 
 ### Option 2: Start from scratch
 
-In some cases, like integrating the SDK into an existing Unity project, it is preferred to install the SDK directly rather than starting from the pre-configured sample project.
+The SDK can also be added to an existing Unity project. This requires modifying Unity's package manifest to include a reference to the SDK package.
 
-The steps below describe how to configure the Unity Package Manager in order to install the SDK.
+1. Locate the Unity project's folder. In the `Packages` directory, open `manifest.json`.
 
-1. First, create a Unity project or open an existing project.
-
-2. Navigate to the project's folder and open `Packages/manifest.json`.
-
-   Append the `scopedRegistries` section below:
+   Append the `scopedRegistries` section below and modify the `dependencies` as follows:
 
     ``` json
     {
@@ -57,20 +53,12 @@ The steps below describe how to configure the Unity Package Manager in order to 
         }
       ],
       "dependencies": {
+        "com.microsoft.maps.unity": "0.10.0",
         "existing dependencies"
       }
     ```
 
-3. In the Unity editor, go to `Window -> Package Manager` and configure as follows...
-    * Ensure `All Packages` option is selected.
-    * Open the `Advanced` menu and enable `Show Preview Packages`.
-    * Finally, click the `Refresh` button at the bottom of the package list.
-
-    The `Maps SDK for Unity` option should now be shown in the list of packages. 
-
-    ![](Content/GettingStarted-PackageManager.png)
-
-4. `Install` the Maps SDK package to complete the setup.
+2. Open the Unity editor for the corresponding project. A dialog should appear indicating that the new package reference is imported.
 
 ## 4. Create a map
 
