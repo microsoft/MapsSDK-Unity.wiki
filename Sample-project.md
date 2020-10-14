@@ -8,9 +8,18 @@ The sample project is included in the [repo](https://github.com/Microsoft/MapsSD
 
 * The sample project uses Unity **2019.4**.
 * The API compatibility level is set to **.NET Standard 2.0**.
-* The stereo rendering mode is set to **Single Pass Instanced** on supported platforms.
+* For mixed-reality devices, the stereo rendering mode is set to **Single Pass Instanced** on supported platforms.
 
 ## Example scenes
+
+### 2DMapExample.unity
+
+| <img src="Content/Symbolic-2DMapExample.png" width=300> | <img src="Content/Aerial-2DMapExample.png" width=300>  |
+|---|---|
+
+This scene demonstrates a basic use case of a flat interactable map. This scene is not intended for mixed-reality devices, but rather 2D screens, e.g. desktops, laptops, and phones. 
+
+The map is pannable and zoomable via mouse or touch interactions. The search bar can be used to find cities and addresses. The style can be changed as well to show a symbolic imagery or aerial imagery. A traffic visualization layer can be toggled on and off.
 
 ### CityTourExample.unity
 
