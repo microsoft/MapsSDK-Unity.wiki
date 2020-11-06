@@ -18,7 +18,7 @@ This approach is good if you just have a few unique objects that need to be pinn
 
 This approach is better suited for large data sets where clustering may be required: 
 
-- Add a `MapPinLayer` component to the MapRenderer's GameObject. If clustering is enabled, check this setting on the layer and attach a prefab that has a ClusterMapPin component.
+- Add a `MapPinLayer` component to the MapRenderer's GameObject.
 
     ![Map Pin Layer](Content/MapPinLayerWithClustering.png)
 
@@ -36,7 +36,7 @@ This approach is better suited for large data sets where clustering may be requi
 
 ### Clustering
 
-An advantage of the MapPinLayer is that it supports clustering. This uses a special type of component, a ClusterMapPin. When MapPins are clustered, the ClusterMapPin is shown in the place of the various MapPins that associate to it.
+An advantage of the MapPinLayer is that it supports clustering. This requires the use of a special type of component, a ClusterMapPin. When MapPins are clustered, the ClusterMapPin is shown in the place of the various MapPins that associate to it.
 
 To enable the clustering functionality, a ClusterMapPin prefab must be specified on the MapPinLayer.
 
