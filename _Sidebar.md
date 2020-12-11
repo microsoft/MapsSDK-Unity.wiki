@@ -19,7 +19,7 @@
 
  ---
 
-#### [API Reference - `0.10.0`](API-Reference)
+#### [API Reference - `0.10.1`](API-Reference)
 
 - [Microsoft.Geospatial](Microsoft.Geospatial)
   - [AltitudeReference](Microsoft.Geospatial#altitudereference)
@@ -32,6 +32,7 @@
   - [MercatorBoundingCircle](Microsoft.Geospatial#mercatorboundingcircle)
   - [MercatorCoordinate](Microsoft.Geospatial#mercatorcoordinate)
   - [MercatorScale](Microsoft.Geospatial#mercatorscale)
+  - [TileBorders](Microsoft.Geospatial#tileborders)
   - [TileId](Microsoft.Geospatial#tileid)
   - [TileLevelOfDetail](Microsoft.Geospatial#tilelevelofdetail)
   - [TileOperations](Microsoft.Geospatial#tileoperations)

@@ -210,7 +210,7 @@ Properties
 | Type | Name | Summary |
 | --- | --- | --- |
 | `IList<String>` | Subdomains | A list of subdomains that can be formatted into the URL. | 
-| `String` | UrlFormatString | The UriFormat property accepts the following case-insensitive replacement strings:  {x}, {y}, {zoomLevel}, and {quadKey}. For more info about these replacement strings,  see Bing Maps Tile System. https://docs.microsoft.com/en-us/bingmaps/articles/bing-maps-tile-system | 
+| `String` | UrlFormatString | The UriFormat property accepts the following case-insensitive replacement strings:  {x}, {y}, {zoomlevel}/{zoom}/{z}, {quadkey}, and {subdomain}. | 
 
 Methods
 
@@ -533,15 +533,15 @@ Methods
 | --- | --- | --- |
 | `void` | DoubleTapZoom(`LatLonAlt` targetLatLonAlt, `Single` zoomLevelOffset) | Performs a double tap zoom and invokes the `Microsoft.Maps.Unity.MapInteractionController.OnDoubleTap` event. | 
 | `void` | Pan(`Vector2` direction, `Boolean` orientWithMap) | Pans the map in the specified direction. | 
-| `void` | Pan(`Ray` ray, `MercatorCoordinate&` targetMercatorCoordinate, `Double` targetAltitudeInMeters) | Pans the map in the specified direction. | 
-| `void` | PanAndZoom(`Ray` ray, `MercatorCoordinate&` targetMercatorCoordinate, `Double` targetAltitudeInMeters, `Single` zoomLevelSpeed) | Given a ray, target coordinate, and zoom level delta, adjust the map's center and zoom level so that at the new zoom level, the  target coordinate aligns with the ray. | 
+| `void` | Pan(`Ray` ray, `MercatorCoordinate&` targetMercatorCoordinate, `Double` targetAltitudeInMeters, `Boolean` requireRayHitForZoom = False) | Pans the map in the specified direction. | 
+| `void` | PanAndZoom(`Ray` ray, `MercatorCoordinate&` targetMercatorCoordinate, `Double` targetAltitudeInMeters, `Single` zoomLevelSpeed, `Boolean` requireRayHitForZoom = False) | Given a ray, target coordinate, and zoom level delta, adjust the map's center and zoom level so that at the new zoom level, the  target coordinate aligns with the ray. | 
 | `void` | PanEast() | Pans the map east. | 
 | `void` | PanNorth() | Pans the map north. | 
 | `void` | PanSouth() | Pans the map south. | 
 | `void` | PanWest() | Pans the map west. | 
 | `void` | RotateMap(`Boolean` isClockwise) | Begins a rotation that animates the map by 45 degrees. | 
 | `void` | Zoom(`Single` zoomLevelSpeed) | Adjusts the map's zoom level by the specified magnitude per second. | 
-| `void` | Zoom(`Single` zoomLevelSpeed, `Ray` ray) | Adjusts the map's zoom level by the specified magnitude per second. | 
+| `void` | Zoom(`Single` zoomLevelSpeed, `Ray` ray, `Boolean` requireRayHitForZoom = False) | Adjusts the map's zoom level by the specified magnitude per second. | 
 
 ## `MapInteractionHandler`
 
@@ -785,6 +785,7 @@ Methods
 
 | Type | Name | Summary |
 | --- | --- | --- |
+| `void` | ApplyClippingVolumePropertiesToMaterial(`Material` material) | For external objects that want to match the clipping bounds of the map,  this method will apply all necessary values and keywords to a specified  material so that it would be able to mimic the clipping behavior. | 
 | `void` | DisableMaterialKeyword(`String` keyword) | Disables the specified keyword on the active terrain and clipping volume materials. | 
 | `void` | Dispose() |  | 
 | `void` | EnableMaterialKeyword(`String` keyword) | Enables the specified keyword on the active terrain and clipping volume materials. | 
@@ -879,8 +880,8 @@ Static Methods
 
 | Type | Name | Summary |
 | --- | --- | --- |
-| `Double` | ComputeUnityToMapScaleRatio(this `MapRenderer` mapRenderer) | Computes approximate scale of the map relative to Unity's world space, i.e. the number of real-world meters in the map  per a single unit in Unity's world space. Uses the MapRenderer's center as the reference location. | 
-| `Double` | ComputeUnityToMapScaleRatio(this `MapRenderer` mapRenderer, `LatLon` referenceLocation) | Computes approximate scale of the map relative to Unity's world space, i.e. the number of real-world meters in the map  per a single unit in Unity's world space. Uses the MapRenderer's center as the reference location. | 
+| `Double` | ComputeUnityToMapScaleRatio(this `MapRenderer` mapRenderer) | Computes approximate scale of the map relative to Unity's world space, i.e. the number of real-world meters in the map  per a single unit in Unity's world space. Uses the `Microsoft.Maps.Unity.MapRenderer`'s center as the reference location. | 
+| `Double` | ComputeUnityToMapScaleRatio(this `MapRenderer` mapRenderer, `LatLon` referenceLocation) | Computes approximate scale of the map relative to Unity's world space, i.e. the number of real-world meters in the map  per a single unit in Unity's world space. Uses the `Microsoft.Maps.Unity.MapRenderer`'s center as the reference location. | 
 
 ## `MapScene`
 

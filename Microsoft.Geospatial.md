@@ -314,6 +314,27 @@ Static Methods
 | `Double` | AtMercatorCoordinate(`MercatorCoordinate` mercatorCoordinate) | Calculates the Mercator scaling factor at the specified `Microsoft.Geospatial.MercatorCoordinate`. | 
 | `Double` | AtMercatorLatitude(`Double` y) | Calculates the Mercator scaling factor at the specified latitude in Mercator space. | 
 
+## `TileBorders`
+
+
+Flags enumeration identifying the borders of a tile.
+
+```csharp
+public enum Microsoft.Geospatial.TileBorders
+    : Enum, IComparable, IFormattable, IConvertible
+
+```
+
+Enum
+
+| Value | Name | Summary |
+| --- | --- | --- |
+| `0` | None | No borders | 
+| `1` | East | Eastern (right) border | 
+| `2` | West | Western (left) border | 
+| `4` | North | Northern (top) border | 
+| `8` | South | Southern (bottom) border | 
+
 ## `TileId`
 
 
@@ -432,6 +453,9 @@ Static Methods
 | `LatLon` | CalculateLatLongAtPixel(this `TileId` tileId, `Int32` xPixel, `Int32` yPixel, `Int32` pixelWidth, `Int32` pixelHeight) | Calculates the Latitude and Longitude at a given coordinate in pixel space.  Pixel origin 0,0 is at the bottom left, proceeding up and to the right. | 
 | `TileLevelOfDetail` | CalculateLevelOfDetail(this `TileId` tileId) | Calculates the TileLevelOfDetail for the TileId. | 
 | `IEnumerable<TileId>` | CalculateOverlappingTiles(`IList<LatLon>` ring, `TileLevelOfDetail` levelOfDetail) | Returns a list of tiles that overlap the specified ring. | 
+| `void` | CalculateSidePlanes(this `TileId` tileId, `#=zNl7i9dEDQcR$XBuuW1la0EJ20AJVwTuW$UJ8giI=&` west, `#=zNl7i9dEDQcR$XBuuW1la0EJ20AJVwTuW$UJ8giI=&` east, `#=zNl7i9dEDQcR$XBuuW1la0EJ20AJVwTuW$UJ8giI=&` south, `#=zNl7i9dEDQcR$XBuuW1la0EJ20AJVwTuW$UJ8giI=&` north) | Gets the planes that run along the four sides of this tile id. | 
+| `TileBorders` | CalculateTileBorders(this `TileId` tileId, `LatLon` point) | Given a point, calculates if the point falls on a tile border or not.  If the point is on a corner, then the point will fall into two sides. | 
+| `TileBorders` | CalculateTileBorders(this `GeoBoundingBox` tileBoundingBox, `LatLon` point) | Given a point, calculates if the point falls on a tile border or not.  If the point is on a corner, then the point will fall into two sides. | 
 | `TileId` | GetChild(this `TileId` tileId, `TileQuadrant` quadrant) | Gets a specific child of this TileId | 
 | `IReadOnlyList<TileId>` | GetChildenAtLevelOfDetail(this `TileId` tileId, `TileLevelOfDetail` levelOfDetail) | Gets a list of TileId's from a ancestor tile at the desired child level | 
 | `void` | GetChildren(this `TileId` tileId, `TileId[]` output) | Fills out the specified array with the immediate children of this tile. | 
