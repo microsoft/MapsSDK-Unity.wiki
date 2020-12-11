@@ -58,7 +58,7 @@ The SDK can also be added to an existing Unity project. This requires modifying 
       }
     ```
 
-2. Open the Unity editor for the corresponding project. A dialog should appear indicating that the new package reference is imported.
+2. Open the Unity editor for the corresponding project. A dialog should appear showing the progress of importing the new package.
 
 ## 4. Create a map
 
