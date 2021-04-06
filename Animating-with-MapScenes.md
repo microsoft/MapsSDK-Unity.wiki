@@ -5,13 +5,13 @@ The MapRenderer's SetMapScene API automatically handles animation of the map vie
 The SetMapScene API returns a yieldable object that can be used within a co-routine to wait until the animation has completed.
 
 ```csharp
-    private IEnumerator AnimateThroughScenes()
+private IEnumerator AnimateThroughScenes()
+{
+    foreach (var scene in MapScenes)
     {
-            foreach (var scene in MapScenes)
-            {
-                yield return _map.SetMapScene(scene);
-            }
+        yield return _map.SetMapScene(scene);
     }
+}
 ```
 
 A similar approach is used in the [CityTour scene](Sample-project#CityTourExample.unity) of the sample project.
