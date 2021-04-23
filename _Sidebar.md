@@ -19,7 +19,7 @@
 
  ---
 
-#### [API Reference - `0.10.1`](API-Reference)
+#### [API Reference - `0.10.2`](API-Reference)
 
 - [Microsoft.Geospatial](Microsoft.Geospatial)
   - [AltitudeReference](Microsoft.Geospatial#altitudereference)
@@ -38,11 +38,16 @@
   - [TileOperations](Microsoft.Geospatial#tileoperations)
   - [TilePosition](Microsoft.Geospatial#tileposition)
   - [TileQuadrant](Microsoft.Geospatial#tilequadrant)
+  - [Wgs84Datum](Microsoft.Geospatial#wgs84datum)
 - [Microsoft.Geospatial.VectorMath](Microsoft.Geospatial.VectorMath)
   - [Constants](Microsoft.Geospatial.VectorMath#constants)
+  - [Plane3D](Microsoft.Geospatial.VectorMath#plane3d)
+  - [Ray3D](Microsoft.Geospatial.VectorMath#ray3d)
+  - [Vector3D](Microsoft.Geospatial.VectorMath#vector3d)
 - [Microsoft.Maps.Unity](Microsoft.Maps.Unity)
   - [ClippingVolumeDistanceTextureResolution](Microsoft.Maps.Unity#clippingvolumedistancetextureresolution)
   - [ClusterMapPin](Microsoft.Maps.Unity#clustermappin)
+  - [CoordinateClamping](Microsoft.Maps.Unity#coordinateclamping)
   - [DefaultElevationTileLayer](Microsoft.Maps.Unity#defaultelevationtilelayer)
   - [DefaultTextureTileLayer](Microsoft.Maps.Unity#defaulttexturetilelayer)
   - [DefaultTrafficTextureTileLayer](Microsoft.Maps.Unity#defaulttraffictexturetilelayer)
@@ -58,6 +63,7 @@
   - [IPinnable](Microsoft.Maps.Unity#ipinnable)
   - [LanguageChangedEvent](Microsoft.Maps.Unity#languagechangedevent)
   - [LatLonAltUnityEvent](Microsoft.Maps.Unity#latlonaltunityevent)
+  - [LatLonUnityEvent](Microsoft.Maps.Unity#latlonunityevent)
   - [LatLonWrapper](Microsoft.Maps.Unity#latlonwrapper)
   - [MapColliderType](Microsoft.Maps.Unity#mapcollidertype)
   - [MapConstants](Microsoft.Maps.Unity#mapconstants)

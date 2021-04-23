@@ -199,19 +199,21 @@ Properties
 | --- | --- | --- |
 | `MercatorCoordinate` | BottomLeft | The bottom left coordinate of the bounding box. | 
 | `MercatorCoordinate` | Center | The center of the box. | 
+| `Double` | Height | The height of the bounding box in Mercator space. | 
 | `MercatorCoordinate` | TopRight | The top right coordinate of the bounding box. | 
+| `Double` | Width | The width of the bounding box in Mercator space. | 
 
 Methods
 
 | Type | Name | Summary |
 | --- | --- | --- |
-| `Boolean` | Contains(`MercatorBoundingBox` other) | Returns true if the specified `Microsoft.Geospatial.MercatorBoundingBox` is completely contained within this box. | 
+| `Boolean` | Contains(`MercatorBoundingBox&` other) | Returns true if the specified `Microsoft.Geospatial.MercatorBoundingBox` is completely contained within this box. | 
 | `Boolean` | Equals(`MercatorBoundingBox` other) |  | 
 | `Boolean` | Equals(`Object` obj) |  | 
 | `Int32` | GetHashCode() |  | 
 | `Boolean` | Intersects(`LatLon` latLon) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the `Microsoft.Geospatial.MercatorBoundingBox`. | 
-| `Boolean` | Intersects(`MercatorCoordinate` other) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the `Microsoft.Geospatial.MercatorBoundingBox`. | 
-| `Boolean` | Intersects(`MercatorBoundingBox` other) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the `Microsoft.Geospatial.MercatorBoundingBox`. | 
+| `Boolean` | Intersects(`MercatorCoordinate&` other) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the `Microsoft.Geospatial.MercatorBoundingBox`. | 
+| `Boolean` | Intersects(`MercatorBoundingBox&` other) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the `Microsoft.Geospatial.MercatorBoundingBox`. | 
 | `GeoBoundingBox` | ToGeoBoundingBox() | Converts this MercatorBoundingBox to a lat-lon Box. | 
 | `String` | ToString() |  | 
 
@@ -237,13 +239,13 @@ Methods
 
 | Type | Name | Summary |
 | --- | --- | --- |
-| `Boolean` | Contains(`MercatorBoundingBox` mercatorBoundingBox) | Returns true if the `Microsoft.Geospatial.MercatorBoundingBox` is completely contained within this `Microsoft.Geospatial.MercatorBoundingCircle`. | 
+| `Boolean` | Contains(`MercatorBoundingBox&` mercatorBoundingBox) | Returns true if the `Microsoft.Geospatial.MercatorBoundingBox` is completely contained within this `Microsoft.Geospatial.MercatorBoundingCircle`. | 
 | `Boolean` | Equals(`MercatorBoundingCircle` other) |  | 
 | `Boolean` | Equals(`Object` obj) |  | 
 | `Int32` | GetHashCode() |  | 
 | `Boolean` | Intersects(`LatLon` latLon) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the circle. Handles anti-meridian wrapping. | 
-| `Boolean` | Intersects(`MercatorCoordinate` mercatorCoordinate) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the circle. Handles anti-meridian wrapping. | 
-| `Boolean` | Intersects(`MercatorBoundingBox` mercatorBoundingBox) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the circle. Handles anti-meridian wrapping. | 
+| `Boolean` | Intersects(`MercatorCoordinate&` mercatorCoordinate) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the circle. Handles anti-meridian wrapping. | 
+| `Boolean` | Intersects(`MercatorBoundingBox&` mercatorBoundingBox) | Returns true if the `Microsoft.Geospatial.LatLon` intersects the circle. Handles anti-meridian wrapping. | 
 | `String` | ToString() |  | 
 
 ## `MercatorCoordinate`
@@ -289,8 +291,8 @@ Static Methods
 
 | Type | Name | Summary |
 | --- | --- | --- |
-| `Double` | Distance(`MercatorCoordinate` first, `MercatorCoordinate` second) | The squared distance in Mercator space between the specified coordinates. Does not take into account longitude wrapping. | 
-| `Double` | DistanceSq(`MercatorCoordinate` first, `MercatorCoordinate` second) | The distance in Mercator space between the specified coordinates. Does not take into account longitude wrapping. | 
+| `Double` | Distance(`MercatorCoordinate&` first, `MercatorCoordinate&` second) | The squared distance in Mercator space between the specified coordinates. Does not take into account longitude wrapping. | 
+| `Double` | DistanceSq(`MercatorCoordinate&` first, `MercatorCoordinate&` second) | The distance in Mercator space between the specified coordinates. Does not take into account longitude wrapping. | 
 | `Double` | MercatorToWgs84LatitudeInRadians(`Double` mercatorLatitude) | Converts from Mercator unit latitude value (-0.5...0.5) to WGS 84 latitudes in radians (-PI/2...PI/2). | 
 | `Double` | WrapLongitude(`Double` x) | Wraps a longitudinal value in Mercator space to the -0.5 to 0.5 range. | 
 
@@ -311,7 +313,7 @@ Static Methods
 | `Double` | AtLatitudeInDegrees(`Double` latitudeInDegrees) | Calculates the Mercator scaling factor at the specified latitude in degrees. | 
 | `Double` | AtLatitudeInRadians(`Double` latitudeInRadians) | Calculates the Mercator scaling factor at the specified latitude in radians. | 
 | `Double` | AtLatLon(`LatLon` latLon) | Calculates the Mercator scaling factor at the specified `Microsoft.Geospatial.LatLon`. | 
-| `Double` | AtMercatorCoordinate(`MercatorCoordinate` mercatorCoordinate) | Calculates the Mercator scaling factor at the specified `Microsoft.Geospatial.MercatorCoordinate`. | 
+| `Double` | AtMercatorCoordinate(`MercatorCoordinate&` mercatorCoordinate) | Calculates the Mercator scaling factor at the specified `Microsoft.Geospatial.MercatorCoordinate`. | 
 | `Double` | AtMercatorLatitude(`Double` y) | Calculates the Mercator scaling factor at the specified latitude in Mercator space. | 
 
 ## `TileBorders`
@@ -453,25 +455,26 @@ Static Methods
 | `LatLon` | CalculateLatLongAtPixel(this `TileId` tileId, `Int32` xPixel, `Int32` yPixel, `Int32` pixelWidth, `Int32` pixelHeight) | Calculates the Latitude and Longitude at a given coordinate in pixel space.  Pixel origin 0,0 is at the bottom left, proceeding up and to the right. | 
 | `TileLevelOfDetail` | CalculateLevelOfDetail(this `TileId` tileId) | Calculates the TileLevelOfDetail for the TileId. | 
 | `IEnumerable<TileId>` | CalculateOverlappingTiles(`IList<LatLon>` ring, `TileLevelOfDetail` levelOfDetail) | Returns a list of tiles that overlap the specified ring. | 
-| `void` | CalculateSidePlanes(this `TileId` tileId, `#=zNl7i9dEDQcR$XBuuW1la0EJ20AJVwTuW$UJ8giI=&` west, `#=zNl7i9dEDQcR$XBuuW1la0EJ20AJVwTuW$UJ8giI=&` east, `#=zNl7i9dEDQcR$XBuuW1la0EJ20AJVwTuW$UJ8giI=&` south, `#=zNl7i9dEDQcR$XBuuW1la0EJ20AJVwTuW$UJ8giI=&` north) | Gets the planes that run along the four sides of this tile id. | 
+| `void` | CalculateSidePlanes(this `TileId` tileId, `Plane3D&` west, `Plane3D&` east, `Plane3D&` south, `Plane3D&` north) | Gets the planes that run along the four sides of this tile id. | 
 | `TileBorders` | CalculateTileBorders(this `TileId` tileId, `LatLon` point) | Given a point, calculates if the point falls on a tile border or not.  If the point is on a corner, then the point will fall into two sides. | 
 | `TileBorders` | CalculateTileBorders(this `GeoBoundingBox` tileBoundingBox, `LatLon` point) | Given a point, calculates if the point falls on a tile border or not.  If the point is on a corner, then the point will fall into two sides. | 
 | `TileId` | GetChild(this `TileId` tileId, `TileQuadrant` quadrant) | Gets a specific child of this TileId | 
-| `IReadOnlyList<TileId>` | GetChildenAtLevelOfDetail(this `TileId` tileId, `TileLevelOfDetail` levelOfDetail) | Gets a list of TileId's from a ancestor tile at the desired child level | 
 | `void` | GetChildren(this `TileId` tileId, `TileId[]` output) | Fills out the specified array with the immediate children of this tile. | 
+| `IReadOnlyList<TileId>` | GetChildrenAtLevelOfDetail(this `TileId` tileId, `TileLevelOfDetail` levelOfDetail) | Gets a list of `Microsoft.Geospatial.TileId` values from an ancestor tile at the desired level of detail. | 
 | `void` | GetChildrenTileIds(this `TilePosition` tilePosition, `TileId[]` output) | Fills out the specified array with the immediate children as TileIds. | 
-| `IEnumerable<TileId>` | GetCoveredTileIds(`MercatorBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TileIds that cover the specified MercatorBoundingBox at the given level of detail. The enumeration  starts in the upper left tile and ends at the lower right tile. | 
+| `IEnumerable<TileId>` | GetCoveredTileIds(`MercatorBoundingBox&` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TileIds that cover the specified MercatorBoundingBox at the given level of detail. The enumeration  starts in the upper left tile and ends at the lower right tile. | 
 | `IEnumerable<TileId>` | GetCoveredTileIds(`GeoBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TileIds that cover the specified MercatorBoundingBox at the given level of detail. The enumeration  starts in the upper left tile and ends at the lower right tile. | 
-| `IEnumerable<TilePosition>` | GetCoveredTilePositions(`MercatorBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TilePositions that cover the specified MercatorBoundingBox at the given level of detail. The  enumeration starts in the upper left tile and ends at the lower right tile. | 
+| `IEnumerable<TilePosition>` | GetCoveredTilePositions(`MercatorBoundingBox&` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TilePositions that cover the specified MercatorBoundingBox at the given level of detail. The  enumeration starts in the upper left tile and ends at the lower right tile. | 
 | `IEnumerable<TilePosition>` | GetCoveredTilePositions(`GeoBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail) | Returns an enumeration of TilePositions that cover the specified MercatorBoundingBox at the given level of detail. The  enumeration starts in the upper left tile and ends at the lower right tile. | 
 | `List<TileId>` | GetNeighbors(this `TileId` tileId) | For a given tileId, returns a list containing the tile id and all (up to 8) neighbors for that tile | 
 | `TileId` | GetParent(this `TileId` tileId, `IEnumerable<TileLevelOfDetail>` levelsOfDetailToCheck) | Calculate the id of the tile that is one level of detail up from  this tile.  This method will return `Microsoft.Geospatial.TileId.Null` if  this tile has no parents. | 
+| `TileId` | GetParentAtLevelOfDetail(this `TileId` tileId, `TileLevelOfDetail` levelOfDetail) | Gets the parent `Microsoft.Geospatial.TileId` of a parent tile at the desired level of detail. | 
 | `String` | GetQuadKey(this `TilePosition` tilePosition) | Creates the quad key string for the TilePosition. | 
 | `TileQuadrant` | GetQuadrant(this `TileId` tileId) | The corner of its parent that this tile is in. | 
 | `void` | GetRelativeOffsetScale(this `TileId` childTileId, `TileId` parentTile, `Single&` offsetScaleX, `Single&` offsetScaleY, `Single&` childScale) | Gets the normalized extent of this tile within the given parent tile. | 
 | `Byte` | GetSubdomain(this `TileId` tile) | Gets the subdomain of the tile, a value between 0 and 3. This id is relative to the parent tile. 0 is the first child, etc. | 
 | `Boolean` | IsParentOf(this `TilePosition` tilePosition, `TilePosition` otherTilePosition) | Returns true if the TilePosition is a parent of the specified TilePosition. | 
-| `void` | PopulateCoveredTilePositionsList(`MercatorBoundingBox` boundingBox, `TileLevelOfDetail` levelOfDetail, `List<TilePosition>` tilePositionList) | Populates the tilePositionList passed in with a list of TilePositions that cover the specified MercatorBoundingBox at the given level of detail.  The list starts in the upper left tile and ends at the lower right tile. | 
+| `void` | PopulateCoveredTilePositionsList(`MercatorBoundingBox&` boundingBox, `TileLevelOfDetail` levelOfDetail, `IList<TilePosition>` tilePositionList) | Populates the tilePositionList passed in with a list of TilePositions that cover the specified MercatorBoundingBox at the given level of detail.  The list starts in the upper left tile and ends at the lower right tile. | 
 | `GeoBoundingBox` | ToGeoBoundingBox(this `TilePosition` tilePosition) | Converts the specified TilePosition to a Box. | 
 | `MercatorBoundingBox` | ToMercatorBoundingBox(this `TileId` tileId) | Converts the specified TileId to a MercatorBoundingBox. | 
 | `MercatorBoundingBox` | ToMercatorBoundingBox(this `TilePosition` tilePosition) | Converts the specified TileId to a MercatorBoundingBox. | 
@@ -530,4 +533,35 @@ Enum
 | `1` | Northeast | The upper right quad, coded "1". | 
 | `2` | Southwest | The lower left quad, coded "2". | 
 | `3` | Southeast | The lower right quad, coded "3". | 
+
+## `Wgs84Datum`
+
+
+Collection of methods related to WGS84 earth centered XYZ (Cartesian) coordinates.
+
+```csharp
+public static class Microsoft.Geospatial.Wgs84Datum
+
+```
+
+Static Fields
+
+| Type | Name | Summary |
+| --- | --- | --- |
+| `Double` | EccentricitySquared | The squared eccentricity. | 
+| `Double` | EquatorialCircumferenceInMeters | The circumference of the Earth at the equator. | 
+| `Double` | MajorRadiusInMeters | The distance from the center of the Earth to the equator. | 
+| `Double` | MinorRadiusInMeters | The distance from the center of the Earth to the poles. | 
+
+Static Methods
+
+| Type | Name | Summary |
+| --- | --- | --- |
+| `Vector3D` | FromLatLon(`LatLon` latLon) | Returns the XYZ position of the specified LatLon. | 
+| `Vector3D` | FromLatLonAlt(`LatLonAlt` lla) | Returns the XYZ position of the specified LaLonAlt. | 
+| `Double` | GetApproximateDistanceToHorizon(`LatLonAlt` lla) | Gets the approximate distance to the horizon from the specified LatLonAlt. | 
+| `Double` | GetRadiusForLatitude(`Double` latitudeInDegrees) | Gets the radius of the WGS84 ellipsoid at the specified latitude. | 
+| `Vector3D` | GetSurfaceNormal(`LatLon` latLon) | Gets the surface normal of the WGS84 elliposid at the specified LatLon. | 
+| `Vector3D` | GetSurfaceNormal(`Vector3D` point) | Gets the surface normal of the WGS84 elliposid at the specified LatLon. | 
+| `LatLonAlt` | ToLatLonAlt(`Vector3D` point) | Returns the LatLonAlt of the specified XYZ position. | 
 

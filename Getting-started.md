@@ -53,7 +53,7 @@ The SDK can also be added to an existing Unity project. This requires modifying 
         }
       ],
       "dependencies": {
-        "com.microsoft.maps.unity": "0.10.0",
+        "com.microsoft.maps.unity": "0.10.2",
         "existing dependencies"
       }
     ```

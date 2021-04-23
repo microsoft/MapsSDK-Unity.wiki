@@ -35,6 +35,23 @@ Properties
 | `Int16` | LevelOfDetail | The level of detail represented by this cluster. | 
 | `Int32` | Size | The number of pins in this cluster. | 
 
+## `CoordinateClamping`
+
+
+Helper methods to clamp geographic coordinates to valid ranges.
+
+```csharp
+public static class Microsoft.Maps.Unity.CoordinateClamping
+
+```
+
+Static Methods
+
+| Type | Name | Summary |
+| --- | --- | --- |
+| `LatLon` | ClampLatLonToValidMercatorRange(`LatLon` input) | Clamps a latitude and longitude value to a valid latitude range for Mercator projection  and wraps the longitude value to the common range of -180 =&gt; +180. | 
+| `Double` | WrapMercatorX(`Double` mercatorX) | Wraps a longitudinal value to the -0.5 to 0.5 range. | 
+
 ## `DefaultElevationTileLayer`
 
 
@@ -318,6 +335,17 @@ An event that provides a `Microsoft.Geospatial.LatLonAlt`.
 ```csharp
 public class Microsoft.Maps.Unity.LatLonAltUnityEvent
     : UnityEvent<LatLonAlt>, ISerializationCallbackReceiver
+
+```
+
+## `LatLonUnityEvent`
+
+
+An event that provides a `Microsoft.Geospatial.LatLon`.
+
+```csharp
+public class Microsoft.Maps.Unity.LatLonUnityEvent
+    : UnityEvent<LatLon>, ISerializationCallbackReceiver
 
 ```
 
@@ -646,15 +674,6 @@ public class Microsoft.Maps.Unity.MapPin
 
 ```
 
-Fields
-
-| Type | Name | Summary |
-| --- | --- | --- |
-| `Boolean` | IsLayerSynchronized | If true, synchronizes this `UnityEngine.GameObject`'s and it's childrens' layers to the same value as the  associated `Microsoft.Maps.Unity.MapRendererBase`'s layer. | 
-| `Action<MapPin, LatLon>` | LocationChanged | `System.Action` that is invoked when the `Microsoft.Maps.Unity.MapPin.Location` value has changed.  The `Microsoft.Geospatial.LatLon` specified in the arguments is the previous location. | 
-| `AnimationCurve` | ScaleCurve | The scale of the pin relative to the map's zoom level. | 
-| `Boolean` | UseRealWorldScale | If true, the `Microsoft.Maps.Unity.MapPin.ScaleCurve` is relative to the real-world scale at a given zoom level. As the map zooms out,  size falls off exponentially. If false, the ScaleCurve represents the direct scale of the MapPin at a given zoom level. | 
-
 Properties
 
 | Type | Name | Summary |
@@ -662,9 +681,14 @@ Properties
 | `Double` | Altitude |  | 
 | `AltitudeReference` | AltitudeReference |  | 
 | `Boolean` | HasBeenFullyPositioned |  | 
+| `Boolean` | IsLayerSynchronized | If true, synchronizes this `UnityEngine.GameObject`'s and it's childrens' layers to the same value as the  associated `Microsoft.Maps.Unity.MapRendererBase`'s layer. | 
 | `LatLon` | Location | The location of the `Microsoft.Maps.Unity.MapPin`. | 
+| `Action<MapPin, LatLon>` | LocationChanged | `System.Action` that is invoked when the `Microsoft.Maps.Unity.MapPin.Location` value has changed.  The `Microsoft.Geospatial.LatLon` specified in the arguments is the previous location. | 
 | `MercatorCoordinate` | MercatorCoordinate |  | 
 | `Vector3` | PositionInMapLocalSpace |  | 
+| `AnimationCurve` | ScaleCurve | The scale of the pin relative to the map's zoom level. | 
+| `Boolean` | ShowOutsideMapBounds | If true, when the `Microsoft.Maps.Unity.MapPin` is outside of the `Microsoft.Maps.Unity.MapRenderer`'s bounds, it will be shown.  Otherwise, it will be hidden. Default is to hide when outside of map's bounds. | 
+| `Boolean` | UseRealWorldScale | If true, the `Microsoft.Maps.Unity.MapPin.ScaleCurve` is relative to the real-world scale at a given zoom level. As the map zooms out,  size falls off exponentially. If false, the ScaleCurve represents the direct scale of the MapPin at a given zoom level. | 
 
 Static Methods
 
@@ -676,7 +700,7 @@ Static Methods
 ## `MapPinLayer`
 
 
-Maintains a collection of `Microsoft.Maps.Unity.MapPin`s. Supports clustering. This layer is queried by the associated MapRenderer to get the  MapPins or clusters in the map's current view. All associated MapPins are parented to a child GameObject with  the same name as this MapPinLayer.
+Maintains a collection of `Microsoft.Maps.Unity.MapPin`s to efficient display large number of objects on the map. Supports clustering.  <br /><br />  All instantiated `Microsoft.Maps.Unity.MapPin`s associated with this layer will be parented to a child `UnityEngine.GameObject` with the  same name as this `Microsoft.Maps.Unity.MapPinLayer`.  <br /><br />`Microsoft.Maps.Unity.MapPin.ShowOutsideMapBounds` is not used by the layer. Any out of view pin will be hidden.
 
 ```csharp
 public class Microsoft.Maps.Unity.MapPinLayer
@@ -717,7 +741,7 @@ Events
 
 | Type | Name | Summary |
 | --- | --- | --- |
-| `EventHandler` | AfterUpdate | Called after the `Microsoft.Maps.Unity.MapRenderer` has exected Update(). | 
+| `EventHandler` | AfterUpdate | Called after the `Microsoft.Maps.Unity.MapRenderer` has executed Update(). | 
 
 Methods
 
@@ -769,7 +793,9 @@ Properties
 | `MercatorBoundingBox` | MercatorBoundingBox | The bounding box of the map in Mercator space. | 
 | `MercatorBoundingCircle` | MercatorBoundingCircle | The bounding circle of the map in Mercator space.  Only applicable when `Microsoft.Maps.Unity.MapRendererBase.MapShape` is `Microsoft.Maps.Unity.MapShape.Cylinder`. | 
 | `Single` | MinimumZoomLevel | The minimum zoom level to enforce on the map. 1.0 is the smallest possible zoom level value, and 20.0 is the largest. | 
+| `Int16` | NumElevationTileFallbackLods | Tiles from an `Microsoft.Maps.Unity.ElevationTileLayer` can be requested at a lower level of detail.  Using lower levels of detail decrease the number of network requests, processing overhead,  and memory usage. | 
 | `Boolean` | ReceiveShadows | True if the map should receive shadows. | 
+| `Boolean` | RequestTilesAroundView | Speculatively request tiles around the current view so that when the map view changes via animation  or interaction, popping is reduced. Default value is true.  <br /><br />  If the map view is static and will not change, set this to false to improve performance. | 
 | `Material` | TerrainMaterial | This is the base `UnityEngine.Material` used to render the terrain. Variants of this `UnityEngine.Material`  are generated with different sets of keywords to properly handle rendering different terrain types. External  modifications made to the specified `UnityEngine.Material`'s properties, e.g. changing a color value, will  be copied each frame to these variants.  <br /><br />  If null is set, the default terrain `UnityEngine.Material` will be used. | 
 | `TextureTileLayerList` | TextureTileLayers | The collection of active `Microsoft.Maps.Unity.TextureTileLayer`s.  Only the first `Microsoft.Maps.Unity.MapRendererBase.MaxTextureTileLayerCount` entries will be used. | 
 | `Single` | ZoomLevel | Zoom level. Lower values are more zoomed out. Higher values are more zoomed in. | 
@@ -940,7 +966,8 @@ Enum
 | --- | --- | --- |
 | `0` | None | No animation. | 
 | `1` | Linear | A linear animation. | 
-| `2` | Bow | A parabolic animation. | 
+| `2` | SmoothLinear | A linear animation with smoothing applied to the beginning and end of the animation. | 
+| `3` | Bow | A parabolic animation. | 
 
 ## `MapSceneOfLabelAndZoomLevel`
 
@@ -1094,10 +1121,10 @@ Events
 
 | Type | Name | Summary |
 | --- | --- | --- |
-| `ItemChangedEventHandler<T>` | ItemAdded |  | 
-| `ItemChangedEventHandler<T>` | ItemRemoved |  | 
-| `RangeChangedEventHandler<T>` | RangeAdded |  | 
-| `RangeChangedEventHandler<T>` | RangeRemoved |  | 
+| `ItemChangedEventHandler<T>` | ItemAdded | Event that is raised when an item is added or inserted into this list. | 
+| `ItemChangedEventHandler<T>` | ItemRemoved | Event that is raised when an item is removed from this list. | 
+| `RangeChangedEventHandler<T>` | RangeAdded | Event that is raised when a range of items is added or inserted into this list. | 
+| `RangeChangedEventHandler<T>` | RangeRemoved | Event that is raised when a range of items is removed from this list. | 
 
 Methods
 
@@ -1201,7 +1228,7 @@ Methods
 
 | Type | Name | Summary |
 | --- | --- | --- |
-| `Boolean` | Equals(`TextureTile` o) | Check if 2 TextureTiles contains the same underlying data. | 
+| `Boolean` | Equals(`TextureTile` other) | Check if 2 TextureTiles contains the same underlying data. | 
 | `Boolean` | Equals(`Object` obj) | Check if 2 TextureTiles contains the same underlying data. | 
 | `Int32` | GetHashCode() | Returns the hash code the this TextureTile. | 
 | `String` | ToString() | Returns the default ToString() method of this TextureTile | 
@@ -1290,7 +1317,7 @@ Methods
 ## `UnityTaskFactory`
 
 
-Runs Tasks on Unity's main thread.
+Helpers to run a `System.Threading.Tasks.Task` on Unity's main thread.
 
 ```csharp
 public static class Microsoft.Maps.Unity.UnityTaskFactory
