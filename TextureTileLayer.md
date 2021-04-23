@@ -5,19 +5,33 @@ The tile system is described in more detail [here](Customizing-data-sources).
 A default implementation is provided by the [`DefaultTextureTileLayer`](Configuring-the-MapRenderer#DefaultTextureTileLayer) which uses Bing Maps imagery.
 
 ## HttpTextureTileLayer
-A common scenario is to request textures from a remote server. The [`HttpTextureTileLayer`](Microsoft.Maps.Unity#HttpTextureTileLayer) provided as part of the SDK makes this simpler.
+A common scenario is to request tiles from a remote server, where tiles are indexed by a [tile coordinate or quadkey](https://docs.microsoft.com/en-us/bingmaps/articles/bing-maps-tile-system#tile-coordinates-and-quadkeys).
 
-Tiled data sources are typically requested by a standardized X, Y and zoom level format.
+The [`HttpTextureTileLayer`](Microsoft.Maps.Unity#HttpTextureTileLayer) makes requesting these tiles simpler by taking a URL with placeholders for these identifiers.
 
-To use the HttpTextureTileLayer, specify a URL with the **these** placeholders:
-
-> http[]()://www.\<web service name\>.com/{**x**}/{**y**}/{**zoomlevel**}
 
 <img src="Content/HttpTextureTileLayer.png"/>
 
+Supported tile formats are PNG and JPG.
+
+### Example URLs
+
+The appropriate placeholders should be chosen based on what the service expects.
+
+| Placeholders | URL |
+| --- | --- |
+| X, Y, and Zoom | http[]()://www.example.com/{**x**}/{**y**}/{**zoomlevel**}.jpg |
+| Quadkey |  https[]()://www.example.com/{**quadkey**}.png |
+| Subdomain |  http[]()://www.{**subdomain**}.example.com/{**quadkey**}.jpg |
+
+The **{zoomlevel}** placeholder can be aliased by **{zoom}** or **{z}**.
+
+Placeholders are case insensitive.
+
+
 ## Implementing a custom TextureTileLayer
 
-If a different data source is required or the [`HttpTextureTileLayer`](#HttpTextureTileLayer) does not work with a certain tile format, a custom implementation can be created by extending from the TextureTileLayer.
+If a different data source is required or the [`HttpTextureTileLayer`](#HttpTextureTileLayer) does not work with a certain tile format, a custom implementation can be created by extending from the `TextureTileLayer`.
 
 In general, texture data can be provided from a variety of sources:
 
