@@ -17,7 +17,7 @@ Examples of more complex scenarios are those that enable map manipulations like 
 
 ### Usage
 
-Generate a ray first. Unity provides [helper functions](https://docs.unity3d.com/Manual/CameraRays.html) like `ScreenPointToRay` to generate rays based on a pixel position and camera. Likewise, the Mixed Reality Toolkit allows you to query the ray associated with a given pointer.
+Generate a ray first. Unity provides [helper methods](https://docs.unity3d.com/Manual/CameraRays.html) like `ScreenPointToRay` to generate rays based on a pixel position and camera. Likewise, the Mixed Reality Toolkit allows you to query the ray associated with a given pointer.
 
 Once a ray has been acquired, use that along with optional parameters like max distance, to perform the raycast on a specified MapRenderer.
 
