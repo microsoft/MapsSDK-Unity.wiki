@@ -1,6 +1,17 @@
 For projects targeting the Universal Render Pipeline (URP), a [support package](https://github.com/microsoft/MapsSDK-Unity/tree/master/UPM/com.microsoft.maps.unity.urp) is provided which includes compatible shaders for rendering the map.
 
-This package can be installed via the Git URL.
+---
+
+Compatible Unity and URP versions:
+* Unity 2020.3 - URP 10.4
+* Unity 2019.4 - URP 7.6
+
+Unsupported versions: 
+* Unity 2018.x
+
+---
+
+The URP support package can be installed via the Git URL.
 
 1. Locate the Unity project's folder. In the `Packages` directory, open `manifest.json`.
 
