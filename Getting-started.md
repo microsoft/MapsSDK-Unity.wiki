@@ -28,7 +28,9 @@ For more information about how developer key usage is accounted, see [Understand
 
 This [repo](https://github.com/Microsoft/MapsSDK-Unity) contains a [Sample Project](https://github.com/Microsoft/MapsSDK-Unity/wiki/Sample-project) which can be cloned or downloaded and then opened in Unity.
 
-This provides a useful template for new projects because the setup and configuration is already complete. The project includes the latest version of the SDK, a recent snapshot of MRTK, and a collection of sample scenes.
+This provides a useful template for new projects because the setup and configuration is already complete.
+
+The project includes the latest version of the SDK, a recent snapshot of MRTK, and a collection of sample scenes.
 
 ### Option 2: Start from scratch
 
