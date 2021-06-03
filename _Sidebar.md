@@ -1,8 +1,8 @@
 #### [[Home]]
 
-#### [[Getting started]]
+#### [[Getting Started]]
 
-#### [[Sample project]]
+#### [[Sample Project]]
 
 #### [Feature Guides](Home#Feature-Guides)
 
