@@ -170,8 +170,10 @@ Properties
 | --- | --- | --- |
 | `Double` | AltitudeInMeters | Meters, Z. This is always relative to WGS84 Datum. | 
 | `Double` | LatitudeInDegrees | The latitude in degrees. | 
+| `Double` | LatitudeInRadians | Gets the longitude value, converted to radians. | 
 | `LatLon` | LatLon | Degrees, YX | 
 | `Double` | LongitudeInDegrees | The longitude in degrees. | 
+| `Double` | LongitudeInRadians | Gets the latitude value, converted to radians. | 
 
 Methods
 
@@ -557,11 +559,11 @@ Static Methods
 
 | Type | Name | Summary |
 | --- | --- | --- |
-| `Vector3D` | FromLatLon(`LatLon` latLon) | Returns the XYZ position of the specified LatLon. | 
-| `Vector3D` | FromLatLonAlt(`LatLonAlt` lla) | Returns the XYZ position of the specified LaLonAlt. | 
+| `Vector3D` | FromLatLon(`LatLon` latLon) | Gets the WGS84 ECEF coordinate for the specified latitude at longitude at altitude = 0. | 
+| `Vector3D` | FromLatLonAlt(`LatLonAlt` lla) | Gets the WGS84 ECEF coordinate for the specified latitude, longitude, and altitude. | 
 | `Double` | GetApproximateDistanceToHorizon(`LatLonAlt` lla) | Gets the approximate distance to the horizon from the specified LatLonAlt. | 
 | `Double` | GetRadiusForLatitude(`Double` latitudeInDegrees) | Gets the radius of the WGS84 ellipsoid at the specified latitude. | 
 | `Vector3D` | GetSurfaceNormal(`LatLon` latLon) | Gets the surface normal of the WGS84 elliposid at the specified LatLon. | 
-| `Vector3D` | GetSurfaceNormal(`Vector3D` point) | Gets the surface normal of the WGS84 elliposid at the specified LatLon. | 
-| `LatLonAlt` | ToLatLonAlt(`Vector3D` point) | Returns the LatLonAlt of the specified XYZ position. | 
+| `Vector3D` | GetSurfaceNormal(`Vector3D` coordinate) | Gets the surface normal of the WGS84 elliposid at the specified LatLon. | 
+| `LatLonAlt` | ToLatLonAlt(`Vector3D` coordinate) | Returns the LatLonAlt of the specified WGS84 ECEF coordinate. | 
 

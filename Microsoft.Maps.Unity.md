@@ -769,6 +769,7 @@ Properties
 | `GeoBoundingBox` | Bounds | The bounds of the current map view in `Microsoft.Geospatial.LatLon` coordinates. | 
 | `Boolean` | CastShadows | True if the map should cast shadows. | 
 | `LatLon` | Center | Center of the map. | 
+| `Int32` | ClippingDistanceLayer | The layer dedicated to rendering the clipping volume wall.  Should be set to a layer which is not used by other GameObjects. | 
 | `Material` | ClippingVolumeMaterial | This is the base `UnityEngine.Material` used to render the side walls of the mao. Variants of this  `UnityEngine.Material` are generated with different sets of keywords to properly handle rendering different terrain types.  External modifications made to the specified `UnityEngine.Material`'s properties, e.g. changing a color value, will  be copied each frame to these variants.  <br /><br />  If null is set, the default terrain `UnityEngine.Material` will be used. | 
 | `String` | Copyright | The copyrights and attribution text, which may change based on the current map view.  This string must be displayed near the associated `Microsoft.Maps.Unity.MapRendererBase`. | 
 | `Single` | DetailOffset | Increases or decreases the detail of the map. Lower values are less detailed. Higher values are more detailed. Default is 0. | 

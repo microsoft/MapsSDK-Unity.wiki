@@ -154,10 +154,6 @@ Methods
 | `Vector3D` | Subtract(`Vector3D` vec) | Gets the right operand subtracted from the left. | 
 | `Vector3D` | Subtract(`Vector3D&` vec) | Gets the right operand subtracted from the left. | 
 | `String` | ToString() |  | 
-| `void` | TransformCoordinate(`=a7E=` matrix) | Transforms a 3-D vector by a given matrix, projecting the result back into w = 1. | 
-| `void` | TransformCoordinate(`=a7E=&` matrix) | Transforms a 3-D vector by a given matrix, projecting the result back into w = 1. | 
-| `void` | TransformNormal(`=a7E=` matrix) | Transforms a 3-D vector normal by the given matrix. | 
-| `void` | TransformNormal(`=a7E=&` matrix) | Transforms a 3-D vector normal by the given matrix. | 
 
 Static Fields
 
@@ -204,12 +200,6 @@ Static Methods
 | `Vector3D` | Parse(`String` source) | Initializes a new instance of the `Microsoft.Geospatial.VectorMath.Vector3D` from a comma-separated string. | 
 | `Vector3D` | Subtract(`Vector3D` left, `Vector3D` right) | Gets the right operand subtracted from the left. | 
 | `Vector3D` | Subtract(`Vector3D&` left, `Vector3D&` right) | Gets the right operand subtracted from the left. | 
-| `Vector3D` | TransformCoordinate(`Vector3D` vector, `=a7E=` matrix) | Transforms a 3-D vector by a given matrix, projecting the result back into w = 1. | 
-| `Vector3D` | TransformCoordinate(`Vector3D&` vector, `=a7E=&` matrix) | Transforms a 3-D vector by a given matrix, projecting the result back into w = 1. | 
-| `Vector3D` | TransformCoordinate(`Vector3D` vector, `=a7E=&` matrix) | Transforms a 3-D vector by a given matrix, projecting the result back into w = 1. | 
-| `Vector3D` | TransformNormal(`Vector3D` vector, `=a7E=` matrix) | Transforms a 3-D vector normal by the given matrix. | 
-| `Vector3D` | TransformNormal(`Vector3D&` vector, `=a7E=&` matrix) | Transforms a 3-D vector normal by the given matrix. | 
-| `Vector3D` | TransformNormal(`Vector3D` vector, `=a7E=&` matrix) | Transforms a 3-D vector normal by the given matrix. | 
 | `Boolean` | TryParse(`String` source, `Vector3D&` vector) | Initializes a new instance of the `Microsoft.Geospatial.VectorMath.Vector3D` from a comma-separated string. | 
 | `void` | ValidatePosition(`Vector3D` position) | Validates that the specified vector is within somewhat reasonable values. | 
 
