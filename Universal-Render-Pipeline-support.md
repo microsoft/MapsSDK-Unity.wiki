@@ -15,10 +15,11 @@ This package can be installed via the Git URL.
 
 2. Apply the custom URP materials to the `MapRenderer`.
 
-   Go to `Render Settings`. Check `Use Custom Terrain Material` and `Use Custom Clipping Volume Material`.
+   * Go to `MapRenderer` component -> `Render Settings`.
+   * Check `Use Custom Terrain Material`.
+   * Check `Use Custom Clipping Volume Material`.
+   * Select the corresponding URP materials, `UnlitTerrainMaterial-URP-MapsSDK` and `ClippingVolumeMaterial-URP-MapsSDK`.
 
-   Select the corresponding URP materials, `UnlitTerrainMaterial-URP-MapsSDK` and `ClippingVolumeMaterial-URP-MapsSDK`.
-
-    ![](Content/MapRenderer-RenderSettings-URP.png)
+   ![](Content/MapRenderer-RenderSettings-URP.png)
 
 Note, the URP shaders are not compatible with HDRP.
