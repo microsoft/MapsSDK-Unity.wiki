@@ -17,6 +17,8 @@
   - [Elevations](ElevationTileLayer)
 - [Displaying contour lines](Displaying-contour-lines)
 
+#### [URP Support](Universal-render-pipeline-support)
+
  ---
 
 #### [API Reference - `0.11.0`](API-Reference)
