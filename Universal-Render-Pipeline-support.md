@@ -1,4 +1,4 @@
-For projects targeting the Universal Render Pipeline, a support package is provided which includes compatible shaders for rendering the map.
+For projects targeting the Universal Render Pipeline (URP), a support package is provided which includes compatible shaders for rendering the map.
 
 1. Locate the Unity project's folder. In the `Packages` directory, open `manifest.json`.
 
