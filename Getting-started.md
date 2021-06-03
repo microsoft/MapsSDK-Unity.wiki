@@ -26,12 +26,11 @@ For more information about how developer key usage is accounted, see [Understand
 
 ### Option 1: Clone the sample project
 
-This [repo](https://github.com/Microsoft/MapsSDK-Unity) contains a sample project which can be cloned or downloaded and then opened in Unity.
-The sample project includes the latest version of the SDK, a recent snapshot of MRTK, and a collection of sample scenes.
+This [repo](https://github.com/Microsoft/MapsSDK-Unity) contains a [Sample Project](https://github.com/Microsoft/MapsSDK-Unity/wiki/Sample-project) which can be cloned or downloaded and then opened in Unity.
 
-This is a useful template for new projects because the setup and configuration is already complete.
+This provides a useful template for new projects because the setup and configuration is already complete.
 
-See the [Sample Project](https://github.com/Microsoft/MapsSDK-Unity/wiki/Sample-project) documentation for more details.
+The project includes the latest version of the SDK, a recent snapshot of MRTK, and a collection of sample scenes.
 
 ### Option 2: Start from scratch
 
@@ -53,7 +52,7 @@ The SDK can also be added to an existing Unity project. This requires modifying 
         }
       ],
       "dependencies": {
-        "com.microsoft.maps.unity": "0.10.2",
+        "com.microsoft.maps.unity": "0.11.0",
         "existing dependencies"
       }
     ```
