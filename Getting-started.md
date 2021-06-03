@@ -59,6 +59,8 @@ The SDK can also be added to an existing Unity project. This requires modifying 
 
 2. Open the Unity editor for the corresponding project. A dialog should appear showing the progress of importing the new package.
 
+3. If the project targets the universal render pipeline (URP), [install the URP support package](Universal-render-pipeline-support).
+
 ## 4. Create a map
 
 After installing the SDK, to add a map to the scene:
