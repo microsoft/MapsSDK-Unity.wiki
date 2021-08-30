@@ -1,6 +1,6 @@
 To position `GameObject`s on the map by a latitude, longitude, and altitude, the `MapPin` component can be used.
 
-The `MapPin` will take over the positioning a `GameObject` by updating it's transform each frame so that the position of the GameObject is synchronized to the specified location on the map. As the map view changes via translation or zoom, the MapPin's position will update accordingly.
+The `MapPin` will take over the positioning a `GameObject` by updating it's transform each frame, synchronizing it to the corresponding geo-location on the map. As the map view changes via translation or zoom, the `MapPin`'s position will update accordingly.
 
 ![Map Pins](Content/FeatureGuides/MtFujiZoom.gif)
 
