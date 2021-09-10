@@ -36,9 +36,11 @@ The project includes the latest version of the SDK, a recent snapshot of MRTK, a
 
 The SDK can also be added to an existing Unity project. This requires modifying Unity's package manifest to include a reference to the SDK package.
 
-1. Locate the Unity project's folder. In the `Packages` directory, open `manifest.json`.
+1. Locate the Unity project's folder.
 
-   Append the `scopedRegistries` section below and modify the `dependencies` as follows:
+   In the `Packages` directory, open `manifest.json`.
+
+   Append the `scopedRegistries` section to the beginning of the manifest and modify `dependencies` as follows:
 
     ``` json
     {
@@ -53,8 +55,11 @@ The SDK can also be added to an existing Unity project. This requires modifying 
       ],
       "dependencies": {
         "com.microsoft.maps.unity": "0.11.0",
-        "existing dependencies"
+
+        <Existing dependencies: Do not remove>
+
       }
+    }
     ```
 
 2. Open the Unity editor for the corresponding project. A dialog should appear showing the progress of importing the new package.
