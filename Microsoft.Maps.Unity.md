@@ -1255,6 +1255,12 @@ public abstract class Microsoft.Maps.Unity.TextureTileLayer
 
 ```
 
+Properties
+
+| Type | Name | Summary |
+| --- | --- | --- |
+| `Single` | Opacity | A multiplicative factor for controlling overall layer opacity.  0.0 is completely transparent.  1.0 is opaque (default). | 
+
 Methods
 
 | Type | Name | Summary |

@@ -21,7 +21,7 @@
 
  ---
 
-#### [API Reference - `0.11.0`](API-Reference)
+#### [API Reference - `0.11.1`](API-Reference)
 
 - [Microsoft.Geospatial](Microsoft.Geospatial)
   - [AltitudeReference](Microsoft.Geospatial#altitudereference)

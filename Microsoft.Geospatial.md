@@ -123,7 +123,6 @@ Methods
 | `Boolean` | ApproximatelyEquals(`LatLon` other, `Double` tolerance = 1E-09) | Determines whether two LatLon coordinates are considered equal based on a precision threshold.  https://msdn.microsoft.com/en-us/library/ya2zha7s(v=vs.110).aspx  The default tolerance is set to 9 decimal places where the precision is approximately equal to  110 microns, since 10 decimal places or more indicates a computer or calculator was used.  In our applications, it's likely to have come from calls to SQL MakeValid(). | 
 | `Boolean` | Equals(`Object` obj) |  | 
 | `Boolean` | Equals(`LatLon` other) |  | 
-| `Boolean` | Equals(`LatLon&` other) |  | 
 | `Int32` | GetHashCode() |  | 
 | `Boolean` | IsOnTheEdgeOfTheWorld() | Check if a vertex lies on the edge of the world, from -180 to 180 longitude, and from -90 to 90 latitude | 
 | `Boolean` | Overlaps(`IList<LatLon>` ring) | Determines if the point is inside or outside the ring. Uses the crossing count algorithm  to count the number of times a horizontal ray from the point  crosses the ring. It is assumed that though the ring is closed, it does not duplicate  the first vertex. | 
