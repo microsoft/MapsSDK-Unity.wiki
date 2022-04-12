@@ -26,11 +26,9 @@ For more information about how developer key usage is accounted, see [Understand
 
 ### Option 1: Clone the sample project
 
-This [repo](https://github.com/Microsoft/MapsSDK-Unity) contains a [Sample Project](https://github.com/Microsoft/MapsSDK-Unity/wiki/Sample-project) which can be cloned or downloaded and then opened in Unity.
+This repo contains a [Sample Project](https://github.com/Microsoft/MapsSDK-Unity/wiki/Sample-project) which can be cloned or downloaded and then opened in Unity.
 
-This provides a useful template for new projects because the setup and configuration is already complete.
-
-The project includes the latest version of the SDK, a recent snapshot of MRTK, and a collection of sample scenes.
+The sample project provides a good starting point. It is configured to use the latest version of the SDK, a recent snapshot of MRTK, and it contains a collection of sample scenes.
 
 ### Option 2: Start from scratch
 
@@ -70,11 +68,14 @@ The SDK can also be added to an existing Unity project. This requires modifying 
 
 After installing the SDK, to add a map to the scene:
 
-1. Create a new GameObject.
-2. Add a MapRenderer component to the GameObject: `Add component` -> `Scripts` -> `Microsoft.Maps.Unity` -> `MapRenderer`
-3. In the MapSession component, provide the developer key. (Note, this component is automatically added after creating the MapRenderer.)
+1. Add a new `GameObject` to the Scene.
+2. Add a `MapRenderer` component to the `GameObject`: `Add component` -> `Scripts` -> `Microsoft.Maps.Unity` -> `MapRenderer`
+3. In the `MapSession` component, provide the Bing Maps key. (Note, this component is automatically added.)
+    
+> When the Bing Maps key is set in Editor mode, it's value will be serialized to the Scene or prefab.
+ Alternatively, the key can be set in play mode programmatically via [MapSession.DeveloperKey](https://github.com/microsoft/MapsSDK-Unity/wiki/Microsoft.Maps.Unity#mapsession).
 
-Once a valid key is provided, the map will render at runtime and in the editor as well. See [[Configuring the MapRenderer]] for more details.
+Once a valid key is provided, the map will render. See [[Configuring the MapRenderer]] for more details.
 
 ## Updating the SDK
 
