@@ -81,7 +81,7 @@ Once a valid key is provided, the map will render. See [[Configuring the MapRend
 
 When new versions of the SDK are published, they will be shown in Package Manager.
 
-To be notified when new versions are available, watch for updates to the the [Changelog](https://github.com/Microsoft/MapsSDK-Unity/blob/master/CHANGELOG.md).
+To be notified when new versions are available, watch for updates to the [Changelog](https://github.com/Microsoft/MapsSDK-Unity/blob/master/CHANGELOG.md).
 
 ## Migrating to 0.9.0+
 
