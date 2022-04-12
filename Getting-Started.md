@@ -66,8 +66,6 @@ The SDK can also be added to an existing Unity project. This requires modifying 
 
 4. Create a map
 
-After installing the SDK, to add a map to the scene:
-
 1. Add a new GameObject to the Scene.
 2. Add a MapRenderer component to the GameObject: `Add component` -> `Scripts` -> `Microsoft.Maps.Unity` -> `MapRenderer`
 3. In the MapSession component, provide the Bing Maps key.
