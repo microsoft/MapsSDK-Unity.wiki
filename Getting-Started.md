@@ -1,10 +1,10 @@
-## 1. Install required software
+## Install required software
 
 | [![Windows 10 Creators Update](Content/WindowsIcon.png)](https://www.microsoft.com/software-download/windows10) [Windows 10 FCU](https://www.microsoft.com/software-download/windows10)| [![Unity](Content/UnityIcon.png)](https://unity3d.com/get-unity/download) [Unity 2019.3+](https://unity3d.com/get-unity/download)| [![Visual Studio 2017+](Content/VisualStudioIcon.png)](http://dev.windows.com/downloads) [Visual Studio 2017+](http://dev.windows.com/downloads)
 | :--- | :--- | :--- |
 | To develop apps for mixed reality headsets, you need the Windows 10 Fall Creators Update or newer | Check the [[Unity Support Matrix]] for a list of supported Unity versions | Visual Studio is used for code editing, deploying and building UWP app packages | The Emulators allow you test your app without the device in a simulated environment |
 
-## 2. Create a Bing Maps key
+## Create a Bing Maps key
 
 A Bing Maps developer key is required to enable the mapping functionality of the SDK.
 
@@ -22,7 +22,7 @@ A Bing Maps developer key is required to enable the mapping functionality of the
 
 For more information about how developer key usage is accounted, see [Understanding Bing Maps Transactions](https://docs.microsoft.com/en-us/bingmaps/getting-started/bing-maps-dev-center-help/understanding-bing-maps-transactions).
 
-## 3. Setup a Unity project
+## Setup a Unity project
 
 ### Option 1: Clone the sample project
 
@@ -64,16 +64,18 @@ The SDK can also be added to an existing Unity project. This requires modifying 
 
 3. If the project targets the universal render pipeline (URP), [install the support package](Universal-render-pipeline-support).
 
-4. Create a map
+## Create a map
 
 1. Add a new GameObject to the Scene.
 2. Add a MapRenderer component to the GameObject: `Add component` -> `Scripts` -> `Microsoft.Maps.Unity` -> `MapRenderer`
 3. In the MapSession component, provide the Bing Maps key.
     
-> When the Bing Maps key is set in Editor mode, it's value will be serialized to the Scene or prefab.
+> When the Bing Maps key is set in Editor mode, it's value will be serialized to the Scene or prefab.<br/>
  Alternatively, the key can be set in play mode programmatically via [MapSession.DeveloperKey](https://github.com/microsoft/MapsSDK-Unity/wiki/Microsoft.Maps.Unity#mapsession).
 
-Once a valid key is provided, the map will render. See [[Configuring the MapRenderer]] for more details.
+4. Once a valid key is provided, the map will render.
+
+See [[Configuring the MapRenderer]] for more details.
 
 ## Updating the SDK
 
