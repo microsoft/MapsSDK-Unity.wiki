@@ -96,7 +96,7 @@ After [creating a Bing Maps key](#2-create-a-bing-maps-key), it needs to be prov
 
 # 6. Click the Play button!
 
-Checkout [[Configuring the MapRenerer]] for more details on the various map visualization options.
+Check out [[Configuring the MapRenderer]] for more details on the various map visualization options.
 
 <br/>
 
