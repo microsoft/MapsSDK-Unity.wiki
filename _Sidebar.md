@@ -1,6 +1,7 @@
 #### [[Home]]
 
 #### [[Getting Started]]
+ - [[Updating the SDK]]
 
 #### [[Sample Project]]
 
