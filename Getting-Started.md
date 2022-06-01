@@ -1,15 +1,14 @@
-## Install required software
+# 1. Install required software
 
-| [![Windows 10 Creators Update](Content/WindowsIcon.png)](https://www.microsoft.com/software-download/windows10) [Windows 10 FCU](https://www.microsoft.com/software-download/windows10)| [![Unity](Content/UnityIcon.png)](https://unity3d.com/get-unity/download) [Unity 2019.3+](https://unity3d.com/get-unity/download)| [![Visual Studio 2017+](Content/VisualStudioIcon.png)](http://dev.windows.com/downloads) [Visual Studio 2017+](http://dev.windows.com/downloads)
+| [![Windows 10 Creators Update](Content/WindowsIcon.png)](https://www.microsoft.com/software-download/windows10) [Windows 10 FCU](https://www.microsoft.com/software-download/windows10)| [![Unity](Content/UnityIcon.png)](https://unity3d.com/get-unity/download) [Unity 2019.3+](https://unity3d.com/get-unity/download)| [![Visual Studio](Content/VisualStudioIcon.png)](http://dev.windows.com/downloads) [Visual Studio](http://dev.windows.com/downloads)
 | :--- | :--- | :--- |
 | To develop apps for mixed reality headsets, you need the Windows 10 Fall Creators Update or newer | Check the [[Unity Support Matrix]] for a list of supported Unity versions | Visual Studio is used for code editing, deploying and building UWP app packages | The Emulators allow you test your app without the device in a simulated environment |
 
-## Create a Bing Maps key
 
-A Bing Maps developer key is required to enable the mapping functionality of the SDK.
+<br/>
 
+# 2. Create a Bing Maps key
 1. Sign-in to the [Bing Maps Dev Center](https://www.bingmapsportal.com/).
-    * For new accounts, follow the instructions at [Creating a Bing Maps Account](https://docs.microsoft.com/en-us/bingmaps/getting-started/bing-maps-dev-center-help/creating-a-bing-maps-account).
 
 2. Select **My keys** under **My Account**, and select the option to create a new key.
 
@@ -18,65 +17,92 @@ A Bing Maps developer key is required to enable the mapping functionality of the
     * **Key type**: _Basic_ or _Enterprise_. Key types are explained [here](https://www.microsoft.com/en-us/maps/create-a-bing-maps-key).
     * **Application type**: Select _Other Public Mobile App_.
 
-4. Click the **Create** button. The new key displays in the list of available keys. This key will be used later when setting up the Unity project.
+4. Click the **Create** button to get akey.
 
 For more information about how developer key usage is accounted, see [Understanding Bing Maps Transactions](https://docs.microsoft.com/en-us/bingmaps/getting-started/bing-maps-dev-center-help/understanding-bing-maps-transactions).
 
-## Setup a Unity project
 
-### Option 1: Clone the sample project
+<br/>
 
-This repo contains a [Sample Project](https://github.com/Microsoft/MapsSDK-Unity/wiki/Sample-project) which can be cloned or downloaded and then opened in Unity.
+# 3. Setup a Unity project
+ * ### **Option 1:** Use the [Sample Project](https://github.com/Microsoft/MapsSDK-Unity/wiki/Sample-project).
 
-The sample project provides a good starting point. It is configured to use the latest version of the SDK, a recent snapshot of MRTK, and it contains a collection of sample scenes.
+    The sample project provides a good starting point. It is configured to use the latest version of the SDK, a snapshot of [MRTK](https://github.com/Microsoft/MixedRealityToolkit-Unity), and a collection of sample scenes.
 
-### Option 2: Start from scratch
-
-The SDK can also be added to an existing Unity project. This requires modifying Unity's package manifest to include a reference to the SDK package.
-
-1. Locate the Unity project's folder.
-
-   In the `Packages` directory, open `manifest.json`.
-
-   Append the `scopedRegistries` section to the beginning of the manifest and modify `dependencies` as follows:
-
-    ``` json
-    {
-      "scopedRegistries": [
-        {
-          "name": "Maps SDK for Unity",
-          "url": "https://unity.virtualearth.net/npm/registry/",
-          "scopes": [
-            "com.microsoft.maps"
-          ]
-        }
-      ],
-      "dependencies": {
-        "com.microsoft.maps.unity": "0.11.1",
-
-        <Existing dependencies: Do not remove>
-
-      }
-    }
-    ```
-
-2. Open the Unity editor for the corresponding project. A dialog should appear showing the progress of importing the new package.
-
-3. If the project targets the universal render pipeline (URP), [install the support package](Universal-render-pipeline-support).
-
-## Create a map
-
-1. Add a new GameObject to the Scene.
-2. Add a MapRenderer component to the GameObject: `Add component` -> `Scripts` -> `Microsoft.Maps.Unity` -> `MapRenderer`
-3. In the MapSession component, provide the Bing Maps key.
+    * Clone the [repository](https://github.com/Microsoft/MapsSDK-Unity)
+    * After cloning, use Unity Hub to open the `SampleProject` folder.
+    * Once the project has opened, follow the instructions to [provide the developer key](#5-provide-the-bing-maps-develper-key2-create-a-bing-maps-key).
     
-> When the Bing Maps key is set in Editor mode, it's value will be serialized to the Scene or prefab.<br/>
- Alternatively, the key can be set in play mode programmatically via [MapSession.DeveloperKey](https://github.com/microsoft/MapsSDK-Unity/wiki/Microsoft.Maps.Unity#mapsession).
+<br/>
 
-4. Once a valid key is provided, the map will render.
+* ### **Option 2:** Add the SDK to an existing project.
 
-See [[Configuring the MapRenderer]] for more details.
+  This requires modifying Unity's package manifest to include a reference to the SDK package.
 
+  * Locate the Unity project's folder.
+
+     In the `Packages` directory, open `manifest.json`.
+
+     Append the `scopedRegistries` section to the beginning of the manifest and modify `dependencies` as follows:
+
+      ``` json
+      {
+        "scopedRegistries": [
+          {
+            "name": "Maps SDK for Unity",
+            "url": "https://unity.virtualearth.net/npm/registry/",
+            "scopes": [
+              "com.microsoft.maps"
+            ]
+          }
+        ],
+        "dependencies": {
+          "com.microsoft.maps.unity": "0.11.1",
+   
+          <NOTE: Existing dependencies should not be modified.>
+   
+        }
+      }
+      ```
+
+  * Return to the Unity Editor; A dialog should appear showing the progress of importing the new package.
+
+  * (Optional) If the project targets the universal render pipeline (URP), [install the support package](Universal-render-pipeline-support).
+
+<br/>
+
+# 4. Create a map
+
+* Add a new GameObject to the Scene.
+* Add a MapRenderer component to the GameObject: `Add component` -> `Scripts` -> `Microsoft.Maps.Unity` -> `MapRenderer`
+
+<br/>
+
+# 5. Provide a [Bing Maps develper key](#2-create-a-bing-maps-key)
+After [creating a Bing Maps key](#2-create-a-bing-maps-key), it needs to be provided to the map.
+  * ### **Option 1:** Create a resource file to store the key.
+     * In the `Assets` directory of the project, create a directory named `Resources`.
+     * In the `Resources` directory, create a file named `MapSessionConfig.txt`.  
+     * Copy the developer key into `MapSessionConfig.txt`. 
+     * Finally, ignore this file from source control e.g., add `MapSessionConfig.txt` to gitignore. 
+
+   * ### **Option 2:** Provide the key manually.
+     * Set the `MapSession` key source to `Do Not Save`.
+     * Using a custom script, load the key how you chose e.g., setup an Azure Function to retrieve the key, as explained in [this blog post](https://greymatter.com/content-hub/protecting-and-hiding-your-bing-maps-key/).
+     * Set the key on the [`MapSession.DeveloperKey`](https://github.com/microsoft/MapsSDK-Unity/wiki/Microsoft.Maps.Unity#mapsession) property.
+
+
+<br/>
+
+# 6. Click the Play button!
+
+Checkout [[Configuring the MapRenerer]] for more details on the various map visualization options.
+
+<br/>
+
+<br/>
+
+---
 ## Updating the SDK
 
 When new versions of the SDK are published, they will be shown in Package Manager.

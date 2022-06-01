@@ -493,6 +493,25 @@ public abstract class Microsoft.Maps.Unity.MapDataCacheBase
 
 ```
 
+## `MapDeveloperKeySource`
+
+
+Describes where the `Microsoft.Maps.Unity.MapSession` retrieves the developer key.
+
+```csharp
+public enum Microsoft.Maps.Unity.MapDeveloperKeySource
+    : Enum, IComparable, IFormattable, IConvertible
+
+```
+
+Enum
+
+| Value | Name | Summary |
+| --- | --- | --- |
+| `0` | None | The developer key can only be set programmatically via `Microsoft.Maps.Unity.MapSession.DeveloperKey`.  <br /><br />  While using this option, the `Microsoft.Maps.Unity.MapSession` will not read the key from the config resource file,  and it will not read or store the key using the Scene asset. | 
+| `1` | ResourceConfigFile | The developer key is read from a `UnityEngine.TextAsset` resource file named "MapSessionConfig.txt".  <br /><br />  This text file is loaded by the `Microsoft.Maps.Unity.MapSession` by using `UnityEngine.Resources.Load(System.String)`.  <br /><br />  Note, the key is not saved to the Scene when using this option.  <br /><br />  To create the resource file:  <br />In the "Assets" directory, create a directory named "Resources".  <br />In the "Resources" directory, create a file named "MapSessionConfig.txt".  <br />Copy the developer key into this file.  <br />Ignore this file from source control e.g., add to gitignore. | 
+| `2` | Scene | Serializes and reads the developer key from the Scene asset.  This option is deprecated. | 
+
 ## `MapImageryStyle`
 
 
@@ -538,7 +557,7 @@ Enum
 ## `MapInteractionController`
 
 
-This component provides a wrapper on top of a `Microsoft.Maps.Unity.MapRenderer` to help with interactions like pan, zoom, and rotate.  Provides callbacks for events to track when interactions have began and ended or when specific events occur, like double tap,  tap, or tap and hold. A `Microsoft.Maps.Unity.MapInteractionHandler` implementaiton can invoke these events.
+This component provides a wrapper on top of a `Microsoft.Maps.Unity.MapRenderer` to help with interactions like pan, zoom, and rotate.  Provides callbacks for events to track when interactions have began and ended or when specific events occur, like double tap,  tap, or tap and hold. A `Microsoft.Maps.Unity.MapInteractionHandler` implementation can invoke these events.
 
 ```csharp
 public class Microsoft.Maps.Unity.MapInteractionController
@@ -715,7 +734,7 @@ Properties
 | `IReadOnlyCollection<ClusterMapPin>` | ActiveClusterMapPins | The ClusterMapPins which are active. | 
 | `IReadOnlyCollection<MapPin>` | ActiveMapPins | The MapPins which are active. | 
 | `ClusterMapPin` | ClusterMapPinPrefab | The prefab to use for clusters. | 
-| `Int32` | ClusterThreshold | If the number of pins in a spatial region exceed the ClusterThreshold, a single cluster MapPin will be rendered instead. | 
+| `Int32` | ClusterThreshold | If the number of pins in a spatial region exceed the ClusterThreshold, a single `Microsoft.Maps.Unity.ClusterMapPin` will be rendered instead. | 
 | `Boolean` | IsClusteringEnabled | True if the MapPins in this data source should be clustered. Note, if this is set to true, it is expected that a prefab  has been provided to ClusterMapPinPrefab. | 
 | `ObservableList<MapPin>` | MapPins | All MapPins associated with this MapPinLayer. | 
 
@@ -773,7 +792,8 @@ Properties
 | `Material` | ClippingVolumeMaterial | This is the base `UnityEngine.Material` used to render the side walls of the mao. Variants of this  `UnityEngine.Material` are generated with different sets of keywords to properly handle rendering different terrain types.  External modifications made to the specified `UnityEngine.Material`'s properties, e.g. changing a color value, will  be copied each frame to these variants.  <br /><br />  If null is set, the default terrain `UnityEngine.Material` will be used. | 
 | `String` | Copyright | The copyrights and attribution text, which may change based on the current map view.  This string must be displayed near the associated `Microsoft.Maps.Unity.MapRendererBase`. | 
 | `Single` | DetailOffset | Increases or decreases the detail of the map. Lower values are less detailed. Higher values are more detailed. Default is 0. | 
-| `Double` | ElevationBaseline | The altitude in WGS84 meters in which the map's terrain surface has been negatively offset. | 
+| `Double` | ElevationBaseline | The altitude in WGS84 meters in which the map's terrain surface has been negatively offset.  If `Microsoft.Maps.Unity.MapRendererBase.ElevationBaselineOverride` is active, returns the `Microsoft.Maps.Unity.MapRendererBase.ElevationBaselineOverride`. | 
+| `Nullable<Double>` | ElevationBaselineOverride | When the value is set, it overrides the `Microsoft.Maps.Unity.MapRendererBase.ElevationBaseline`. | 
 | `Single` | ElevationScale | The scale to apply to the vertical dimension of the map. This can be used to exaggerate the terrain's elevation.  Pinned object positions and other primitives that depend on true elevation values should take this scale into account. | 
 | `ElevationTileLayerList` | ElevationTileLayers | The collection of active `Microsoft.Maps.Unity.ElevationTileLayer`s. | 
 | `Boolean` | EnableMrtkMaterialIntegration | True if the terrain material should enable MRTK-related features like hover light. | 
@@ -924,7 +944,7 @@ Methods
 
 | Type | Name | Summary |
 | --- | --- | --- |
-| `void` | GetLocationAndZoomLevel(`LatLon&` location, `Double&` zoomLevel) | Returns the location and zoom level for the `Microsoft.Maps.Unity.MapScene`. | 
+| `void` | GetLocationAndZoomLevel(`MapRendererBase` mapRenderer, `LatLon&` location, `Double&` zoomLevel) | Returns the location and zoom level for the `Microsoft.Maps.Unity.MapScene`. | 
 
 ## `MapSceneAnimationController`
 
@@ -970,6 +990,29 @@ Enum
 | `2` | SmoothLinear | A linear animation with smoothing applied to the beginning and end of the animation. | 
 | `3` | Bow | A parabolic animation. | 
 
+## `MapSceneOfBoundingBox`
+
+
+A `Microsoft.Maps.Unity.MapScene` described by a `Microsoft.Geospatial.GeoBoundingBox` or `Microsoft.Geospatial.MercatorBoundingBox`.
+
+```csharp
+public class Microsoft.Maps.Unity.MapSceneOfBoundingBox
+    : MapScene
+
+```
+
+Properties
+
+| Type | Name | Summary |
+| --- | --- | --- |
+| `GeoBoundingBox` | BoundingBox | The bounds of the MapScene. | 
+
+Methods
+
+| Type | Name | Summary |
+| --- | --- | --- |
+| `void` | GetLocationAndZoomLevel(`MapRendererBase` mapRenderer, `LatLon&` location, `Double&` zoomLevel) |  | 
+
 ## `MapSceneOfLabelAndZoomLevel`
 
 
@@ -992,7 +1035,7 @@ Methods
 
 | Type | Name | Summary |
 | --- | --- | --- |
-| `void` | GetLocationAndZoomLevel(`LatLon&` location, `Double&` zoomLevel) |  | 
+| `void` | GetLocationAndZoomLevel(`MapRendererBase` mapRenderer, `LatLon&` location, `Double&` zoomLevel) |  | 
 
 ## `MapSceneOfLocationAndZoomLevel`
 
@@ -1016,7 +1059,7 @@ Methods
 
 | Type | Name | Summary |
 | --- | --- | --- |
-| `void` | GetLocationAndZoomLevel(`LatLon&` location, `Double&` zoomLevel) |  | 
+| `void` | GetLocationAndZoomLevel(`MapRendererBase` mapRenderer, `LatLon&` location, `Double&` zoomLevel) |  | 
 
 ## `MapSession`
 
@@ -1033,7 +1076,8 @@ Properties
 
 | Type | Name | Summary |
 | --- | --- | --- |
-| `String` | DeveloperKey | The key used for Bing Maps services. Sign up for a key at the <see href="https://www.bingmapsportal.com">Bing Maps Portal</see> | 
+| `String` | DeveloperKey | The key used for Bing Maps services.  <br /><br />  Sign up for a key at the <see href="https://www.bingmapsportal.com">Bing Maps Portal</see> | 
+| `MapDeveloperKeySource` | DeveloperKeySource | Describes where the `Microsoft.Maps.Unity.MapSession` retrieves the `Microsoft.Maps.Unity.MapSession.DeveloperKey`.  See `Microsoft.Maps.Unity.MapSession.DeveloperKeySource` for different options. | 
 | `SystemLanguage` | Language | The language determines the text used to display names of map content like city names, country/region names, etc.  <br /><br />  Unless this property has been set, the language is auto detected from the `UnityEngine.Application.systemLanguage`. | 
 | `LanguageChangedEvent` | LanguageChanged | This event is invoked when the `Microsoft.Maps.Unity.MapSession.Language` has changed. | 
 | `String` | RegionOverride | Overrides the automatically detected region with an ISO 3166-1 alpha-2 country region code, e.g. "US". The region value  is used to ensure that disputed borders and location names align with the views of the specified user region.  <br /><br />  Due to the sensitivity of this feature, it is recommended to only use the override when testing and to let the map  automatically detect the value in your production application. | 
@@ -1044,6 +1088,12 @@ Methods
 | Type | Name | Summary |
 | --- | --- | --- |
 | `Task<String>` | GetRegion() | Retrieves a string that contains an ISO 3166-1 alpha-2 country region code. The region value is used to ensure that  disputed borders and location names align with the views of the specified user region. By default, this value is  automatically detected but can be overriden via `Microsoft.Maps.Unity.MapSession.RegionOverride`. | 
+
+Static Fields
+
+| Type | Name | Summary |
+| --- | --- | --- |
+| `String` | ConfigFileName | When the `Microsoft.Maps.Unity.MapSession.DeveloperKeySource` is set to `Microsoft.Maps.Unity.MapDeveloperKeySource.ResourceConfigFile`,  this is the expected file name of the resource that provides the the developer key. | 
 
 Static Properties
 

@@ -21,7 +21,7 @@
 
  ---
 
-#### [API Reference - `0.11.1`](API-Reference)
+#### [API Reference - `0.11.2`](API-Reference)
 
 - [Microsoft.Geospatial](Microsoft.Geospatial)
   - [AltitudeReference](Microsoft.Geospatial#altitudereference)
@@ -74,6 +74,7 @@
   - [MapCopyrightLayer](Microsoft.Maps.Unity#mapcopyrightlayer)
   - [MapDataCache](Microsoft.Maps.Unity#mapdatacache)
   - [MapDataCacheBase](Microsoft.Maps.Unity#mapdatacachebase)
+  - [MapDeveloperKeySource](Microsoft.Maps.Unity#mapdeveloperkeysource)
   - [MapImageryStyle](Microsoft.Maps.Unity#mapimagerystyle)
   - [MapImageryType](Microsoft.Maps.Unity#mapimagerytype)
   - [MapInteractionController](Microsoft.Maps.Unity#mapinteractioncontroller)
@@ -92,6 +93,7 @@
   - [MapScene](Microsoft.Maps.Unity#mapscene)
   - [MapSceneAnimationController](Microsoft.Maps.Unity#mapsceneanimationcontroller)
   - [MapSceneAnimationKind](Microsoft.Maps.Unity#mapsceneanimationkind)
+  - [MapSceneOfBoundingBox](Microsoft.Maps.Unity#mapsceneofboundingbox)
   - [MapSceneOfLabelAndZoomLevel](Microsoft.Maps.Unity#mapsceneoflabelandzoomlevel)
   - [MapSceneOfLocationAndZoomLevel](Microsoft.Maps.Unity#mapsceneoflocationandzoomlevel)
   - [MapSession](Microsoft.Maps.Unity#mapsession)
