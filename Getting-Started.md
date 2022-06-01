@@ -57,7 +57,7 @@ For more information about how developer key usage is accounted, see [Understand
           }
         ],
         "dependencies": {
-          "com.microsoft.maps.unity": "0.11.1",
+          "com.microsoft.maps.unity": "0.11.2",
    
           <NOTE: Existing dependencies should not be modified.>
    
