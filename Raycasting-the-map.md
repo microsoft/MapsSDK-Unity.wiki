@@ -1,6 +1,6 @@
 ### Overview
 
-Using the [MapRenderer's Raycast API](https://github.com/microsoft/MapsSDK-Unity/wiki/Microsoft.Maps.Unity#maprenderer), it is possible to detect the point and location (LatLonAlt) where a ray intersects the map surface.
+Using the [MapRenderer's](https://github.com/microsoft/MapsSDK-Unity/wiki/Microsoft.Maps.Unity#maprenderer) Raycast API, it is possible to detect the point and location (LatLonAlt) where a ray intersects the map surface.
 
 If a ray intersects the map, the following information is provided about the hit:
 
@@ -30,7 +30,7 @@ if (mapRenderer.Raycast(ray, out MapRendererRaycastHit hitInfo))
 }
 ````
 
-To build functionality that leverages the raycast API, like map interactions, it may also be useful to convert points from Unity space to LatLon relative to the map. The [MapRendererTransformExtensions](https://github.com/microsoft/MapsSDK-Unity/blob/master/SupportingScripts/Scripts/MapRendererTransformExtensions.cs) provide the methods for these conversions.
+To build functionality that leverages the raycast API, like map interactions, it may also be useful to convert points from Unity space to LatLon relative to the map. The [MapRendererTransformExtensions](https://github.com/microsoft/MapsSDK-Unity/wiki/Microsoft.Maps.Unity#maprenderertransformextensions) provide the methods for these conversions.
 
 ### Performance considerations
 
