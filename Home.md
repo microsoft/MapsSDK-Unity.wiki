@@ -1,3 +1,9 @@
+Maps SDK, a Microsoft Garage project, is ending. As of February 22, 2024, the SDK is deprecated.
+**The SDK will be available until June 30, 2024, and the service will shut down March 1, 2025.**
+Our team learned a lot during this experiment, and we appreciate the community's involvement with this Microsoft Garage project.
+
+-----------
+
 <img src="Content/Banner.png">
 
 | [![Getting Started](Content/Plates/GettingStarted.png)](Getting-Started) | [![Feature Guides](Content/Plates/FeatureGuides.png)](#Feature-Guides) | [![Sample Project](Content/Plates/SampleProject.png)](Sample-project) | [![API Reference](Content/Plates/APIReference.png)](API-Reference) |
