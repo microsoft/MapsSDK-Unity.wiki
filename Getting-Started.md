@@ -1,3 +1,9 @@
+Maps SDK, a Microsoft Garage project, is ending. As of February 22, 2024, the SDK is deprecated.
+**The SDK will be available until June 30, 2024, and the service will shut down March 1, 2025.**
+Our team learned a lot during this experiment, and we appreciate the community's involvement with this Microsoft Garage project.
+
+-----------
+
 # 1. Install required software
 
 | [![Windows 10 Creators Update](Content/WindowsIcon.png)](https://www.microsoft.com/software-download/windows10) [Windows 10 FCU](https://www.microsoft.com/software-download/windows10)| [![Unity](Content/UnityIcon.png)](https://unity3d.com/get-unity/download) [Unity 2019.3+](https://unity3d.com/get-unity/download)| [![Visual Studio](Content/VisualStudioIcon.png)](http://dev.windows.com/downloads) [Visual Studio](http://dev.windows.com/downloads)
